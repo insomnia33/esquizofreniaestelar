@@ -31,26 +31,68 @@
     <!-- Animated Canvas Background (CosmosEngine) -->
     <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
 
-    <!-- Discreet Search Trigger Button (Top-Right) -->
-    <button id="btn-open-search" class="search-trigger-btn" type="button" onclick="openSearchOverlay()" aria-label="Pesquisar nos arquivos" title="Pesquisar (Ctrl+K / /)">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-    </button>
+    <!-- Subtle Ambient Holographic Grid Veil (Non-blocking) -->
+    <div class="ambient-holo-grid" aria-hidden="true"></div>
 
     <div class="site-wrapper">
 
+        <!-- Multiverse Telemetry & Command HUD Bar -->
+        <div class="multiverse-hud-bar" role="region" aria-label="Telemetria e Controles do Sistema">
+            <div class="hud-telemetry-cluster">
+                <span class="hud-beacon-dot" aria-hidden="true"></span>
+                <span class="hud-sys-code">MATRIOSHKA-OS // NODO-5D</span>
+                <span class="hud-divider" aria-hidden="true">◈</span>
+                <span id="hud-sector-readout" class="hud-sector-readout">SETOR 00 // PORTAL CENTRAL</span>
+            </div>
+
+            <div class="hud-controls-cluster">
+                <button id="btn-cosmos-toggle" class="hud-action-btn is-active" type="button" onclick="toggleCosmosMotion()" aria-pressed="true" aria-label="Alternar fluxo cósmico animado" title="Pausar ou retomar animação de fundo">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-24 12 12)"></ellipse>
+                        <circle cx="19.5" cy="9.5" r="1.2" fill="currentColor"></circle>
+                    </svg>
+                    <span class="hud-btn-label">FLUXO</span>
+                </button>
+
+                <button id="btn-sfx-toggle" class="hud-action-btn is-active" type="button" onclick="toggleArchiveSFX()" aria-pressed="true" aria-label="Alternar efeitos sonoros da interface" title="Som tátil de interface">
+                    <svg id="sfx-icon-on" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+                    </svg>
+                    <svg id="sfx-icon-off" class="hidden" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="22" y1="9" x2="16" y2="15"></line>
+                        <line x1="16" y1="9" x2="22" y2="15"></line>
+                    </svg>
+                    <span class="hud-btn-label">SOM UI</span>
+                </button>
+
+                <button id="btn-open-search" class="hud-action-btn hud-search-btn" type="button" onclick="openSearchOverlay()" aria-label="Pesquisar nos arquivos" title="Pesquisar (Ctrl+K ou /)">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span class="hud-btn-label">BUSCAR</span>
+                    <kbd class="hud-kbd">CTRL+K</kbd>
+                </button>
+            </div>
+        </div>
+
         <!-- Main Portal Header & Navigation -->
         <header class="main-header" role="banner">
-            <div class="logo-cluster" onclick="navigateTo('intro')" role="button" tabindex="0" aria-label="Ir para a página inicial">
-                <div class="emblem-wrapper" aria-hidden="true">
-                    <svg class="emblem-orbit" viewBox="0 0 100 100" width="80" height="80">
-                        <circle class="orbit-outer" cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6"></circle>
-                        <circle class="orbit-middle" cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="1"></circle>
-                        <polygon class="orbit-inner-poly" points="50,18 78,68 22,68" fill="none" stroke="currentColor" stroke-width="1"></polygon>
-                        <text x="50" y="58" class="emblem-glyph" text-anchor="middle" dominant-baseline="middle">ƎƎ</text>
-                    </svg>
+            <div class="logo-cluster" onclick="navigateTo('intro')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('intro');}" role="button" tabindex="0" aria-label="Ir para a página inicial">
+                <div class="emblem-stage" aria-hidden="true">
+                    <span class="emblem-rail emblem-rail-left"></span>
+                    <div class="emblem-wrapper">
+                        <svg class="emblem-orbit" viewBox="0 0 100 100" width="84" height="84">
+                            <circle class="orbit-outer" cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6"></circle>
+                            <circle class="orbit-middle" cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="1"></circle>
+                            <polygon class="orbit-inner-poly" points="50,18 78,68 22,68" fill="none" stroke="currentColor" stroke-width="1"></polygon>
+                            <text x="50" y="58" class="emblem-glyph" text-anchor="middle" dominant-baseline="middle">ƎƎ</text>
+                        </svg>
+                    </div>
+                    <span class="emblem-rail emblem-rail-right"></span>
                 </div>
 
                 <div class="header-titles">
@@ -63,21 +105,37 @@
                 </div>
             </div>
 
-            <!-- Primary Navigation Bar (Only 3 simple buttons: Textos, Áudios, Vídeos) -->
+            <!-- Decorative Busbar Connector to Navigation -->
+            <div class="header-busbar-connector" aria-hidden="true">
+                <span class="connector-line"></span>
+                <span class="connector-node"></span>
+                <span class="connector-line"></span>
+            </div>
+
+            <!-- Primary Navigation Bar (3 Clean Sectors: Textos, Áudios, Vídeos) -->
             <nav class="main-nav" role="navigation" aria-label="Navegação Principal do Acervo">
                 <button id="nav-btn-textos" class="nav-tab" type="button" onclick="navigateTo('textos')">
-                    <span>Textos</span>
+                    <span class="nav-index" aria-hidden="true">01</span>
+                    <span class="nav-label">Textos</span>
                     <span id="badge-count-textos" class="nav-badge count-badge">0</span>
                 </button>
 
                 <button id="nav-btn-audios" class="nav-tab" type="button" onclick="navigateTo('audios')">
-                    <span>Áudios</span>
+                    <span class="nav-index" aria-hidden="true">02</span>
+                    <span class="nav-label">Áudios</span>
                     <span id="badge-count-audios" class="nav-badge count-badge">0</span>
                 </button>
 
                 <button id="nav-btn-videos" class="nav-tab" type="button" onclick="navigateTo('videos')">
-                    <span>Vídeos</span>
+                    <span class="nav-index" aria-hidden="true">03</span>
+                    <span class="nav-label">Vídeos</span>
                     <span id="badge-count-videos" class="nav-badge count-badge">0</span>
+                </button>
+
+                <button id="nav-btn-jogos" class="nav-tab" type="button" onclick="navigateTo('jogos')">
+                    <span class="nav-index" aria-hidden="true">04</span>
+                    <span class="nav-label">Jogos</span>
+                    <span id="badge-count-jogos" class="nav-badge count-badge">0</span>
                 </button>
             </nav>
         </header>
@@ -85,242 +143,382 @@
         <!-- Main Content Area -->
         <main id="main-content" class="content-display" role="main">
 
-            <!-- Section 1: Intro (Visão Inicial) -->
+            <!-- Section 1: Intro (Console Holográfico do Multiverso) -->
             <section id="section-intro" class="catalog-section" aria-label="Apresentação dos Arquivos">
-                <!-- Intro Markdown Container -->
-                <article id="intro-markdown" class="markdown-content intro-article" aria-label="Texto de introdução"></article>
+                <div class="holo-display-console">
+                    <!-- Top Golden/Cyan Busbar -->
+                    <svg class="holo-busbar holo-busbar-top" viewBox="0 0 900 22" preserveAspectRatio="none" aria-hidden="true">
+                        <polyline points="0,20 26,4 210,4 226,14 674,14 690,4 874,4 900,20" fill="none" class="busbar-track-gold"></polyline>
+                        <polyline points="90,20 108,9 320,9" fill="none" class="busbar-track-cyan"></polyline>
+                        <polyline points="810,20 792,9 580,9" fill="none" class="busbar-track-cyan"></polyline>
+                        <polyline points="0,20 26,4 210,4 226,14 674,14 690,4 874,4 900,20" fill="none" class="busbar-pulse-line"></polyline>
+                        <circle cx="210" cy="4" r="2.6" class="busbar-node-gold"></circle>
+                        <circle cx="690" cy="4" r="2.6" class="busbar-node-gold"></circle>
+                        <circle cx="320" cy="9" r="2" class="busbar-node-cyan"></circle>
+                        <circle cx="580" cy="9" r="2" class="busbar-node-cyan"></circle>
+                    </svg>
+
+                    <div class="holo-console-frame">
+                        <!-- Console Status Header -->
+                        <div class="holo-console-header">
+                            <div class="holo-header-meta">
+                                <span class="holo-tag">◈ ARQUIVO MESTRE // TRANSMISSÃO INICIAL</span>
+                            </div>
+                            <div id="intro-tts-slot" class="holo-tts-slot"></div>
+                        </div>
+
+                        <!-- Frosted Display Body -->
+                        <div class="holo-console-body">
+                            <article id="intro-markdown" class="markdown-content intro-article" aria-label="Texto de introdução"></article>
+                        </div>
+
+                        <!-- Interactive Multiverse Portal Deck (Post-Intro CTAs) -->
+                        <div class="holo-portal-deck" aria-label="Acesso rápido ao acervo">
+                            <div class="deck-grid">
+                                <button type="button" class="deck-module deck-module-gold" onclick="navigateTo('textos')">
+                                    <span class="deck-mod-code">01 // ARQUIVOS</span>
+                                    <span class="deck-mod-title">Crônicas &amp; Textos</span>
+                                    <span class="deck-mod-foot">
+                                        <span id="deck-count-textos" class="deck-mod-count">0 registros</span>
+                                        <span class="deck-mod-arrow" aria-hidden="true">▸</span>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="deck-module deck-module-cyan" onclick="navigateTo('audios')">
+                                    <span class="deck-mod-code">02 // FREQUÊNCIAS</span>
+                                    <span class="deck-mod-title">Transmissões Sonoras</span>
+                                    <span class="deck-mod-foot">
+                                        <span id="deck-count-audios" class="deck-mod-count">0 registros</span>
+                                        <span class="deck-mod-arrow" aria-hidden="true">▸</span>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="deck-module deck-module-matrix" onclick="navigateTo('videos')">
+                                    <span class="deck-mod-code">03 // VISÕES</span>
+                                    <span class="deck-mod-title">Registros Visuais</span>
+                                    <span class="deck-mod-foot">
+                                        <span id="deck-count-videos" class="deck-mod-count">0 registros</span>
+                                        <span class="deck-mod-arrow" aria-hidden="true">▸</span>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="deck-module deck-module-game" onclick="navigateTo('jogos')">
+                                    <span class="deck-mod-code">04 // JOGOS</span>
+                                    <span class="deck-mod-title">Jogos &amp; Produções</span>
+                                    <span class="deck-mod-foot">
+                                        <span id="deck-count-jogos" class="deck-mod-count">0 jogos</span>
+                                        <span class="deck-mod-arrow" aria-hidden="true">▸</span>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="deck-module deck-module-quantum" onclick="openRandomRecord()">
+                                    <span class="deck-mod-code">◈ // ALEATÓRIO</span>
+                                    <span class="deck-mod-title">Salto Quântico</span>
+                                    <span class="deck-mod-foot">
+                                        <span class="deck-mod-count">Coordenada surpresa</span>
+                                        <span class="deck-mod-arrow" aria-hidden="true">⊹</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Golden/Cyan Busbar -->
+                    <svg class="holo-busbar holo-busbar-bottom" viewBox="0 0 900 22" preserveAspectRatio="none" aria-hidden="true">
+                        <polyline points="0,2 26,18 210,18 226,8 674,8 690,18 874,18 900,2" fill="none" class="busbar-track-gold"></polyline>
+                        <polyline points="90,2 108,13 320,13" fill="none" class="busbar-track-cyan"></polyline>
+                        <polyline points="810,2 792,13 580,13" fill="none" class="busbar-track-cyan"></polyline>
+                        <circle cx="210" cy="18" r="2.6" class="busbar-node-gold"></circle>
+                        <circle cx="690" cy="18" r="2.6" class="busbar-node-gold"></circle>
+                    </svg>
+                </div>
             </section>
 
             <!-- Section 2: Textos -->
             <section id="section-textos" class="catalog-section hidden" aria-label="Textos">
+                <div class="section-console-bar">
+                    <div class="section-bar-head">
+                        <div class="section-bar-titles">
+                            <h2 class="section-console-title">Registros Textuais</h2>
+                        </div>
+                        <span id="visible-count-textos" class="section-visible-count">0 visíveis</span>
+                    </div>
+                    <div id="filters-textos" class="sector-filter-chips" role="group" aria-label="Filtrar textos por categoria"></div>
+                </div>
                 <div id="grid-textos" class="cards-grid"></div>
             </section>
 
             <!-- Section 3: Áudios -->
             <section id="section-audios" class="catalog-section hidden" aria-label="Áudios">
+                <div class="section-console-bar">
+                    <div class="section-bar-head">
+                        <div class="section-bar-titles">
+                            <h2 class="section-console-title">Frequências Sonoras</h2>
+                        </div>
+                        <span id="visible-count-audios" class="section-visible-count">0 visíveis</span>
+                    </div>
+                    <div id="filters-audios" class="sector-filter-chips" role="group" aria-label="Filtrar áudios por categoria"></div>
+                </div>
                 <div id="grid-audios" class="cards-grid audio-grid"></div>
             </section>
 
             <!-- Section 4: Vídeos -->
             <section id="section-videos" class="catalog-section hidden" aria-label="Vídeos">
+                <div class="section-console-bar">
+                    <div class="section-bar-head">
+                        <div class="section-bar-titles">
+                            <h2 class="section-console-title">Registros Visuais &amp; Técnicos</h2>
+                        </div>
+                        <span id="visible-count-videos" class="section-visible-count">0 visíveis</span>
+                    </div>
+                    <div id="filters-videos" class="sector-filter-chips" role="group" aria-label="Filtrar vídeos por categoria"></div>
+                </div>
                 <div id="grid-videos" class="cards-grid video-grid"></div>
             </section>
 
-
-            <!-- Section 6: Story Reader Modal Overlay -->
-            <div id="story-reader" class="story-modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Leitor de Histórias">
-                <div class="story-modal-backdrop" onclick="closeStory()"></div>
-
-                <!-- External Close (X) Button (Floating cleanly at top-right of the viewport) -->
-                <button id="btn-reader-close-ext" class="story-external-close-btn" type="button" onclick="closeStory()" aria-label="Fechar leitor" title="Fechar (ESC)">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-
-                <!-- Subtle Side Carousel Arrows (Outside dialog) -->
-                <button id="btn-story-prev-side" class="story-side-arrow story-side-arrow-prev" type="button" onclick="prevStory()" aria-label="História anterior" title="História anterior (Seta Esquerda)">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <polyline points="15 18 9 12 15 6"></polyline>
-                    </svg>
-                </button>
-
-                <button id="btn-story-next-side" class="story-side-arrow story-side-arrow-next" type="button" onclick="nextStory()" aria-label="Próxima história" title="Próxima história (Seta Direita)">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                </button>
-
-                <!-- Modal Stage (Flex-column wrapper) -->
-                <div class="story-modal-stage">
-
-                    <!-- Compact Adjacent Floating Toolbar positioned right above the reading box -->
-                    <div id="reader-toolbar" class="reader-toolbar compact-reader-toolbar" role="toolbar" aria-label="Barra de Conforto e Compartilhamento">
-                        <div class="reader-controls-cluster">
-                            <!-- Font Size Adjustment (Compact, no px display) -->
-                            <div class="reader-tool-item" title="Ajuste do tamanho do texto">
-                                <button id="btn-font-dec" class="reader-icon-btn" type="button" aria-label="Diminuir tamanho da fonte" onclick="adjustStoryFontSize(-1)">
-                                    <span class="btn-text-glyph">A-</span>
-                                </button>
-                                <button id="btn-font-inc" class="reader-icon-btn" type="button" aria-label="Aumentar tamanho da fonte" onclick="adjustStoryFontSize(1)">
-                                    <span class="btn-text-glyph">A+</span>
-                                </button>
-                            </div>
-
-                            <!-- Typography Selector -->
-                            <div class="reader-tool-item" title="Família tipográfica">
-                                <label for="reader-font-select" class="reader-label-tiny">FONTE:</label>
-                                <select id="reader-font-select" class="reader-select" aria-label="Família tipográfica de leitura" onchange="setStoryFontFamily(this.value)">
-                                    <option value="serif">Serif</option>
-                                    <option value="sans" selected>Sans</option>
-                                    <option value="mono">Mono</option>
-                                </select>
-                            </div>
-
-                            <!-- Column Width Selector (Compact, no ch display) -->
-                            <div class="reader-tool-item" title="Largura da coluna">
-                                <label for="reader-width-select" class="reader-label-tiny">COLUNA:</label>
-                                <select id="reader-width-select" class="reader-select" aria-label="Largura da coluna de texto" onchange="setStoryColumnWidth(this.value)">
-                                    <option value="narrow">Fino</option>
-                                    <option value="default" selected>Normal</option>
-                                    <option value="wide">Largo</option>
-                                </select>
-                            </div>
-
-                            <!-- Contrast Selector (Color/Contrast Icon instead of text label) -->
-                            <div class="reader-tool-item" title="Contraste de leitura">
-                                <label for="reader-contrast-select" class="reader-contrast-icon" aria-label="Contraste de leitura">
-                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="9"></circle>
-                                        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path>
-                                    </svg>
-                                </label>
-                                <select id="reader-contrast-select" class="reader-select" aria-label="Modo de contraste do leitor" onchange="setStoryContrastTheme(this.value)">
-                                    <option value="abyssal" selected>Abissal</option>
-                                    <option value="matrix">Matrix</option>
-                                    <option value="amber">Âmbar</option>
-                                    <option value="light">Luz</option>
-                                </select>
-                            </div>
-
-                            <!-- Text-to-Speech Accessibility Controls (Speed unlocked only when active) -->
-                            <div class="reader-tool-item reader-tts-group" role="group" aria-label="Narração por voz (Text-to-Speech)">
-                                <button id="btn-tts-toggle" class="reader-icon-btn tts-btn" type="button" onclick="toggleStoryTTS()" aria-label="Ouvir história (narração por voz)" title="Ouvir história (Text-to-Speech)">
-                                    <svg id="tts-icon-play" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                                    </svg>
-                                    <svg id="tts-icon-pause" class="hidden" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                        <rect x="6" y="4" width="4" height="16"></rect>
-                                        <rect x="14" y="4" width="4" height="16"></rect>
-                                    </svg>
-                                </button>
-                                <button id="btn-tts-stop" class="reader-icon-btn tts-stop-btn hidden" type="button" onclick="stopStoryTTS()" aria-label="Parar narração" title="Parar narração">
-                                    <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true">
-                                        <rect x="5" y="5" width="14" height="14" rx="1"></rect>
-                                    </svg>
-                                </button>
-                                <select id="tts-rate-select" class="reader-select tts-rate-select hidden" aria-label="Velocidade da narração" title="Velocidade da narração" onchange="setStoryTTSRate(this.value)">
-                                    <option value="0.85">0.85x</option>
-                                    <option value="1" selected>1.0x</option>
-                                    <option value="1.25">1.25x</option>
-                                    <option value="1.5">1.5x</option>
-                                </select>
-                            </div>
+            <!-- Section 5: Jogos -->
+            <section id="section-jogos" class="catalog-section hidden" aria-label="Jogos">
+                <div class="section-console-bar">
+                    <div class="section-bar-head">
+                        <div class="section-bar-titles">
+                            <h2 class="section-console-title">Jogos &amp; Produções</h2>
                         </div>
-
-                        <!-- Share Controls Cluster -->
-                        <div class="reader-share-cluster" role="group" aria-label="Compartilhar história">
-                            <button id="btn-copy-link" class="reader-share-btn share-icon-only btn-copy-link" type="button" onclick="copyStoryLink()" aria-label="Copiar link direto" title="Copiar link">
-                                <svg id="copy-link-icon-default" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                                </svg>
-                                <svg id="copy-link-icon-check" class="hidden" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                            </button>
-
-                            <button class="reader-share-btn share-icon-only" type="button" onclick="shareStory('whatsapp')" aria-label="Compartilhar no WhatsApp" title="WhatsApp">
-                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                                </svg>
-                            </button>
-
-                            <button class="reader-share-btn share-icon-only" type="button" onclick="shareStory('x')" aria-label="Compartilhar no X (Twitter)" title="X (Twitter)">
-                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
-                                </svg>
-                            </button>
-
-                            <button class="reader-share-btn share-icon-only" type="button" onclick="shareStory('facebook')" aria-label="Compartilhar no Facebook" title="Facebook">
-                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                                </svg>
-                            </button>
-
-                            <button class="reader-share-btn share-icon-only" type="button" onclick="shareStory('telegram')" aria-label="Compartilhar no Telegram" title="Telegram">
-                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <line x1="22" y1="2" x2="11" y2="13"></line>
-                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                                </svg>
-                            </button>
-                        </div>
+                        <span id="visible-count-jogos" class="section-visible-count">0 visíveis</span>
                     </div>
-
-                    <!-- Story Popup Dialog (Contains ONLY the reading content) -->
-                    <div class="story-popup-dialog" id="story-popup-dialog" role="document">
-                        <!-- Story Body (Markdown rendered) -->
-                        <article id="story-body" class="markdown-content story-body-content"></article>
-
-                        <!-- Connected Multiverse Records (relatedIds) -->
-                        <div id="story-related-section" class="story-related-block hidden">
-                            <div class="block-hud-title">
-                                <span class="block-accent">∷</span>
-                                <span>REGISTROS CONECTADOS NO MULTIVERSO</span>
-                                <span class="block-accent">∷</span>
-                            </div>
-                            <p class="related-desc">Outras histórias, frequências sonoras e visões associadas a esta dimensão:</p>
-                            <div id="story-related-grid" class="cards-grid"></div>
-                        </div>
-                    </div>
-
+                    <div id="filters-jogos" class="sector-filter-chips" role="group" aria-label="Filtrar jogos por categoria"></div>
                 </div>
-            </div>
+                <div id="grid-jogos" class="cards-grid"></div>
+            </section>
 
         </main>
 
-        <!-- Search Overlay Modal -->
-        <div id="search-overlay" class="search-overlay hidden" role="dialog" aria-modal="true" aria-label="Pesquisar nos Arquivos">
-            <div class="search-overlay-backdrop" onclick="closeSearchOverlay()"></div>
-            <div class="search-overlay-dialog">
-                <div class="search-overlay-header">
-                    <div class="search-overlay-input-wrap">
-                        <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
-                        <input type="search" id="overlay-search-input" class="search-overlay-input" placeholder="Buscar textos, áudios e vídeos..." autocomplete="off">
+        <!-- Footer -->
+        <footer class="portal-footer" role="contentinfo">
+            <div class="footer-busbar-line" aria-hidden="true"></div>
+            <p class="copyright-text">
+                &copy; Esquizofrenia Estelar &mdash; Os Arquivos do Multiverso &mdash; por Insomnia.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- ======================================================================
+         MODAIS TOP-LEVEL (Fora de .site-wrapper para stacking context limpo)
+         ====================================================================== -->
+
+    <!-- Story Reader Modal Overlay -->
+    <div id="story-reader" class="story-modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Leitor de Histórias">
+        <div class="story-modal-backdrop" onclick="closeStory()"></div>
+
+        <!-- External Close (X) Button (Desktop floating cleanly at top-right) -->
+        <button id="btn-reader-close-ext" class="story-external-close-btn" type="button" onclick="closeStory()" aria-label="Fechar leitor" title="Fechar (ESC)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <!-- Subtle Side Carousel Arrows (Outside dialog on desktop, docked bar on mobile) -->
+        <button id="btn-story-prev-side" class="story-side-arrow story-side-arrow-prev" type="button" onclick="prevStory()" aria-label="História anterior" title="História anterior (Seta Esquerda)">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+
+        <button id="btn-story-next-side" class="story-side-arrow story-side-arrow-next" type="button" onclick="nextStory()" aria-label="Próxima história" title="Próxima história (Seta Direita)">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+
+        <!-- Modal Stage (Flex-column wrapper) -->
+        <div class="story-modal-stage">
+
+            <!-- Compact Adjacent Floating Toolbar positioned right above the reading box -->
+            <div id="reader-toolbar" class="reader-toolbar compact-reader-toolbar" role="toolbar" aria-label="Barra de Conforto e Compartilhamento">
+                <div class="reader-controls-cluster">
+                    <!-- Font Size Adjustment -->
+                    <div class="reader-tool-item" title="Ajuste do tamanho do texto">
+                        <button id="btn-font-dec" class="reader-icon-btn" type="button" aria-label="Diminuir tamanho da fonte" onclick="adjustStoryFontSize(-1)">
+                            <span class="btn-text-glyph">A-</span>
+                        </button>
+                        <button id="btn-font-inc" class="reader-icon-btn" type="button" aria-label="Aumentar tamanho da fonte" onclick="adjustStoryFontSize(1)">
+                            <span class="btn-text-glyph">A+</span>
+                        </button>
                     </div>
-                    <button class="search-overlay-close-btn" type="button" onclick="closeSearchOverlay()" aria-label="Fechar pesquisa" title="Fechar (ESC)">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+
+                    <!-- Typography Selector -->
+                    <div class="reader-tool-item" title="Família tipográfica">
+                        <label for="reader-font-select" class="reader-label-tiny">FONTE:</label>
+                        <select id="reader-font-select" class="reader-select" aria-label="Família tipográfica de leitura" onchange="setStoryFontFamily(this.value)">
+                            <option value="serif">Serif</option>
+                            <option value="sans" selected>Sans</option>
+                            <option value="mono">Mono</option>
+                        </select>
+                    </div>
+
+                    <!-- Column Width Selector -->
+                    <div class="reader-tool-item reader-tool-width" title="Largura da coluna">
+                        <label for="reader-width-select" class="reader-label-tiny">COLUNA:</label>
+                        <select id="reader-width-select" class="reader-select" aria-label="Largura da coluna de texto" onchange="setStoryColumnWidth(this.value)">
+                            <option value="narrow">Fino</option>
+                            <option value="default" selected>Normal</option>
+                            <option value="wide">Largo</option>
+                        </select>
+                    </div>
+
+                    <!-- Contrast Selector -->
+                    <div class="reader-tool-item" title="Contraste de leitura">
+                        <label for="reader-contrast-select" class="reader-contrast-icon" aria-label="Contraste de leitura">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path>
+                            </svg>
+                        </label>
+                        <select id="reader-contrast-select" class="reader-select" aria-label="Modo de contraste do leitor" onchange="setStoryContrastTheme(this.value)">
+                            <option value="abyssal" selected>Abissal</option>
+                            <option value="matrix">Matrix</option>
+                            <option value="amber">Âmbar</option>
+                            <option value="light">Luz</option>
+                        </select>
+                    </div>
+
+                    <!-- Text-to-Speech Accessibility Controls -->
+                    <div class="reader-tool-item reader-tts-group" role="group" aria-label="Narração por voz (Text-to-Speech)">
+                        <button id="btn-tts-toggle" class="reader-icon-btn tts-btn" type="button" onclick="toggleStoryTTS()" aria-pressed="false" aria-label="Ouvir história (narração por voz)" title="Ouvir história (Text-to-Speech)">
+                            <svg id="tts-icon-play" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                            </svg>
+                            <svg id="tts-icon-pause" class="hidden" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <rect x="6" y="4" width="4" height="16"></rect>
+                                <rect x="14" y="4" width="4" height="16"></rect>
+                            </svg>
+                        </button>
+                        <button id="btn-tts-stop" class="reader-icon-btn tts-stop-btn hidden" type="button" onclick="stopStoryTTS()" aria-label="Parar narração" title="Parar narração">
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true">
+                                <rect x="5" y="5" width="14" height="14" rx="1"></rect>
+                            </svg>
+                        </button>
+                        <select id="tts-rate-select" class="reader-select tts-rate-select hidden" aria-label="Velocidade da narração" title="Velocidade da narração" onchange="setStoryTTSRate(this.value)">
+                            <option value="0.85">0.85x</option>
+                            <option value="1" selected>1.0x</option>
+                            <option value="1.25">1.25x</option>
+                            <option value="1.5">1.5x</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Share Controls Cluster + Integrated Inline Close for Mobile -->
+                <div class="reader-share-cluster" role="group" aria-label="Compartilhar história">
+                    <button id="btn-copy-link" class="reader-share-btn share-icon-only btn-copy-link" type="button" onclick="copyStoryLink()" aria-label="Copiar link direto" title="Copiar link">
+                        <svg id="copy-link-icon-default" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                        </svg>
+                        <svg id="copy-link-icon-check" class="hidden" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </button>
+
+                    <button class="reader-share-btn share-icon-only" type="button" onclick="shareStory('whatsapp')" aria-label="Compartilhar no WhatsApp" title="WhatsApp">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                    </button>
+
+                    <button class="reader-share-btn share-icon-only" type="button" onclick="shareStory('x')" aria-label="Compartilhar no X (Twitter)" title="X (Twitter)">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                        </svg>
+                    </button>
+
+                    <button class="reader-share-btn share-icon-only" type="button" onclick="shareStory('facebook')" aria-label="Compartilhar no Facebook" title="Facebook">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </button>
+
+                    <button class="reader-share-btn share-icon-only" type="button" onclick="shareStory('telegram')" aria-label="Compartilhar no Telegram" title="Telegram">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+
+                    <button id="btn-reader-close-inline" class="reader-share-btn reader-inline-close-btn" type="button" onclick="closeStory()" aria-label="Fechar leitor" title="Fechar (ESC)">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                             <line x1="18" y1="6" x2="6" y2="18"></line>
                             <line x1="6" y1="6" x2="18" y2="18"></line>
                         </svg>
                     </button>
                 </div>
-                <div id="search-overlay-results" class="search-overlay-results">
-                    <div class="search-empty-state">Digite um termo para pesquisar em todos os registros do multiverso...</div>
+            </div>
+
+            <!-- Story Popup Dialog (Contains reading content and optional game launcher/embed) -->
+            <div class="story-popup-dialog" id="story-popup-dialog" role="document">
+                <!-- Game Launcher / Embed Panel (Active when viewing type === 'game') -->
+                <div id="story-game-panel" class="story-game-panel hidden"></div>
+
+                <!-- Story Body (Markdown rendered) -->
+                <article id="story-body" class="markdown-content story-body-content"></article>
+
+                <!-- Connected Multiverse Records (relatedIds) -->
+                <div id="story-related-section" class="story-related-block hidden">
+                    <div class="block-hud-title">
+                        <span class="block-accent">∷</span>
+                        <span>REGISTROS CONECTADOS NO MULTIVERSO</span>
+                        <span class="block-accent">∷</span>
+                    </div>
+                    <p class="related-desc">Outras histórias, frequências sonoras e visões associadas a esta dimensão:</p>
+                    <div id="story-related-grid" class="cards-grid"></div>
                 </div>
             </div>
-        </div>
 
-        <!-- High-Resolution Image Lightbox Modal -->
-        <div id="image-lightbox" class="lightbox-modal hidden" role="dialog" aria-modal="true" aria-label="Visualizador de Imagem em Alta Resolução">
-            <div class="lightbox-backdrop" onclick="closeLightbox()"></div>
-            <div class="lightbox-dialog">
-                <button class="lightbox-close-btn" type="button" onclick="closeLightbox()" aria-label="Fechar visualizador de imagem" title="Fechar (ESC)">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        </div>
+    </div>
+
+    <!-- Search Overlay Modal -->
+    <div id="search-overlay" class="search-overlay hidden" role="dialog" aria-modal="true" aria-label="Pesquisar nos Arquivos">
+        <div class="search-overlay-backdrop" onclick="closeSearchOverlay()"></div>
+        <div class="search-overlay-dialog">
+            <div class="search-overlay-header">
+                <div class="search-overlay-input-wrap">
+                    <svg class="search-overlay-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="search" id="overlay-search-input" class="search-overlay-input" placeholder="Buscar textos, áudios e vídeos..." autocomplete="off">
+                </div>
+                <button id="btn-search-close" class="search-overlay-close-btn" type="button" onclick="closeSearchOverlay()" aria-label="Fechar pesquisa" title="Fechar (ESC)">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
                     </svg>
                 </button>
-                <div class="lightbox-image-container">
-                    <img id="lightbox-img" src="" alt="" class="lightbox-img">
-                </div>
-                <div id="lightbox-caption" class="lightbox-caption"></div>
+            </div>
+            <div id="search-overlay-results" class="search-overlay-results">
+                <div class="search-empty-state">Digite um termo para pesquisar em todos os registros do multiverso...</div>
             </div>
         </div>
+    </div>
 
-        <!-- Footer -->
-        <footer class="portal-footer" role="contentinfo">
-            <p class="copyright-text">
-                &copy; 2025&ndash;2026 Esquizofrenia Estelar &mdash; Os Arquivos do Multiverso &mdash; por Insomnia.
-            </p>
-        </footer>
-
+    <!-- High-Resolution Image Lightbox Modal -->
+    <div id="image-lightbox" class="lightbox-modal hidden" role="dialog" aria-modal="true" aria-label="Visualizador de Imagem em Alta Resolução">
+        <div class="lightbox-backdrop" onclick="closeLightbox()"></div>
+        <div class="lightbox-dialog">
+            <button id="btn-lightbox-close" class="lightbox-close-btn" type="button" onclick="closeLightbox()" aria-label="Fechar visualizador de imagem" title="Fechar (ESC)">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="lightbox-image-container">
+                <img id="lightbox-img" src="" alt="" class="lightbox-img">
+            </div>
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
     </div>
 
     <!-- Showdown Markdown Library -->

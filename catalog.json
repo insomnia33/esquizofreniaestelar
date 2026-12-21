@@ -7,7 +7,8 @@
     "Crônicas & Sagas",
     "Transmissões Sonoras",
     "Registros Visuais",
-    "Arquivos Técnicos"
+    "Arquivos Técnicos",
+    "Arcade & Web Games"
   ],
   "items": [
     {
@@ -133,6 +134,34 @@
       "relatedIds": [
         "01-os-arquivistas"
       ]
+    },
+    {
+      "id": "game-couple-tennis-1999",
+      "title": "CoupleTennis 1999",
+      "slug": "couple-tennis-1999",
+      "type": "game",
+      "status": "published",
+      "category": "Arcade & Web Games",
+      "saga": "Millenium Tournament",
+      "tags": [
+        "Arcade",
+        "Tênis",
+        "Web Game",
+        "1999"
+      ],
+      "summary": "Millenium Tournament Arcade Tennis — jogo arcade de tênis para navegador. Acesse para jogar, ver capturas e acompanhar notas do desenvolvimento.",
+      "coverImage": "",
+      "file": "texts/game_couple_tennis.md",
+      "url": "https://coupletennis.pcesar333.workers.dev/",
+      "embedGame": true,
+      "heavyGame": false,
+      "embedLayout": "portrait",
+      "embedWidth": "",
+      "embedHeight": "",
+      "ctaLabel": "JOGAR AGORA",
+      "readingTime": 1,
+      "createdAt": "2026-12-21",
+      "relatedIds": []
     }
   ],
   "notes": [

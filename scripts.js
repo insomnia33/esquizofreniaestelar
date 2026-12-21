@@ -29,7 +29,8 @@
             "Crônicas & Sagas",
             "Transmissões Sonoras",
             "Registros Visuais",
-            "Arquivos Técnicos"
+            "Arquivos Técnicos",
+            "Arcade & Web Games"
         ],
         items: [
             {
@@ -155,6 +156,34 @@
                 relatedIds: [
                     "01-os-arquivistas"
                 ]
+            },
+            {
+                id: "game-couple-tennis-1999",
+                title: "CoupleTennis 1999",
+                slug: "couple-tennis-1999",
+                type: "game",
+                status: "published",
+                category: "Arcade & Web Games",
+                saga: "Millenium Tournament",
+                tags: [
+                    "Arcade",
+                    "Tênis",
+                    "Web Game",
+                    "1999"
+                ],
+                summary: "Millenium Tournament Arcade Tennis — jogo arcade de tênis para navegador. Acesse para jogar, ver capturas e acompanhar notas do desenvolvimento.",
+                coverImage: "",
+                file: "texts/game_couple_tennis.md",
+                url: "https://coupletennis.pcesar333.workers.dev/",
+                embedGame: true,
+                heavyGame: false,
+                embedLayout: "portrait",
+                embedWidth: "",
+                embedHeight: "",
+                ctaLabel: "JOGAR AGORA",
+                readingTime: 1,
+                createdAt: "2026-12-21",
+                relatedIds: []
             }
         ],
         notes: [
@@ -189,9 +218,10 @@
 
     // Built-in Real Content for Markdown Text Files (guarantees immediate rendering on file://)
     var DEFAULT_TEXT_FILES = {
-        "texts/intro.md": "# Bem-vindo aos Arquivos do Multiverso\n\nDiante de você, o futuro da humanidade desdobra-se — um cosmos onde o familiar dissolve-se no extraordinário. Imagine a luz de um sol artificial filtrando-se pelas frestas de uma megaestrutura, tão colossal que, à distância, confunde-se com uma constelação feita pela mão humana.  \n\nNo coração desse universo pulsante, ergue-se o o Computador no Fim do Universo, um Cérebro de Matriosca, obra-prima da engenhosidade da vida, uma catedral de neurônios sintéticos que abriga trilhões de mentes vivendo incontáveis cenários. Alimentadas pela energia de uma estrela branca, essas consciências habitam realidades virtuais — sonhos eternos moldados pela curiosidade do universo em conhecer a si mesmo.  \n\nA missão de vigiar esse equilíbrio delicado são dos Maltuks, arquivistas e sacerdotes enigmáticos, cujos segredos serão cantados adiante por eles mesmos, e suas máquinas sencientes zeladoras. Juntos, enfrentam catástrofes cósmicas enquanto selecionam as realidades dignas de compor O Arquivo.  \n\nCada história aqui preservada é um universo em si mesma. Cada linha que você lerá a seguir é uma fenda por onde escapa o infinito. Parabéns por chegar até aqui, pois além desse portal da quinta dimensão, estão os Arquivos do Multiverso.",
+        "texts/intro.md": "# Bem-vindo aos Arquivos do Multiverso\n\nDiante de você, o futuro da humanidade desdobra-se — um cosmos onde o familiar dissolve-se no extraordinário. Imagine a luz de um sol artificial filtrando-se pelas frestas de uma megaestrutura, tão colossal que, à distância, confunde-se com uma constelação feita pela mão humana.  \n\nNo coração desse universo pulsante, ergue-se o Computador no Fim do Universo, um Cérebro de Matriosca, obra-prima da engenhosidade da vida, uma catedral de neurônios sintéticos que abriga trilhões de mentes vivendo incontáveis cenários. Alimentadas pela energia de uma estrela branca, essas consciências habitam realidades virtuais — sonhos eternos moldados pela curiosidade do universo em conhecer a si mesmo.  \n\nA missão de vigiar esse equilíbrio delicado são dos Maltuks, arquivistas e sacerdotes enigmáticos, cujos segredos serão cantados adiante por eles mesmos, e suas máquinas sencientes zeladoras.  \n\nCada história aqui preservada é um universo em si mesma. Cada linha que você lerá a seguir é uma fenda por onde escapa o infinito. Parabéns por chegar até aqui, pois além desse portal da quinta dimensão, estão os Arquivos do Multiverso.",
         "texts/01_os_arquivistas.md": "# Os Arquivistas\n\n* Apresentação do primeiro contato com um Maltuk (O Arquivista)\n* Contar a história dos Maltuks e seu propósito\n* Os Maltuks cantam canções em vibrações inexplicáveis, somente presenciando tal proeza para compreender esse fenômeno. Aqui é uma tradução descritiva auxiliada pelas máquinas sencientes, o sistema que permite a interação entre nós seres vivos dessa dimensão, e os arautos do fim do mundo\n* \n\nMaltuk Arquivista\n<img src=\"images/maltuk1.webp\" alt=\"Maltuk e seu manto\" width=\"333\"/>\n\nMaltuk Priestess\n<img src=\"images/maltuk2.webp\" alt=\"Maltuk Priestess\" width=\"333\"/>",
-        "texts/02_metamorphis.md": "# A Saga Metamorphis\n\n## Prelúdio do Caos\n\n* Transcrever aqui as notas do papel sobre a história da formação, ascenção e declínio do Conselho Solar da Nova Era.\n\nEsboço inicial do banner:\n* Os Maltuks ao centro deveriam ser mais insetídeos\n* Os Thyrexianos mecanos da esquerda ao meio são mais reptlianos tecnologicos\n\n\n<img src=\"images/conselho_solar_01.webp\" alt=\"Maltuk e seu manto\" width=\"333\"/>"
+        "texts/02_metamorphis.md": "# A Saga Metamorphis\n\n## Prelúdio do Caos\n\n* Transcrever aqui as notas do papel sobre a história da formação, ascenção e declínio do Conselho Solar da Nova Era.\n\nEsboço inicial do banner:\n* Os Maltuks ao centro deveriam ser mais insetídeos\n* Os Thyrexianos mecanos da esquerda ao meio são mais reptlianos tecnologicos\n\n\n<img src=\"images/conselho_solar_01.webp\" alt=\"Maltuk e seu manto\" width=\"333\"/>",
+        "texts/game_couple_tennis.md": "# CoupleTennis 1999 — Millenium Tournament Arcade Tennis\n\n## Sobre o Jogo\n\n*Espaço reservado para apresentar a proposta, a inspiração retrô e os controles de CoupleTennis 1999.*\n\nUse o botão **JOGAR AGORA** acima para abrir o jogo diretamente no navegador ou ative **INCORPORAR NO PORTAL** para experimentar dentro desta janela.\n\n## Capturas de Tela\n\n*Adicione prints e imagens do jogo aqui pelo Studio utilizando o botão **+ Imagem**.*\n\n## Bastidores & Notas de Desenvolvimento\n\n*Registre aqui ideias, mecânicas, atualizações do torneio ou curiosidades sobre a produção.*"
     };
 
     // Built-in Default Theme
@@ -255,6 +285,13 @@
         theme: JSON.parse(JSON.stringify(DEFAULT_THEME)),
         activeSection: 'intro',
         activeStory: null,
+        activeFilters: {
+            textos: 'all',
+            audios: 'all',
+            videos: 'all',
+            jogos: 'all'
+        },
+        lastFocusedEl: null,
         readerPrefs: {
             prefsVersion: 2,
             fontSize: 20,
@@ -263,6 +300,202 @@
             contrast: 'abyssal'
         }
     };
+
+    /* ------------------------------------------------------------------------
+       Procedural Web Audio Synthesizer (Tactile Zion UI Micro-Sounds)
+       Zero external audio files; subtle gain; respects prefers-reduced-motion
+       ------------------------------------------------------------------------ */
+    var prefersReducedMotionQuery = (typeof window !== 'undefined' && window.matchMedia)
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
+
+    var ArchiveSFX = {
+        ctx: null,
+        enabled: true,
+        lastHoverTime: 0,
+        init: function() {
+            var defaultEnabled = !(prefersReducedMotionQuery && prefersReducedMotionQuery.matches);
+            try {
+                var saved = localStorage.getItem('ee_ui_sfx');
+                if (saved === '0') defaultEnabled = false;
+                else if (saved === '1') defaultEnabled = true;
+            } catch (e) {
+                // Ignore storage errors
+            }
+            this.enabled = defaultEnabled;
+            this.syncButtonUI();
+        },
+        _ensureContext: function() {
+            if (!this.enabled) return null;
+            var AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!this.ctx) {
+                try {
+                    this.ctx = new AudioCtx();
+                } catch (e) {
+                    return null;
+                }
+            }
+            if (this.ctx.state === 'suspended') {
+                this.ctx.resume().catch(function() {});
+            }
+            return this.ctx;
+        },
+        syncButtonUI: function() {
+            var btn = document.getElementById('btn-sfx-toggle');
+            var onIcon = document.getElementById('sfx-icon-on');
+            var offIcon = document.getElementById('sfx-icon-off');
+            if (btn) {
+                btn.classList.toggle('is-active', this.enabled);
+                btn.setAttribute('aria-pressed', this.enabled ? 'true' : 'false');
+            }
+            if (onIcon) onIcon.classList.toggle('hidden', !this.enabled);
+            if (offIcon) offIcon.classList.toggle('hidden', this.enabled);
+        },
+        toggle: function() {
+            this.enabled = !this.enabled;
+            try {
+                localStorage.setItem('ee_ui_sfx', this.enabled ? '1' : '0');
+            } catch (e) {
+                // Ignore
+            }
+            this.syncButtonUI();
+            if (this.enabled) {
+                this.switchTab();
+            }
+        },
+        hover: function() {
+            var now = Date.now();
+            if (now - this.lastHoverTime < 85) return;
+            this.lastHoverTime = now;
+            var ctx = this._ensureContext();
+            if (!ctx || ctx.state !== 'running') return;
+            var t = ctx.currentTime;
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1320, t);
+            osc.frequency.exponentialRampToValueAtTime(1680, t + 0.028);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(0.022, t + 0.005);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.035);
+        },
+        switchTab: function() {
+            var ctx = this._ensureContext();
+            if (!ctx) return;
+            var t = ctx.currentTime;
+            var filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(2200, t);
+            filter.connect(ctx.destination);
+            [528, 792].forEach(function(freq, idx) {
+                var osc = ctx.createOscillator();
+                var gain = ctx.createGain();
+                osc.type = idx === 0 ? 'sine' : 'triangle';
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.0001, t);
+                gain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.032 : 0.016, t + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+                osc.connect(gain);
+                gain.connect(filter);
+                osc.start(t);
+                osc.stop(t + 0.14);
+            });
+        },
+        openArchive: function() {
+            var ctx = this._ensureContext();
+            if (!ctx) return;
+            var t = ctx.currentTime;
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(440, t);
+            osc.frequency.exponentialRampToValueAtTime(880, t + 0.14);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(0.03, t + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.17);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.18);
+        }
+    };
+
+    function toggleArchiveSFX() {
+        ArchiveSFX.toggle();
+    }
+
+    function toggleCosmosMotion() {
+        if (!window.CosmosEngine) return;
+        var isPaused = window.CosmosEngine.toggleManualPause();
+        var btn = document.getElementById('btn-cosmos-toggle');
+        if (btn) {
+            btn.classList.toggle('is-active', !isPaused);
+            btn.setAttribute('aria-pressed', isPaused ? 'false' : 'true');
+            btn.title = isPaused ? 'Retomar animação de fundo' : 'Pausar animação de fundo';
+        }
+        ArchiveSFX.switchTab();
+    }
+
+    /* ------------------------------------------------------------------------
+       Matrix Glyph Scramble Effect for HUD Sector Readouts
+       ------------------------------------------------------------------------ */
+    var SCRAMBLE_GLYPHS = '01ƎΛΔΩΨΣ◈∷';
+    var scrambleTimer = null;
+
+    function scrambleText(el, targetText) {
+        if (!el) return;
+        if (scrambleTimer) {
+            clearInterval(scrambleTimer);
+            scrambleTimer = null;
+        }
+        if (prefersReducedMotionQuery && prefersReducedMotionQuery.matches) {
+            el.textContent = targetText;
+            return;
+        }
+        var iteration = 0;
+        var len = targetText.length;
+        scrambleTimer = setInterval(function() {
+            var out = '';
+            for (var i = 0; i < len; i++) {
+                var ch = targetText.charAt(i);
+                if (ch === ' ' || ch === '/' || i < iteration) {
+                    out += ch;
+                } else {
+                    out += SCRAMBLE_GLYPHS.charAt(Math.floor(Math.random() * SCRAMBLE_GLYPHS.length));
+                }
+            }
+            el.textContent = out;
+            iteration += 1.65;
+            if (iteration >= len) {
+                clearInterval(scrambleTimer);
+                scrambleTimer = null;
+                el.textContent = targetText;
+            }
+        }, 18);
+    }
+
+    var SECTOR_LABELS = {
+        intro: 'SETOR 00 // PORTAL CENTRAL',
+        textos: 'SETOR 01 // CRÔNICAS DE TEXTO',
+        audios: 'SETOR 02 // FREQUÊNCIAS SONORAS',
+        videos: 'SETOR 03 // REGISTROS VISUAIS',
+        jogos: 'SETOR 04 // JOGOS & PRODUÇÕES'
+    };
+
+    function syncModalBodyFlag() {
+        var sr = document.getElementById('story-reader');
+        var so = document.getElementById('search-overlay');
+        var lb = document.getElementById('image-lightbox');
+        var anyOpen = (sr && !sr.classList.contains('hidden')) ||
+                      (so && !so.classList.contains('hidden')) ||
+                      (lb && !lb.classList.contains('hidden'));
+        document.body.classList.toggle('has-modal-open', !!anyOpen);
+    }
 
     // Helper: Safely retrieve studio backup from localStorage
     function getStudioBackup() {
@@ -509,19 +742,32 @@
         handleHashRoute();
     }
 
-    // Update Navigation Count Badges (Textos, Áudios, Vídeos)
+    // Update Navigation & Intro Portal Deck Count Badges
     function updateNavigationBadges() {
         var textosCount = state.catalog.items.filter(function(i) { return i.type === 'text'; }).length;
         var audiosCount = state.catalog.items.filter(function(i) { return i.type === 'audio'; }).length;
         var videosCount = state.catalog.items.filter(function(i) { return i.type === 'video'; }).length;
+        var jogosCount = state.catalog.items.filter(function(i) { return i.type === 'game'; }).length;
 
         var elTextos = document.getElementById('badge-count-textos');
         var elAudios = document.getElementById('badge-count-audios');
         var elVideos = document.getElementById('badge-count-videos');
+        var elJogos = document.getElementById('badge-count-jogos');
 
         if (elTextos) elTextos.textContent = textosCount;
         if (elAudios) elAudios.textContent = audiosCount;
         if (elVideos) elVideos.textContent = videosCount;
+        if (elJogos) elJogos.textContent = jogosCount;
+
+        var dTextos = document.getElementById('deck-count-textos');
+        var dAudios = document.getElementById('deck-count-audios');
+        var dVideos = document.getElementById('deck-count-videos');
+        var dJogos = document.getElementById('deck-count-jogos');
+
+        if (dTextos) dTextos.textContent = textosCount + (textosCount === 1 ? ' registro' : ' registros');
+        if (dAudios) dAudios.textContent = audiosCount + (audiosCount === 1 ? ' frequência' : ' frequências');
+        if (dVideos) dVideos.textContent = videosCount + (videosCount === 1 ? ' transmissão' : ' transmissões');
+        if (dJogos) dJogos.textContent = jogosCount + (jogosCount === 1 ? ' jogo' : ' jogos');
     }
 
     /* ------------------------------------------------------------------------
@@ -532,111 +778,203 @@
         renderTextosSection();
         renderAudiosSection();
         renderVideosSection();
+        renderJogosSection();
     }
 
-    // Section 1: Intro (Visão de Entrada)
+    // Section 1: Intro (Visão de Entrada dentro do Console Holográfico)
     async function renderIntroSection() {
         var introContainer = document.getElementById('intro-markdown');
+        var ttsSlot = document.getElementById('intro-tts-slot');
         if (!introContainer) return;
 
         var md = await fetchMarkdownFile(state.catalog.introFile || 'texts/intro.md');
         if (md) {
             introContainer.innerHTML = converter.makeHtml(md);
 
-            // Inject discreet TTS control next to the intro title
+            // Preserve single semantic <h1> on page (portal title) by converting intro h1 to h2
             var h1 = introContainer.querySelector('h1');
             if (h1) {
-                var titleRow = document.createElement('div');
-                titleRow.className = 'intro-title-row';
-                h1.parentNode.insertBefore(titleRow, h1);
-                titleRow.appendChild(h1);
+                var h2 = document.createElement('h2');
+                h2.className = 'intro-display-heading';
+                h2.innerHTML = h1.innerHTML;
+                h1.parentNode.replaceChild(h2, h1);
+            }
 
-                var ttsControls = document.createElement('div');
-                ttsControls.className = 'intro-tts-controls';
-                ttsControls.setAttribute('role', 'group');
-                ttsControls.setAttribute('aria-label', 'Narração por voz da introdução');
-                ttsControls.innerHTML =
-                    '<button id="btn-intro-tts-toggle" class="reader-icon-btn tts-btn" type="button" onclick="toggleIntroTTS()" aria-label="Ouvir apresentação (narração por voz)" title="Ouvir apresentação">' +
-                        '<svg id="intro-tts-icon-play" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
-                            '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
-                            '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
-                            '<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>' +
-                        '</svg>' +
-                        '<svg id="intro-tts-icon-pause" class="hidden" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
-                            '<rect x="6" y="4" width="4" height="16"></rect>' +
-                            '<rect x="14" y="4" width="4" height="16"></rect>' +
-                        '</svg>' +
-                    '</button>' +
-                    '<button id="btn-intro-tts-stop" class="reader-icon-btn tts-stop-btn hidden" type="button" onclick="stopStoryTTS()" aria-label="Parar narração" title="Parar narração">' +
-                        '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true">' +
-                            '<rect x="5" y="5" width="14" height="14" rx="1"></rect>' +
-                        '</svg>' +
-                    '</button>' +
-                    '<select id="intro-tts-rate-select" class="reader-select tts-rate-select hidden" aria-label="Velocidade da narração" title="Velocidade da narração" onchange="setStoryTTSRate(this.value)">' +
-                        '<option value="0.85">0.85x</option>' +
-                        '<option value="1" selected>1.0x</option>' +
-                        '<option value="1.25">1.25x</option>' +
-                        '<option value="1.5">1.5x</option>' +
-                    '</select>';
-                titleRow.appendChild(ttsControls);
+            // Mount clear TTS control with label + equalizer inside the console header slot
+            if (ttsSlot) {
+                ttsSlot.innerHTML =
+                    '<div class="intro-tts-controls" role="group" aria-label="Narração por voz da introdução">' +
+                        '<button id="btn-intro-tts-toggle" class="intro-tts-btn tts-btn" type="button" onclick="toggleIntroTTS()" aria-pressed="false" aria-label="Ouvir apresentação (narração por voz)" title="Ouvir apresentação">' +
+                            '<svg id="intro-tts-icon-play" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+                                '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+                                '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+                            '</svg>' +
+                            '<svg id="intro-tts-icon-pause" class="hidden" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+                                '<rect x="6" y="4" width="4" height="16"></rect>' +
+                                '<rect x="14" y="4" width="4" height="16"></rect>' +
+                            '</svg>' +
+                            '<span class="tts-eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>' +
+                            '<span id="intro-tts-label">OUVIR</span>' +
+                        '</button>' +
+                        '<button id="btn-intro-tts-stop" class="reader-icon-btn tts-stop-btn hidden" type="button" onclick="stopStoryTTS()" aria-label="Parar narração" title="Parar narração">' +
+                            '<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true">' +
+                                '<rect x="5" y="5" width="14" height="14" rx="1"></rect>' +
+                            '</svg>' +
+                        '</button>' +
+                        '<select id="intro-tts-rate-select" class="reader-select tts-rate-select hidden" aria-label="Velocidade da narração" title="Velocidade da narração" onchange="setStoryTTSRate(this.value)">' +
+                            '<option value="0.85">0.85x</option>' +
+                            '<option value="1" selected>1.0x</option>' +
+                            '<option value="1.25">1.25x</option>' +
+                            '<option value="1.5">1.5x</option>' +
+                        '</select>' +
+                    '</div>';
             }
         } else {
             introContainer.innerHTML = '<p class="empty-message">Carregando apresentação dos Arquivos do Multiverso...</p>';
         }
     }
 
-    // Section 2: Textos
-    function renderTextosSection() {
-        var grid = document.getElementById('grid-textos');
+    // Dynamic Category Filter Renderer for each section
+    function renderSectorSection(sectionKey, itemType, emptyMessage) {
+        var grid = document.getElementById('grid-' + sectionKey);
+        var filterContainer = document.getElementById('filters-' + sectionKey);
+        var countEl = document.getElementById('visible-count-' + sectionKey);
         if (!grid) return;
-        var items = state.catalog.items.filter(function(item) { return item.type === 'text'; });
-        if (items.length === 0) {
-            grid.innerHTML = '<p class="empty-message">Nenhum texto publicado no momento.</p>';
+
+        var allItems = state.catalog.items.filter(function(item) { return item.type === itemType; });
+        if (allItems.length === 0) {
+            if (filterContainer) filterContainer.innerHTML = '';
+            if (countEl) countEl.textContent = '0 visíveis';
+            grid.innerHTML = '<p class="empty-message">' + emptyMessage + '</p>';
             return;
         }
-        grid.innerHTML = items.map(function(item) { return renderCardHTML(item); }).join('');
+
+        // Collect unique categories
+        var categories = [];
+        allItems.forEach(function(item) {
+            if (item.category && categories.indexOf(item.category) === -1) {
+                categories.push(item.category);
+            }
+        });
+
+        var activeFilter = state.activeFilters[sectionKey] || 'all';
+        if (activeFilter !== 'all' && categories.indexOf(activeFilter) === -1) {
+            activeFilter = 'all';
+            state.activeFilters[sectionKey] = 'all';
+        }
+
+        // Show filter chips only when there are 2+ categories in the sector
+        if (filterContainer) {
+            if (categories.length > 1) {
+                var chipsHtml = '<button type="button" class="sector-chip' + (activeFilter === 'all' ? ' active' : '') + '" onclick="setSectorFilter(\'' + sectionKey + '\', \'all\')">Todos (' + allItems.length + ')</button>';
+                categories.forEach(function(cat) {
+                    var cnt = allItems.filter(function(i) { return i.category === cat; }).length;
+                    var safeCat = escapeHtml(cat);
+                    var jsCat = String(cat).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    chipsHtml += '<button type="button" class="sector-chip' + (activeFilter === cat ? ' active' : '') + '" onclick="setSectorFilter(\'' + sectionKey + '\', \'' + jsCat + '\')">' + safeCat + ' (' + cnt + ')</button>';
+                });
+                filterContainer.innerHTML = chipsHtml;
+            } else {
+                filterContainer.innerHTML = '';
+            }
+        }
+
+        var visibleItems = activeFilter === 'all'
+            ? allItems
+            : allItems.filter(function(item) { return item.category === activeFilter; });
+
+        if (countEl) {
+            countEl.textContent = visibleItems.length + (visibleItems.length === 1 ? ' visível' : ' visíveis');
+        }
+
+        grid.innerHTML = visibleItems.map(function(item, idx) {
+            return renderCardHTML(item, idx + 1);
+        }).join('');
+    }
+
+    function setSectorFilter(sectionKey, category) {
+        state.activeFilters[sectionKey] = category || 'all';
+        ArchiveSFX.switchTab();
+        if (sectionKey === 'textos') renderTextosSection();
+        else if (sectionKey === 'audios') renderAudiosSection();
+        else if (sectionKey === 'videos') renderVideosSection();
+        else if (sectionKey === 'jogos') renderJogosSection();
+
+        var grid = document.getElementById('grid-' + sectionKey);
+        if (grid) {
+            grid.querySelectorAll('.cyber-card').forEach(function(card) {
+                card.classList.remove('matrix-entering');
+                void card.offsetWidth;
+                card.classList.add('matrix-entering');
+            });
+        }
+    }
+
+    // Section 2: Textos
+    function renderTextosSection() {
+        renderSectorSection('textos', 'text', 'Nenhum texto publicado no momento.');
     }
 
     // Section 3: Áudios
     function renderAudiosSection() {
-        var grid = document.getElementById('grid-audios');
-        if (!grid) return;
-        var items = state.catalog.items.filter(function(item) { return item.type === 'audio'; });
-        if (items.length === 0) {
-            grid.innerHTML = '<p class="empty-message">Nenhuma frequência de áudio publicada no momento.</p>';
-            return;
-        }
-        grid.innerHTML = items.map(function(item) { return renderCardHTML(item); }).join('');
+        renderSectorSection('audios', 'audio', 'Nenhuma frequência de áudio publicada no momento.');
     }
 
     // Section 4: Vídeos
     function renderVideosSection() {
-        var grid = document.getElementById('grid-videos');
-        if (!grid) return;
-        var items = state.catalog.items.filter(function(item) { return item.type === 'video'; });
-        if (items.length === 0) {
-            grid.innerHTML = '<p class="empty-message">Nenhum registro de vídeo publicado no momento.</p>';
-            return;
-        }
-        grid.innerHTML = items.map(function(item) { return renderCardHTML(item); }).join('');
+        renderSectorSection('videos', 'video', 'Nenhum registro de vídeo publicado no momento.');
     }
 
-    // Card Renderer for Text, Audio, and Video items
-    function renderCardHTML(item) {
+    // Section 5: Jogos
+    function renderJogosSection() {
+        renderSectorSection('jogos', 'game', 'Nenhum jogo publicado no momento.');
+    }
+
+    // Quantum Jump: Opens a random published record from the multiverse
+    function openRandomRecord() {
+        var items = state.catalog.items || [];
+        if (items.length === 0) return;
+        var chosen = items[Math.floor(Math.random() * items.length)];
+        ArchiveSFX.openArchive();
+        if (chosen.type === 'text' || chosen.type === 'game') {
+            openStory(chosen.slug || chosen.id);
+        } else {
+            var targetSection = chosen.type === 'audio' ? 'audios' : 'videos';
+            state.activeFilters[targetSection] = 'all';
+            if (targetSection === 'audios') renderAudiosSection();
+            else renderVideosSection();
+            navigateTo(targetSection);
+            setTimeout(function() {
+                var cardEl = document.querySelector('.cyber-card[data-id="' + chosen.id + '"]');
+                if (cardEl) {
+                    cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    cardEl.classList.remove('card-quantum-highlight');
+                    void cardEl.offsetWidth;
+                    cardEl.classList.add('card-quantum-highlight');
+                }
+            }, 140);
+        }
+    }
+
+    // Dossier Card Renderer for Text, Audio, Video, and Game items
+    function renderCardHTML(item, indexNum) {
         var isText = item.type === 'text';
+        var isGame = item.type === 'game';
+        var isReadable = isText || isGame;
         var isAudio = item.type === 'audio';
         var isVideo = item.type === 'video';
         var targetParam = escapeHtml(item.slug || item.id);
+        var codeNum = String(indexNum || 1).padStart(2, '0');
 
         // Media Frame or Banner
         var mediaHtml = '';
-        if (isText) {
+        if (isReadable) {
             if (item.coverImage) {
                 var jsSrc = String(item.coverImage).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                 var jsTitle = String(item.title || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                 mediaHtml = '<div class="card-cover-wrapper">' +
                     '<img src="' + escapeHtml(item.coverImage) + '" alt="' + escapeHtml(item.title) + '" class="card-cover-img" loading="lazy">' +
-                    '<button type="button" class="card-cover-zoom-btn" onclick="event.stopPropagation(); openLightbox(\'' + jsSrc + '\', \'' + jsTitle + '\');" aria-label="Ampliar imagem" title="Ampliar imagem">' +
+                    '<button type="button" class="card-cover-zoom-btn" onclick="event.stopPropagation(); openLightbox(\'' + jsSrc + '\', \'' + jsTitle + '\');" aria-label="Ampliar imagem: ' + escapeHtml(item.title) + '" title="Ampliar imagem">' +
                         '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
                             '<circle cx="11" cy="11" r="7"></circle>' +
                             '<line x1="21" y1="21" x2="16.65" y2="16.65"></line>' +
@@ -644,6 +982,14 @@
                             '<line x1="8" y1="11" x2="14" y2="11"></line>' +
                         '</svg>' +
                     '</button>' +
+                    '<div class="card-scanline-overlay" aria-hidden="true"></div>' +
+                '</div>';
+            } else if (isGame) {
+                mediaHtml = '<div class="card-cover-wrapper">' +
+                    '<div class="card-placeholder-art game-placeholder-art">' +
+                        '<span class="placeholder-glyph">◈</span>' +
+                        '<span class="placeholder-label">' + escapeHtml(item.saga || 'JOGO WEB // ARCADE') + '</span>' +
+                    '</div>' +
                     '<div class="card-scanline-overlay" aria-hidden="true"></div>' +
                 '</div>';
             } else {
@@ -658,13 +1004,13 @@
         } else if (isAudio) {
             var spotifyEmbed = getSpotifyEmbedUrl(item.url);
             mediaHtml = '<div class="media-embed-frame spotify-embed-container">' +
-                '<iframe src="' + escapeHtml(spotifyEmbed) + '" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>' +
+                '<iframe src="' + escapeHtml(spotifyEmbed) + '" width="100%" height="152" title="' + escapeHtml(item.title) + '" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>' +
             '</div>';
         } else if (isVideo) {
             var youtubeId = getYoutubeId(item.url);
             if (youtubeId) {
                 mediaHtml = '<div class="media-embed-frame video-embed-container">' +
-                    '<iframe src="https://www.youtube-nocookie.com/embed/' + escapeHtml(youtubeId) + '?rel=0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>' +
+                    '<iframe src="https://www.youtube-nocookie.com/embed/' + escapeHtml(youtubeId) + '?rel=0" title="' + escapeHtml(item.title) + '" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>' +
                 '</div>';
             } else if (item.url && (item.url.endsWith('.mp4') || item.url.endsWith('.webm'))) {
                 mediaHtml = '<div class="media-embed-frame video-embed-container">' +
@@ -680,35 +1026,54 @@
             }
         }
 
-        // Meta Pills: Keep Category & Saga without # (reading time badge removed)
+        // Meta Pills
         var categoryPill = item.category ? '<span class="meta-pill category-pill">' + escapeHtml(item.category) + '</span>' : '';
         var sagaPill = item.saga ? '<span class="meta-pill saga-pill">' + escapeHtml(item.saga) + '</span>' : '';
 
-        // Clickable card attributes for text stories (whole card clickable)
-        var cardClickAttrs = '';
-        if (isText) {
-            cardClickAttrs = ' role="button" tabindex="0" onclick="openStory(\'' + targetParam + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openStory(\'' + targetParam + '\');}" aria-label="Abrir registro: ' + escapeHtml(item.title) + '"';
+        // Primary Title: stretched accessible button covers ENTIRE card including banner (no nested buttons!)
+        var titleHtml = isReadable
+            ? '<h3 class="card-title"><button type="button" class="card-primary-trigger" onclick="openStory(\'' + targetParam + '\')" aria-label="Abrir ' + (isGame ? 'jogo' : 'registro') + ': ' + escapeHtml(item.title) + '">' + escapeHtml(item.title) + '</button></h3>'
+            : '<h3 class="card-title">' + escapeHtml(item.title) + '</h3>';
+
+        // Consolidated Action Rail Footer (replaces redundant top dossier bar)
+        var actionRailHtml = '';
+        if (isReadable) {
+            var railVerb = isGame ? 'ACESSAR JOGO ' + codeNum : 'ACESSAR REGISTRO ' + codeNum;
+            var timeTag = item.readingTime ? '<span class="action-rail-time">~' + item.readingTime + ' MIN</span>' : '';
+            actionRailHtml = '<div class="card-action-rail" aria-hidden="true">' +
+                '<span class="action-rail-main"><span class="action-rail-indicator"></span>' + railVerb + '</span>' +
+                '<span class="action-rail-right">' + timeTag + '<span class="action-rail-arrow">▸</span></span>' +
+            '</div>';
+        } else if (item.url) {
+            var extLabel = isAudio ? 'SINTONIZAR NO SPOTIFY · ' + codeNum : 'ABRIR FONTE EXTERNA · ' + codeNum;
+            actionRailHtml = '<div class="card-action-rail">' +
+                '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="action-rail-link">' +
+                    '<span>' + extLabel + '</span>' +
+                    '<span aria-hidden="true">↗</span>' +
+                '</a>' +
+            '</div>';
         }
 
-        return '<article class="cyber-card' + (isText ? ' cyber-card-clickable' : '') + '" data-id="' + escapeHtml(item.id) + '"' + cardClickAttrs + '>' +
+        return '<article class="cyber-card' + (isReadable ? ' cyber-card-clickable' : '') + '" data-id="' + escapeHtml(item.id) + '">' +
             mediaHtml +
             '<div class="card-body">' +
                 '<div class="card-meta-row">' +
                     categoryPill +
                     sagaPill +
                 '</div>' +
-                '<h3 class="card-title">' + escapeHtml(item.title) + '</h3>' +
+                titleHtml +
                 (item.summary ? '<p class="card-summary">' + escapeHtml(item.summary) + '</p>' : '') +
+                actionRailHtml +
             '</div>' +
         '</article>';
     }
 
     /* ------------------------------------------------------------------------
-       Carousel Navigation Helpers for Published Text Stories
+       Carousel Navigation Helpers for Published Text Stories & Games
        ------------------------------------------------------------------------ */
     function getTextStories() {
         return state.catalog.items.filter(function(i) {
-            return i.type === 'text';
+            return i.type === 'text' || i.type === 'game';
         });
     }
 
@@ -741,6 +1106,144 @@
         }
     }
 
+    function getValidGameLayout(layout) {
+        var allowed = ['portrait', 'landscape', 'square', 'wide', 'custom'];
+        return allowed.indexOf(layout) !== -1 ? layout : 'landscape';
+    }
+
+    function buildGameStageStyle(story, layout) {
+        if (layout === 'custom' && story) {
+            var parts = [];
+            if (story.embedWidth) parts.push('width:' + escapeHtml(story.embedWidth));
+            if (story.embedHeight) parts.push('height:' + escapeHtml(story.embedHeight));
+            if (parts.length > 0) return ' style="' + parts.join(';') + '"';
+        }
+        return '';
+    }
+
+    function buildGameIframeHtml(url, title) {
+        return '<iframe src="' + escapeHtml(url) + '" title="' + escapeHtml(title || 'Jogo') + '" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="lazy"></iframe>';
+    }
+
+    function buildHeavyGateHtml(url, title) {
+        var jsUrl = String(url).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        var jsTitle = String(title || 'Jogo').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return '<div class="game-heavy-gate">' +
+            '<span class="game-heavy-badge">◈ JOGO PESADO — CARREGAMENTO SOB DEMANDA</span>' +
+            '<p class="game-heavy-desc">Este jogo exige mais recursos do navegador. Clique abaixo quando quiser iniciá-lo nesta janela ou abra em uma nova aba.</p>' +
+            '<button type="button" class="game-action-btn game-action-primary" onclick="loadHeavyGameEmbed(\'' + jsUrl + '\', \'' + jsTitle + '\')">▸ CARREGAR JOGO AGORA</button>' +
+        '</div>';
+    }
+
+    function renderGamePanel(story) {
+        var gamePanel = document.getElementById('story-game-panel');
+        if (!gamePanel) return;
+
+        if (!story || story.type !== 'game' || !story.url) {
+            gamePanel.innerHTML = '';
+            gamePanel.classList.add('hidden');
+            return;
+        }
+
+        var safeUrl = escapeHtml(story.url);
+        var jsUrl = String(story.url).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        var ctaLabel = escapeHtml(story.ctaLabel || 'JOGAR AGORA');
+        var hostLabel = story.url;
+        try {
+            hostLabel = new URL(story.url).hostname;
+        } catch (e) {
+            // Keep raw url
+        }
+
+        var shouldEmbed = !!story.embedGame;
+        var isHeavy = !!story.heavyGame;
+        var activeLayout = getValidGameLayout(story.embedLayout);
+        var stageStyle = buildGameStageStyle(story, activeLayout);
+
+        var stageClass = 'game-embed-stage layout-' + activeLayout + (shouldEmbed ? '' : ' hidden');
+        var stageInner = '';
+        if (shouldEmbed) {
+            stageInner = isHeavy
+                ? buildHeavyGateHtml(story.url, story.title)
+                : buildGameIframeHtml(story.url, story.title);
+        }
+
+        var layoutSwitcherHtml =
+            '<div id="game-layout-switcher" class="game-layout-switcher' + (shouldEmbed ? '' : ' hidden') + '" role="group" aria-label="Formato da área do jogo">' +
+                '<button type="button" class="game-layout-btn' + (activeLayout === 'portrait' ? ' active' : '') + '" data-layout="portrait" onclick="setGameEmbedLayout(\'portrait\')" title="Formato vertical (9:16)">VERT</button>' +
+                '<button type="button" class="game-layout-btn' + (activeLayout === 'landscape' ? ' active' : '') + '" data-layout="landscape" onclick="setGameEmbedLayout(\'landscape\')" title="Formato paisagem (16:9)">PAIS</button>' +
+                '<button type="button" class="game-layout-btn' + (activeLayout === 'wide' ? ' active' : '') + '" data-layout="wide" onclick="setGameEmbedLayout(\'wide\')" title="Área ampla">AMPLO</button>' +
+            '</div>';
+
+        gamePanel.innerHTML =
+            '<div class="game-panel-bar">' +
+                '<div class="game-panel-info">' +
+                    '<span class="game-panel-label">◈ TERMINAL DE JOGO // ' + escapeHtml(story.category || 'WEB GAME') + (isHeavy ? ' · PESADO' : '') + '</span>' +
+                    '<span class="game-panel-host">' + escapeHtml(hostLabel) + '</span>' +
+                '</div>' +
+                '<div class="game-panel-actions">' +
+                    layoutSwitcherHtml +
+                    '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="game-action-btn game-action-primary">' +
+                        '<span>▸ ' + ctaLabel + '</span>' +
+                        '<span aria-hidden="true">↗</span>' +
+                    '</a>' +
+                    '<button id="btn-toggle-game-embed" type="button" class="game-action-btn game-action-embed" onclick="toggleGameEmbed(\'' + jsUrl + '\')" aria-pressed="' + (shouldEmbed ? 'true' : 'false') + '">' +
+                        (shouldEmbed ? '✕ OCULTAR' : '◈ INCORPORAR') +
+                    '</button>' +
+                '</div>' +
+            '</div>' +
+            '<div id="game-embed-stage" class="' + stageClass + '"' + stageStyle + '>' + stageInner + '</div>';
+        gamePanel.classList.remove('hidden');
+    }
+
+    function loadHeavyGameEmbed(url, title) {
+        var stage = document.getElementById('game-embed-stage');
+        if (!stage) return;
+        stage.innerHTML = buildGameIframeHtml(url, title);
+        ArchiveSFX.openArchive();
+    }
+
+    function setGameEmbedLayout(layout) {
+        var stage = document.getElementById('game-embed-stage');
+        var switcher = document.getElementById('game-layout-switcher');
+        if (!stage) return;
+        var validLayout = getValidGameLayout(layout);
+        stage.classList.remove('layout-portrait', 'layout-landscape', 'layout-square', 'layout-wide', 'layout-custom');
+        stage.classList.add('layout-' + validLayout);
+        stage.removeAttribute('style');
+        if (switcher) {
+            switcher.querySelectorAll('.game-layout-btn').forEach(function(btn) {
+                btn.classList.toggle('active', btn.dataset.layout === validLayout);
+            });
+        }
+        ArchiveSFX.switchTab();
+    }
+
+    function toggleGameEmbed(url) {
+        var stage = document.getElementById('game-embed-stage');
+        var btn = document.getElementById('btn-toggle-game-embed');
+        var switcher = document.getElementById('game-layout-switcher');
+        if (!stage || !btn) return;
+        var isHidden = stage.classList.contains('hidden');
+        if (isHidden) {
+            var title = (state.activeStory && state.activeStory.title) ? state.activeStory.title : 'Jogo';
+            var isHeavy = !!(state.activeStory && state.activeStory.heavyGame);
+            stage.innerHTML = isHeavy ? buildHeavyGateHtml(url, title) : buildGameIframeHtml(url, title);
+            stage.classList.remove('hidden');
+            if (switcher) switcher.classList.remove('hidden');
+            btn.textContent = '✕ OCULTAR';
+            btn.setAttribute('aria-pressed', 'true');
+            ArchiveSFX.openArchive();
+        } else {
+            stage.innerHTML = '';
+            stage.classList.add('hidden');
+            if (switcher) switcher.classList.add('hidden');
+            btn.textContent = '◈ INCORPORAR';
+            btn.setAttribute('aria-pressed', 'false');
+            ArchiveSFX.switchTab();
+        }
+    }
+
     /* ------------------------------------------------------------------------
        Immersive Story Reader Engine & Reading Comfort Controls
        ------------------------------------------------------------------------ */
@@ -748,7 +1251,7 @@
         if (!idOrSlug) return;
 
         var story = state.catalog.items.find(function(i) {
-            return (i.id === idOrSlug || i.slug === idOrSlug) && i.type === 'text';
+            return (i.id === idOrSlug || i.slug === idOrSlug) && (i.type === 'text' || i.type === 'game');
         });
 
         if (!story) {
@@ -759,7 +1262,10 @@
         // Stop any active narration before switching story
         stopStoryTTS();
 
+        // Save previously focused element for accessible return
+        state.lastFocusedEl = document.activeElement;
         state.activeStory = story;
+        ArchiveSFX.openArchive();
 
         // CRITICAL REQUIREMENT: Automatically pause animated cosmos canvas during reading
         if (window.CosmosEngine) {
@@ -770,6 +1276,15 @@
         var readerModal = document.getElementById('story-reader');
         if (readerModal) readerModal.classList.remove('hidden');
         document.body.classList.add('story-modal-open');
+        syncModalBodyFlag();
+
+        // Move focus into the reader close control
+        var closeExt = document.getElementById('btn-reader-close-ext');
+        var closeInline = document.getElementById('btn-reader-close-inline');
+        setTimeout(function() {
+            if (window.innerWidth <= 960 && closeInline) closeInline.focus();
+            else if (closeExt) closeExt.focus();
+        }, 60);
 
         // Reset scroll position of popup dialog smoothly to top & trigger Matrix reveal
         var dialog = document.getElementById('story-popup-dialog');
@@ -779,6 +1294,9 @@
             void dialog.offsetWidth;
             dialog.classList.add('matrix-switching');
         }
+
+        // Render optional game launcher/embed panel for type === 'game'
+        renderGamePanel(story);
 
         // Fetch and Render Markdown Content via Tri-Tier loader
         var bodyContainer = document.getElementById('story-body');
@@ -822,8 +1340,8 @@
                 });
 
                 if (relatedItems.length > 0) {
-                    relatedGrid.innerHTML = relatedItems.map(function(item) {
-                        return renderCardHTML(item);
+                    relatedGrid.innerHTML = relatedItems.map(function(item, rIdx) {
+                        return renderCardHTML(item, rIdx + 1);
                     }).join('');
                     relatedSection.classList.remove('hidden');
                 } else {
@@ -850,10 +1368,23 @@
         stopStoryTTS();
         state.activeStory = null;
 
+        // Stop any embedded game iframe immediately
+        var gamePanel = document.getElementById('story-game-panel');
+        if (gamePanel) {
+            gamePanel.innerHTML = '';
+            gamePanel.classList.add('hidden');
+        }
+
         // Hide Reader Modal
         var readerModal = document.getElementById('story-reader');
         if (readerModal) readerModal.classList.add('hidden');
         document.body.classList.remove('story-modal-open');
+        syncModalBodyFlag();
+
+        if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+            state.lastFocusedEl.focus();
+            state.lastFocusedEl = null;
+        }
 
         // CRITICAL REQUIREMENT: Automatically resume Cosmos animation on exit
         if (window.CosmosEngine) {
@@ -1056,15 +1587,26 @@
         var cap = document.getElementById('lightbox-caption');
         if (!modal || !img) return;
 
+        state.lastFocusedEl = document.activeElement;
+        ArchiveSFX.openArchive();
         img.src = src;
         img.alt = caption || '';
         if (cap) cap.textContent = caption || '';
         modal.classList.remove('hidden');
+        syncModalBodyFlag();
+
+        var closeBtn = document.getElementById('btn-lightbox-close');
+        if (closeBtn) closeBtn.focus();
     }
 
     function closeLightbox() {
         var modal = document.getElementById('image-lightbox');
         if (modal) modal.classList.add('hidden');
+        syncModalBodyFlag();
+        if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+            state.lastFocusedEl.focus();
+            state.lastFocusedEl = null;
+        }
     }
 
     /* ------------------------------------------------------------------------
@@ -1075,7 +1617,10 @@
         var input = document.getElementById('overlay-search-input');
         if (!overlay) return;
 
+        state.lastFocusedEl = document.activeElement;
+        ArchiveSFX.switchTab();
         overlay.classList.remove('hidden');
+        syncModalBodyFlag();
         if (input) {
             input.focus();
             if (input.value.trim()) {
@@ -1094,6 +1639,11 @@
         var input = document.getElementById('overlay-search-input');
         if (overlay) overlay.classList.add('hidden');
         if (input) input.value = '';
+        syncModalBodyFlag();
+        if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+            state.lastFocusedEl.focus();
+            state.lastFocusedEl = null;
+        }
     }
 
     function handleOverlaySearch(query) {
@@ -1124,23 +1674,23 @@
         }
 
         resultsContainer.innerHTML = matches.map(function(item) {
-            var typeLabel = item.type === 'text' ? 'Texto' : (item.type === 'audio' ? 'Áudio' : 'Vídeo');
+            var typeLabel = item.type === 'text' ? 'Texto' : (item.type === 'audio' ? 'Áudio' : (item.type === 'game' ? 'Jogo' : 'Vídeo'));
             var typeClass = 'type-' + item.type;
             var targetParam = escapeHtml(item.slug || item.id);
 
-            return '<div class="search-result-item" onclick="onSearchResultClick(\'' + item.type + '\', \'' + targetParam + '\')">' +
-                '<div class="search-result-top">' +
+            return '<button type="button" class="search-result-item" onclick="onSearchResultClick(\'' + item.type + '\', \'' + targetParam + '\')">' +
+                '<span class="search-result-top">' +
                     '<span class="search-result-title">' + escapeHtml(item.title) + '</span>' +
                     '<span class="search-result-type ' + typeClass + '">' + typeLabel + '</span>' +
-                '</div>' +
-                (item.summary ? '<div class="search-result-summary">' + escapeHtml(item.summary) + '</div>' : '') +
-            '</div>';
+                '</span>' +
+                (item.summary ? '<span class="search-result-summary">' + escapeHtml(item.summary) + '</span>' : '') +
+            '</button>';
         }).join('');
     }
 
     function onSearchResultClick(type, idOrSlug) {
         closeSearchOverlay();
-        if (type === 'text') {
+        if (type === 'text' || type === 'game') {
             openStory(idOrSlug);
         } else if (type === 'audio') {
             navigateTo('audios');
@@ -1183,6 +1733,16 @@
 
         targetSection.classList.remove('hidden');
         state.activeSection = sectionId;
+
+        if (updateHash !== false) {
+            ArchiveSFX.switchTab();
+        }
+
+        // Update HUD Sector Readout with Matrix glyph-scramble decode
+        var readoutEl = document.getElementById('hud-sector-readout');
+        if (readoutEl) {
+            scrambleText(readoutEl, SECTOR_LABELS[sectionId] || SECTOR_LABELS.intro);
+        }
 
         // Matrix section transition animation
         targetSection.classList.remove('matrix-section-enter');
@@ -1249,7 +1809,7 @@
         } else if (hash.indexOf('section=') === 0) {
             var section = hash.replace('section=', '');
             navigateTo(section, false);
-        } else if (['intro', 'textos', 'audios', 'videos'].includes(hash)) {
+        } else if (['intro', 'textos', 'audios', 'videos', 'jogos'].includes(hash)) {
             navigateTo(hash, false);
         }
     }
@@ -1380,6 +1940,7 @@
 
         if (toggleBtn) {
             toggleBtn.classList.toggle('is-speaking', playingNow);
+            toggleBtn.setAttribute('aria-pressed', playingNow ? 'true' : 'false');
             toggleBtn.setAttribute('aria-label', playingNow ? 'Pausar narração' : (activeOrPaused ? 'Retomar narração' : 'Ouvir texto (narração por voz)'));
             toggleBtn.title = playingNow ? 'Pausar narração' : (activeOrPaused ? 'Retomar narração' : 'Ouvir texto (Text-to-Speech)');
         }
@@ -1402,8 +1963,10 @@
         var iPlayIcon = document.getElementById('intro-tts-icon-play');
         var iPauseIcon = document.getElementById('intro-tts-icon-pause');
         var iRate = document.getElementById('intro-tts-rate-select');
+        var iLabel = document.getElementById('intro-tts-label');
         if (iPlayIcon) iPlayIcon.classList.toggle('hidden', iPlaying);
         if (iPauseIcon) iPauseIcon.classList.toggle('hidden', !iPlaying);
+        if (iLabel) iLabel.textContent = iPlaying ? 'PAUSAR' : (iVisible ? 'RETOMAR' : 'OUVIR');
         if (iRate) {
             iRate.classList.toggle('hidden', !iVisible);
             iRate.value = String(ttsState.rate);
@@ -1531,6 +2094,30 @@
     global.setStoryTTSRate = setStoryTTSRate;
     global.openLightbox = openLightbox;
     global.closeLightbox = closeLightbox;
+    global.toggleArchiveSFX = toggleArchiveSFX;
+    global.toggleCosmosMotion = toggleCosmosMotion;
+    global.openRandomRecord = openRandomRecord;
+    global.setSectorFilter = setSectorFilter;
+    global.toggleGameEmbed = toggleGameEmbed;
+    global.setGameEmbedLayout = setGameEmbedLayout;
+    global.loadHeavyGameEmbed = loadHeavyGameEmbed;
+
+    // Holographic Cursor Sheen & Subtle Hover Sound Listeners
+    function initInteractiveEffects() {
+        document.addEventListener('pointermove', function(e) {
+            var target = e.target && e.target.closest ? e.target.closest('.cyber-card, .deck-module') : null;
+            if (!target) return;
+            var rect = target.getBoundingClientRect();
+            target.style.setProperty('--card-mx', (e.clientX - rect.left) + 'px');
+            target.style.setProperty('--card-my', (e.clientY - rect.top) + 'px');
+        }, { passive: true });
+
+        document.addEventListener('pointerenter', function(e) {
+            if (e.target && e.target.closest && e.target.closest('.nav-tab, .deck-module, .hud-action-btn, .sector-chip')) {
+                ArchiveSFX.hover();
+            }
+        }, true);
+    }
 
     // Legacy wrappers for backward compatibility
     global.loadIntro = function() { navigateTo('intro'); };
@@ -1547,6 +2134,8 @@
        Initialization on DOM Ready
        ------------------------------------------------------------------------ */
     async function initApp() {
+        ArchiveSFX.init();
+        initInteractiveEffects();
         loadReaderPreferences();
         initSearchOverlayListeners();
 

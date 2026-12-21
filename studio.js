@@ -29,7 +29,8 @@
       "Crônicas & Sagas",
       "Transmissões Sonoras",
       "Registros Visuais",
-      "Arquivos Técnicos"
+      "Arquivos Técnicos",
+      "Arcade & Web Games"
     ],
     "items": [
       {
@@ -119,6 +120,29 @@
         "url": "https://youtu.be/bPWUpCkYksM",
         "createdAt": "2025-01-08",
         "relatedIds": ["01-os-arquivistas"]
+      },
+      {
+        "id": "game-couple-tennis-1999",
+        "title": "CoupleTennis 1999",
+        "slug": "couple-tennis-1999",
+        "type": "game",
+        "status": "published",
+        "category": "Arcade & Web Games",
+        "saga": "Millenium Tournament",
+        "tags": ["Arcade", "Tênis", "Web Game", "1999"],
+        "summary": "Millenium Tournament Arcade Tennis — jogo arcade de tênis para navegador. Acesse para jogar, ver capturas e acompanhar notas do desenvolvimento.",
+        "coverImage": "",
+        "file": "texts/game_couple_tennis.md",
+        "url": "https://coupletennis.pcesar333.workers.dev/",
+        "embedGame": true,
+        "heavyGame": false,
+        "embedLayout": "portrait",
+        "embedWidth": "",
+        "embedHeight": "",
+        "ctaLabel": "JOGAR AGORA",
+        "readingTime": 1,
+        "createdAt": "2026-12-21",
+        "relatedIds": []
       }
     ],
     "notes": [
@@ -265,7 +289,8 @@
   var DEFAULT_TEXT_FILES = {
     "texts/intro.md": "# Bem-vindo aos Arquivos do Multiverso\n\nDiante de você, o futuro da humanidade desdobra-se — um cosmos onde o familiar dissolve-se no extraordinário. Imagine a luz de um sol artificial filtrando-se pelas frestas de uma megaestrutura, tão colossal que, à distância, confunde-se com uma constelação feita pela mão humana.\n\nNo coração desse universo pulsante, ergue-se o Computador no Fim do Universo, um Cérebro de Matriosca, obra-prima da engenhosidade da vida, uma catedral de neurônios sintéticos que abriga trilhões de mentes vivendo incontáveis cenários.",
     "texts/01_os_arquivistas.md": "# Os Arquivistas\n\n* Apresentação do primeiro contato com um Maltuk (O Arquivista)\n* Contar a história dos Maltuks e seu propósito\n* Os Maltuks cantam canções em vibrações inexplicáveis, somente presenciando tal proeza para compreender esse fenômeno. Aqui é uma tradução descritiva auxiliada pelas máquinas sencientes, o sistema que permite a interação entre nós seres vivos dessa dimensão, e os arautos do fim do mundo.\n\nMaltuk Arquivista\n<img src=\"images/maltuk1.webp\" alt=\"Maltuk e seu manto\" width=\"333\"/>\n\nMaltuk Priestess\n<img src=\"images/maltuk2.webp\" alt=\"Maltuk Priestess\" width=\"333\"/>",
-    "texts/02_metamorphis.md": "# A Saga Metamorphis\n\n## Prelúdio do Caos\n\n* Transcrever aqui as notas do papel sobre a história da formação, ascensão e declínio do Conselho Solar da Nova Era.\n\nEsboço inicial do banner:\n* Os Maltuks ao centro deveriam ser mais insetídeos\n* Os Thyrexianos mecanos da esquerda ao meio são mais reptilianos tecnológicos\n\n<img src=\"images/conselho_solar_01.webp\" alt=\"Conselho Solar\" width=\"333\"/>"
+    "texts/02_metamorphis.md": "# A Saga Metamorphis\n\n## Prelúdio do Caos\n\n* Transcrever aqui as notas do papel sobre a história da formação, ascensão e declínio do Conselho Solar da Nova Era.\n\nEsboço inicial do banner:\n* Os Maltuks ao centro deveriam ser mais insetídeos\n* Os Thyrexianos mecanos da esquerda ao meio são mais reptilianos tecnológicos\n\n<img src=\"images/conselho_solar_01.webp\" alt=\"Conselho Solar\" width=\"333\"/>",
+    "texts/game_couple_tennis.md": "# CoupleTennis 1999 — Millenium Tournament Arcade Tennis\n\n## Sobre o Jogo\n\n*Espaço reservado para apresentar a proposta, a inspiração retrô e os controles de CoupleTennis 1999.*\n\n## Capturas de Tela\n\n*Adicione prints e imagens do jogo aqui pelo Studio utilizando o botão **+ Imagem**.*\n\n## Bastidores & Notas de Desenvolvimento\n\n*Registre aqui ideias, mecânicas, atualizações do torneio ou curiosidades sobre a produção.*"
   };
 
   // =========================================================================
@@ -367,17 +392,20 @@
         fetch('catalog.json').then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; }),
         fetch('theme.json').then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; }),
         fetch('texts/01_os_arquivistas.md').then(function(r) { return r.ok ? r.text() : null; }).catch(function() { return null; }),
-        fetch('texts/02_metamorphis.md').then(function(r) { return r.ok ? r.text() : null; }).catch(function() { return null; })
+        fetch('texts/02_metamorphis.md').then(function(r) { return r.ok ? r.text() : null; }).catch(function() { return null; }),
+        fetch('texts/game_couple_tennis.md').then(function(r) { return r.ok ? r.text() : null; }).catch(function() { return null; })
       ]).then(function(results) {
         var cat = results[0];
         var thm = results[1];
         var txt1 = results[2];
         var txt2 = results[3];
+        var txtGame = results[4];
 
         if (cat && cat.items) state.catalog = cat;
         if (thm && thm.colors) state.theme = thm;
         if (txt1) state.markdownFiles['texts/01_os_arquivistas.md'] = txt1;
         if (txt2) state.markdownFiles['texts/02_metamorphis.md'] = txt2;
+        if (txtGame) state.markdownFiles['texts/game_couple_tennis.md'] = txtGame;
 
         applyTheme(state.theme);
         renderAll();
@@ -638,6 +666,7 @@
       if (state.activeFilter === 'text' && item.type !== 'text') return false;
       if (state.activeFilter === 'audio' && item.type !== 'audio') return false;
       if (state.activeFilter === 'video' && item.type !== 'video') return false;
+      if (state.activeFilter === 'game' && item.type !== 'game') return false;
       if (state.activeFilter === 'draft' && item.status !== 'draft') return false;
 
       if (state.searchQuery) {
@@ -672,8 +701,8 @@
       itemEl.className = 'record-item' + (item.id === state.activeItemId ? ' active' : '');
       itemEl.dataset.id = item.id;
 
-      var typeBadgeClass = item.type === 'text' ? 'badge-cyan' : (item.type === 'audio' ? 'badge-amber' : 'badge-purple');
-      var typeLabel = item.type === 'text' ? 'TEXTO' : (item.type === 'audio' ? 'ÁUDIO' : 'VÍDEO');
+      var typeBadgeClass = item.type === 'text' ? 'badge-cyan' : (item.type === 'audio' ? 'badge-amber' : (item.type === 'game' ? 'badge-gold' : 'badge-purple'));
+      var typeLabel = item.type === 'text' ? 'TEXTO' : (item.type === 'audio' ? 'ÁUDIO' : (item.type === 'game' ? 'JOGO' : 'VÍDEO'));
 
       var statusBadgeClass = item.status === 'published' ? 'badge-emerald' : 'badge-amber';
       var statusLabel = item.status === 'published' ? 'PUB' : 'RASC';
@@ -780,6 +809,33 @@
         createdAt: dateStr,
         relatedIds: []
       };
+    } else if (type === 'game') {
+      var gameSlug = 'novo-jogo-' + timestamp;
+      var gameFile = 'texts/' + gameSlug + '.md';
+      newItem = {
+        id: 'game-' + timestamp,
+        title: 'Novo Jogo',
+        slug: gameSlug,
+        type: 'game',
+        status: 'draft',
+        category: 'Arcade & Web Games',
+        saga: 'Jogos & Produções',
+        tags: ['Web Game'],
+        summary: '',
+        coverImage: '',
+        file: gameFile,
+        url: '',
+        embedGame: true,
+        heavyGame: false,
+        embedLayout: 'landscape',
+        embedWidth: '',
+        embedHeight: '',
+        ctaLabel: 'JOGAR AGORA',
+        readingTime: 1,
+        createdAt: dateStr,
+        relatedIds: []
+      };
+      state.markdownFiles[gameFile] = '# Novo Jogo\n\n## Sobre o Jogo\n\nDescreva seu jogo aqui...\n\n## Capturas de Tela\n\nAdicione prints utilizando o botão **+ Imagem**.';
     }
 
     state.catalog.items.unshift(newItem);
@@ -809,7 +865,7 @@
 
     if (emptyEditorView) emptyEditorView.classList.add('hidden');
 
-    if (item.type === 'text') {
+    if (item.type === 'text' || item.type === 'game') {
       if (mediaEditorView) mediaEditorView.classList.add('hidden');
       if (textEditorView) textEditorView.classList.remove('hidden');
       loadTextItemToEditor(item);
@@ -824,6 +880,30 @@
     document.getElementById('meta-title').value = item.title || '';
     document.getElementById('meta-status').value = item.status || 'published';
     document.getElementById('meta-summary').value = item.summary || '';
+
+    var gameMetaRow = document.getElementById('game-meta-row');
+    if (gameMetaRow) {
+      var isGame = item.type === 'game';
+      gameMetaRow.classList.toggle('hidden', !isGame);
+      if (isGame) {
+        var gUrl = document.getElementById('meta-game-url');
+        var gCta = document.getElementById('meta-game-cta');
+        var gEmbed = document.getElementById('meta-game-embed');
+        var gHeavy = document.getElementById('meta-game-heavy');
+        var gLayout = document.getElementById('meta-game-layout');
+        var gWidth = document.getElementById('meta-game-width');
+        var gHeight = document.getElementById('meta-game-height');
+        var gCustomGroup = document.getElementById('game-custom-size-group');
+        if (gUrl) gUrl.value = item.url || '';
+        if (gCta) gCta.value = item.ctaLabel || 'JOGAR AGORA';
+        if (gEmbed) gEmbed.checked = item.embedGame !== false;
+        if (gHeavy) gHeavy.checked = !!item.heavyGame;
+        if (gLayout) gLayout.value = item.embedLayout || 'landscape';
+        if (gWidth) gWidth.value = item.embedWidth || '';
+        if (gHeight) gHeight.value = item.embedHeight || '';
+        if (gCustomGroup) gCustomGroup.classList.toggle('hidden', (item.embedLayout || 'landscape') !== 'custom');
+      }
+    }
 
     updateCoverSelectors();
     var coverSelect = document.getElementById('meta-cover');
@@ -874,7 +954,7 @@
     var item = state.catalog.items.find(function(i) { return i.id === state.activeItemId; });
     if (!item) return;
 
-    if (item.type === 'text') {
+    if (item.type === 'text' || item.type === 'game') {
       var titleInput = document.getElementById('meta-title');
       var statusSelect = document.getElementById('meta-status');
       var coverSelect = document.getElementById('meta-cover');
@@ -885,6 +965,23 @@
       if (statusSelect) item.status = statusSelect.value;
       if (coverSelect) item.coverImage = coverSelect.value;
       if (summaryInput) item.summary = summaryInput.value.trim();
+
+      if (item.type === 'game') {
+        var gUrl = document.getElementById('meta-game-url');
+        var gCta = document.getElementById('meta-game-cta');
+        var gEmbed = document.getElementById('meta-game-embed');
+        var gHeavy = document.getElementById('meta-game-heavy');
+        var gLayout = document.getElementById('meta-game-layout');
+        var gWidth = document.getElementById('meta-game-width');
+        var gHeight = document.getElementById('meta-game-height');
+        if (gUrl) item.url = gUrl.value.trim();
+        if (gCta) item.ctaLabel = gCta.value.trim() || 'JOGAR AGORA';
+        if (gEmbed) item.embedGame = !!gEmbed.checked;
+        if (gHeavy) item.heavyGame = !!gHeavy.checked;
+        if (gLayout) item.embedLayout = gLayout.value || 'landscape';
+        if (gWidth) item.embedWidth = gWidth.value.trim();
+        if (gHeight) item.embedHeight = gHeight.value.trim();
+      }
 
       if (mdInput) {
         var text = mdInput.value;
@@ -929,7 +1026,23 @@
     if (!container) return;
 
     var item = state.catalog.items.find(function(i) { return i.id === state.activeItemId; });
-    if (!item || item.type !== 'text') return;
+    if (!item || (item.type !== 'text' && item.type !== 'game')) return;
+
+    var isGame = item.type === 'game';
+    var gUrlInput = document.getElementById('meta-game-url');
+    var gCtaInput = document.getElementById('meta-game-cta');
+    var gEmbedInput = document.getElementById('meta-game-embed');
+    var gHeavyInput = document.getElementById('meta-game-heavy');
+    var gLayoutInput = document.getElementById('meta-game-layout');
+    var gWidthInput = document.getElementById('meta-game-width');
+    var gHeightInput = document.getElementById('meta-game-height');
+    var gameUrl = (isGame && gUrlInput) ? gUrlInput.value.trim() : (item.url || '');
+    var gameCta = (isGame && gCtaInput && gCtaInput.value.trim()) ? gCtaInput.value.trim() : (item.ctaLabel || 'JOGAR AGORA');
+    var gameEmbed = (isGame && gEmbedInput) ? !!gEmbedInput.checked : !!item.embedGame;
+    var gameHeavy = (isGame && gHeavyInput) ? !!gHeavyInput.checked : !!item.heavyGame;
+    var gameLayout = (isGame && gLayoutInput) ? gLayoutInput.value : (item.embedLayout || 'landscape');
+    var gameWidth = (isGame && gWidthInput) ? gWidthInput.value.trim() : (item.embedWidth || '');
+    var gameHeight = (isGame && gHeightInput) ? gHeightInput.value.trim() : (item.embedHeight || '');
 
     var title = document.getElementById('meta-title').value || item.title || 'Título do Texto';
     var cover = document.getElementById('meta-cover').value || item.coverImage;
@@ -990,16 +1103,43 @@
       var coverReaderHtml = cover ?
         '<div class="preview-reader-cover"><img src="' + escapeHtml(cover) + '" alt="' + escapeHtml(title) + '"></div>' : '';
 
+      var gameActionPreview = '';
+      if (isGame && gameUrl) {
+        var pStageStyle = '';
+        if (gameLayout === 'portrait') pStageStyle = 'max-width:340px;aspect-ratio:9/16;margin:0.65rem auto 0 auto;';
+        else if (gameLayout === 'square') pStageStyle = 'max-width:460px;aspect-ratio:4/3;margin:0.65rem auto 0 auto;';
+        else if (gameLayout === 'wide') pStageStyle = 'width:100%;height:420px;margin-top:0.65rem;';
+        else if (gameLayout === 'custom') pStageStyle = 'margin:0.65rem auto 0 auto;max-width:100%;' + (gameWidth ? 'width:' + escapeHtml(gameWidth) + ';' : '') + (gameHeight ? 'height:' + escapeHtml(gameHeight) + ';' : 'height:420px;');
+        else pStageStyle = 'width:100%;aspect-ratio:16/9;margin-top:0.65rem;';
+
+        var pStageBody = '';
+        if (gameEmbed) {
+          pStageBody = gameHeavy
+            ? '<div style="' + pStageStyle + 'display:flex;align-items:center;justify-content:center;background:#04070d;border:1px dashed rgba(230,168,23,0.45);border-radius:3px;color:#fde68a;font-family:var(--font-mono);font-size:0.72rem;padding:1rem;text-align:center;">JOGO PESADO — CARREGA SOMENTE APÓS CLIQUE</div>'
+            : '<div style="' + pStageStyle + 'background:#04070d;border:1px solid rgba(0,240,255,0.28);border-radius:3px;overflow:hidden;"><iframe src="' + escapeHtml(gameUrl) + '" style="width:100%;height:100%;border:none;" loading="lazy"></iframe></div>';
+        }
+
+        gameActionPreview =
+          '<div style="margin: 1rem 0; padding: 0.75rem; border: 1px solid rgba(230,168,23,0.4); border-left: 3px solid var(--accent-primary); background: rgba(8,16,30,0.75); border-radius: 4px;">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">' +
+              '<span style="font-family:var(--font-mono);font-size:0.7rem;color:#c084fc;">TERMINAL DE JOGO · ' + escapeHtml(gameLayout.toUpperCase()) + (gameHeavy ? ' · PESADO' : (gameEmbed ? ' · EMBED ATIVO' : '')) + '</span>' +
+              '<a href="' + escapeHtml(gameUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-cyber btn-small btn-primary" style="text-decoration:none;">' + escapeHtml(gameCta) + ' ↗</a>' +
+            '</div>' +
+            pStageBody +
+          '</div>';
+      }
+
       container.innerHTML =
         '<div class="preview-reader-card">' +
           coverReaderHtml +
           '<div class="preview-reader-header">' +
             '<div class="card-meta-row">' +
-              '<span class="meta-pill category-pill">' + escapeHtml(item.category || 'Crônicas & Sagas') + '</span>' +
+              '<span class="meta-pill category-pill">' + escapeHtml(item.category || (isGame ? 'Arcade & Web Games' : 'Crônicas & Sagas')) + '</span>' +
               '<span class="meta-pill time-pill">~' + readingTime + ' MIN LEITURA</span>' +
             '</div>' +
             '<h1 class="preview-reader-title">' + escapeHtml(title) + '</h1>' +
           '</div>' +
+          gameActionPreview +
           '<article class="markdown-content">' + htmlContent + '</article>' +
         '</div>';
     }
@@ -2012,6 +2152,8 @@
     document.getElementById('btn-create-text').addEventListener('click', function() { createNewItem('text'); });
     document.getElementById('btn-create-audio').addEventListener('click', function() { createNewItem('audio'); });
     document.getElementById('btn-create-video').addEventListener('click', function() { createNewItem('video'); });
+    var btnCreateGame = document.getElementById('btn-create-game');
+    if (btnCreateGame) btnCreateGame.addEventListener('click', function() { createNewItem('game'); });
 
     // 4. Busca e Filtros
     var searchInput = document.getElementById('filter-search-input');
@@ -2043,6 +2185,27 @@
     if (metaStatus) metaStatus.addEventListener('change', updateTextLivePreview);
     if (metaCover) metaCover.addEventListener('change', updateTextLivePreview);
     if (metaSummary) metaSummary.addEventListener('input', updateTextLivePreview);
+
+    var metaGameUrl = document.getElementById('meta-game-url');
+    var metaGameCta = document.getElementById('meta-game-cta');
+    var metaGameEmbed = document.getElementById('meta-game-embed');
+    var metaGameHeavy = document.getElementById('meta-game-heavy');
+    var metaGameLayout = document.getElementById('meta-game-layout');
+    var metaGameWidth = document.getElementById('meta-game-width');
+    var metaGameHeight = document.getElementById('meta-game-height');
+    if (metaGameUrl) metaGameUrl.addEventListener('input', updateTextLivePreview);
+    if (metaGameCta) metaGameCta.addEventListener('input', updateTextLivePreview);
+    if (metaGameEmbed) metaGameEmbed.addEventListener('change', updateTextLivePreview);
+    if (metaGameHeavy) metaGameHeavy.addEventListener('change', updateTextLivePreview);
+    if (metaGameLayout) {
+      metaGameLayout.addEventListener('change', function() {
+        var customGroup = document.getElementById('game-custom-size-group');
+        if (customGroup) customGroup.classList.toggle('hidden', metaGameLayout.value !== 'custom');
+        updateTextLivePreview();
+      });
+    }
+    if (metaGameWidth) metaGameWidth.addEventListener('input', updateTextLivePreview);
+    if (metaGameHeight) metaGameHeight.addEventListener('input', updateTextLivePreview);
 
     if (uploadCoverBtn && coverFileInput) {
       uploadCoverBtn.addEventListener('click', function() {

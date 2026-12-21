@@ -101,7 +101,7 @@
 
         <!-- Barra Lateral Compacta -->
         <aside class="records-sidebar">
-          <!-- 3 Botões Diretos de Criação -->
+          <!-- 4 Botões Diretos de Criação -->
           <div class="sidebar-creation-group">
             <button id="btn-create-text" class="btn btn-cyber btn-small btn-create" type="button" title="Criar novo texto">
               <span class="glyph">+</span>
@@ -114,6 +114,10 @@
             <button id="btn-create-video" class="btn btn-cyber btn-small btn-create" type="button" title="Adicionar link de vídeo (YouTube)">
               <span class="glyph">+</span>
               <span>Vídeo</span>
+            </button>
+            <button id="btn-create-game" class="btn btn-cyber btn-small btn-create" type="button" title="Criar página de jogo (link ou embed + texto/prints)">
+              <span class="glyph">+</span>
+              <span>Jogo</span>
             </button>
           </div>
 
@@ -132,6 +136,7 @@
             <button class="chip" data-filter="text" type="button">Textos</button>
             <button class="chip" data-filter="audio" type="button">Áudios</button>
             <button class="chip" data-filter="video" type="button">Vídeos</button>
+            <button class="chip" data-filter="game" type="button">Jogos</button>
             <button class="chip" data-filter="draft" type="button">Rascunhos</button>
           </div>
 
@@ -186,6 +191,48 @@
               <div class="meta-field field-summary">
                 <label for="meta-summary">Resumo (opcional)</label>
                 <input type="text" id="meta-summary" placeholder="Sinopse curta para o card (se vazio, usa início do texto)...">
+              </div>
+            </div>
+
+            <!-- Linha Condicional de Metadados de Jogo (type === 'game') -->
+            <div id="game-meta-row" class="meta-row-game hidden">
+              <div class="meta-field">
+                <label for="meta-game-url">URL do Jogo ou Página de Compra</label>
+                <input type="url" id="meta-game-url" placeholder="https://coupletennis.pcesar333.workers.dev/">
+              </div>
+              <div class="meta-field">
+                <label for="meta-game-cta">Texto do Botão</label>
+                <input type="text" id="meta-game-cta" placeholder="JOGAR AGORA ou COMPRAR">
+              </div>
+              <div class="meta-field">
+                <label for="meta-game-layout">Área do Jogo (Formato)</label>
+                <select id="meta-game-layout">
+                  <option value="portrait">Vertical (9:16)</option>
+                  <option value="landscape" selected>Paisagem (16:9)</option>
+                  <option value="square">Clássico (4:3)</option>
+                  <option value="wide">Tela Ampla</option>
+                  <option value="custom">Personalizado (L×A)</option>
+                </select>
+              </div>
+              <div id="game-custom-size-group" class="meta-game-custom-size hidden">
+                <div class="meta-field">
+                  <label for="meta-game-width">Largura</label>
+                  <input type="text" id="meta-game-width" placeholder="Ex: 420px">
+                </div>
+                <div class="meta-field">
+                  <label for="meta-game-height">Altura</label>
+                  <input type="text" id="meta-game-height" placeholder="Ex: 720px">
+                </div>
+              </div>
+              <div class="meta-game-flags">
+                <label class="meta-game-embed-toggle" for="meta-game-embed">
+                  <input type="checkbox" id="meta-game-embed" checked>
+                  <span>Incorporar jogo (embed)</span>
+                </label>
+                <label class="meta-game-embed-toggle meta-game-heavy-toggle" for="meta-game-heavy" title="Exibe botão de confirmação antes de carregar o iframe">
+                  <input type="checkbox" id="meta-game-heavy">
+                  <span>Jogo pesado (clique p/ iniciar)</span>
+                </label>
               </div>
             </div>
 

@@ -84,9 +84,17 @@
     this.matrixStreams = [];
     this.dysonAngle = 0;
 
+    // Subtle cursor parallax (desktop pointer devices)
+    this.targetParallaxX = 0;
+    this.targetParallaxY = 0;
+    this.parallaxX = 0;
+    this.parallaxY = 0;
+
     this._onResize = this._handleResize.bind(this);
     this._onVisibilityChange = this._handleVisibilityChange.bind(this);
     this._onMotionQueryChange = this._handleMotionQueryChange.bind(this);
+    this._onPointerMove = this._handlePointerMove.bind(this);
+    this._onPointerLeave = this._handlePointerLeave.bind(this);
     this._frameBound = this._renderFrame.bind(this);
 
     this._resizeDebounceTimer = null;
@@ -147,9 +155,11 @@
       }
     }
 
-    // Window resize & visibility listeners
+    // Window resize, visibility & subtle pointer parallax listeners
     if (typeof window !== 'undefined') {
       window.addEventListener('resize', this._onResize, { passive: true });
+      window.addEventListener('mousemove', this._onPointerMove, { passive: true });
+      document.addEventListener('mouseleave', this._onPointerLeave);
       document.addEventListener('visibilitychange', this._onVisibilityChange);
     }
 
@@ -210,6 +220,20 @@
         this._startLoop();
       }
     }
+  };
+
+  CosmosEngineController.prototype._handlePointerMove = function (e) {
+    if (this.isPaused || this.prefersReducedMotion || !this.width || !this.height) return;
+    if (!e || typeof e.clientX !== 'number' || typeof e.clientY !== 'number') return;
+    var nx = (e.clientX / this.width) * 2 - 1;
+    var ny = (e.clientY / this.height) * 2 - 1;
+    this.targetParallaxX = Math.max(-1, Math.min(1, nx));
+    this.targetParallaxY = Math.max(-1, Math.min(1, ny));
+  };
+
+  CosmosEngineController.prototype._handlePointerLeave = function () {
+    this.targetParallaxX = 0;
+    this.targetParallaxY = 0;
   };
 
   CosmosEngineController.prototype._handleMotionQueryChange = function (e) {
@@ -448,6 +472,12 @@
     var cfg = this.config;
     var speedMul = cfg.speed || 0.45;
 
+    // Smoothly interpolate cursor parallax (disabled when paused / reduced motion)
+    if (!this.isPaused && !this.prefersReducedMotion) {
+      this.parallaxX += (this.targetParallaxX - this.parallaxX) * 0.04;
+      this.parallaxY += (this.targetParallaxY - this.parallaxY) * 0.04;
+    }
+
     // 1. Void Backdrop
     ctx.fillStyle = cfg.bgPrimary || '#050609';
     ctx.fillRect(0, 0, w, h);
@@ -511,17 +541,19 @@
       }
     }
 
-    var cx = w * 0.5;
-    var cy = h * 0.46;
+    var cx = w * 0.5 + (this.parallaxX * -6);
+    var cy = h * 0.46 + (this.parallaxY * -6);
     var minDim = Math.min(w, h);
 
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(this.dysonAngle);
 
-    var ringAlpha = 0.055 * (nebOpacity / 0.35);
+    var ringAlpha = 0.068 * (nebOpacity / 0.35);
     var strokeColor = colorWithAlpha(cfg.accentPrimary, ringAlpha);
-    var cyanStroke = colorWithAlpha(cfg.accentSecondary, ringAlpha * 0.8);
+    var goldBusColor = colorWithAlpha(cfg.accentPrimary, ringAlpha * 2.25);
+    var cyanStroke = colorWithAlpha(cfg.accentSecondary, ringAlpha * 0.95);
+    var cyanNodeColor = colorWithAlpha(cfg.accentSecondary, ringAlpha * 2.4);
 
     ctx.lineWidth = 1;
 
@@ -556,14 +588,14 @@
 
     // Shell 3: Outer Matrioshka boundary
     ctx.beginPath();
-    ctx.strokeStyle = colorWithAlpha(cfg.matrixGlow, ringAlpha * 0.5);
+    ctx.strokeStyle = colorWithAlpha(cfg.matrixGlow, ringAlpha * 0.55);
     ctx.setLineDash([8, 16]);
     ctx.arc(0, 0, minDim * 0.52, 0, Math.PI * 2);
     ctx.stroke();
 
-    // 8 Radial cross-spokes extending outward
+    // 8 Radial cross-spokes extending outward with subtle busbar circuit nodes
     ctx.beginPath();
-    ctx.strokeStyle = colorWithAlpha(cfg.accentPrimary, ringAlpha * 0.6);
+    ctx.strokeStyle = colorWithAlpha(cfg.accentPrimary, ringAlpha * 0.65);
     ctx.setLineDash([3, 12]);
     var spokeCount = 8;
     var sStart = minDim * 0.16;
@@ -576,6 +608,41 @@
       ctx.lineTo(cosS * sEnd, sinS * sEnd);
     }
     ctx.stroke();
+
+    // Terminal circuit nodes on spoke tips
+    ctx.setLineDash([]);
+    for (var n = 0; n < spokeCount; n++) {
+      var nAngle = (n * Math.PI * 2) / spokeCount;
+      var nx = Math.cos(nAngle) * sEnd;
+      var ny = Math.sin(nAngle) * sEnd;
+      ctx.fillStyle = (n % 2 === 0) ? goldBusColor : cyanNodeColor;
+      ctx.beginPath();
+      ctx.arc(nx, ny, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Zion-inspired counter-rotating golden busbar arcs
+    ctx.save();
+    ctx.rotate(this.dysonAngle * -1.7);
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = goldBusColor;
+    var arcRadius = minDim * 0.43;
+    var arcSpan = 0.68;
+    for (var a = 0; a < 3; a++) {
+      var startA = a * ((Math.PI * 2) / 3);
+      var endA = startA + arcSpan;
+      ctx.beginPath();
+      ctx.arc(0, 0, arcRadius, startA, endA);
+      ctx.stroke();
+
+      // Contact node dots at both ends of each golden busbar arc
+      ctx.fillStyle = goldBusColor;
+      ctx.beginPath();
+      ctx.arc(Math.cos(startA) * arcRadius, Math.sin(startA) * arcRadius, 2.1, 0, Math.PI * 2);
+      ctx.arc(Math.cos(endA) * arcRadius, Math.sin(endA) * arcRadius, 2.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
 
     ctx.restore();
   };
@@ -617,7 +684,9 @@
       }
     }
 
-    // Draw individual stars
+    // Draw individual stars with subtle depth parallax
+    var px = this.parallaxX;
+    var py = this.parallaxY;
     for (var k = 0; k < len; k++) {
       var s = starList[k];
 
@@ -632,6 +701,9 @@
         if (s.y > h) s.y = 0;
       }
 
+      var drawX = s.x + (px * s.z * 10);
+      var drawY = s.y + (py * s.z * 10);
+
       var twinkle = 0.35 + 0.65 * (Math.sin(s.twinklePhase) * 0.5 + 0.5);
       var alpha = twinkle * s.z * 0.9;
       var radius = s.baseRadius * (0.6 + 0.4 * s.z);
@@ -640,14 +712,14 @@
       ctx.fillStyle = colorWithAlpha(color, alpha);
 
       ctx.beginPath();
-      ctx.arc(s.x, s.y, radius, 0, Math.PI * 2);
+      ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
       ctx.fill();
 
       // Subtle bloom halo for brightest stars
       if (s.z > 0.8 && twinkle > 0.75) {
         ctx.fillStyle = colorWithAlpha(color, alpha * 0.25);
         ctx.beginPath();
-        ctx.arc(s.x, s.y, radius * 2.8, 0, Math.PI * 2);
+        ctx.arc(drawX, drawY, radius * 2.8, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -689,6 +761,10 @@
         }
       }
 
+      // Smart central reading corridor attenuation so edges stay vibrant and center stays calm
+      var inCenterZone = (stream.x >= w * 0.24 && stream.x <= w * 0.76);
+      var zoneAttenuation = inCenterZone ? 0.55 : 1.0;
+
       // Draw stream characters from head upwards
       var len = stream.length;
       for (var k = 0; k < len; k++) {
@@ -701,13 +777,13 @@
 
         if (k === 0) {
           // Head glyph: bright glowing white/matrix pulse
-          var headAlpha = Math.min(1.0, matrixOpacity * 2.8);
+          var headAlpha = Math.min(1.0, matrixOpacity * 2.8) * zoneAttenuation;
           ctx.fillStyle = colorWithAlpha(cfg.textPrimary, headAlpha);
           ctx.fillText(charStr, stream.x, charY);
         } else {
           // Fading trail glyphs
           var trailRatio = 1 - (k / len);
-          var trailAlpha = matrixOpacity * trailRatio * 0.95;
+          var trailAlpha = matrixOpacity * trailRatio * 0.95 * zoneAttenuation;
           ctx.fillStyle = colorWithAlpha(cfg.matrixGlow, trailAlpha);
           ctx.fillText(charStr, stream.x, charY);
         }
@@ -720,6 +796,8 @@
 
     if (typeof window !== 'undefined') {
       window.removeEventListener('resize', this._onResize);
+      window.removeEventListener('mousemove', this._onPointerMove);
+      document.removeEventListener('mouseleave', this._onPointerLeave);
       document.removeEventListener('visibilitychange', this._onVisibilityChange);
       if (this._motionMediaQuery) {
         if (this._motionMediaQuery.removeEventListener) {
