@@ -158,6 +158,60 @@
                 ]
             },
             {
+                id: "video-common-side-effects-johnny-remember-me",
+                title: "Common Side Effects - S01E04 - Johnny Remember Me",
+                slug: "common-side-effects-s01e04-johnny-remember-me",
+                type: "video",
+                status: "published",
+                category: "Registros Visuais",
+                saga: "Transmissões Musicais",
+                tags: [
+                    "Common Side Effects",
+                    "Trilha Sonora",
+                    "Registro Audiovisual"
+                ],
+                summary: "Trecho musical de Common Side Effects (S01E04 — Johnny Remember Me) arquivado nas transmissões visuais.",
+                url: "https://youtu.be/znbHZavXucI",
+                createdAt: "2026-12-21",
+                relatedIds: []
+            },
+            {
+                id: "video-midnight-gospel-ep5-musica-dublada",
+                title: "The Midnight Gospel - Episódio 5 - Música Dublada",
+                slug: "the-midnight-gospel-episodio-5-musica-dublada",
+                type: "video",
+                status: "published",
+                category: "Registros Visuais",
+                saga: "Transmissões Musicais",
+                tags: [
+                    "The Midnight Gospel",
+                    "Música Dublada",
+                    "Animação"
+                ],
+                summary: "Trecho musical dublado do Episódio 5 de The Midnight Gospel.",
+                url: "https://youtu.be/TnrLkOcAA1I",
+                createdAt: "2026-12-21",
+                relatedIds: []
+            },
+            {
+                id: "video-midnight-gospel-ep2-musica-dublada",
+                title: "The Midnight Gospel - Episódio 2 - Música Dublada",
+                slug: "the-midnight-gospel-episodio-2-musica-dublada",
+                type: "video",
+                status: "published",
+                category: "Registros Visuais",
+                saga: "Transmissões Musicais",
+                tags: [
+                    "The Midnight Gospel",
+                    "Música Dublada",
+                    "Animação"
+                ],
+                summary: "Trecho musical dublado do Episódio 2 de The Midnight Gospel.",
+                url: "https://youtu.be/x9IvI0Y31RA",
+                createdAt: "2026-12-21",
+                relatedIds: []
+            },
+            {
                 id: "game-couple-tennis-1999",
                 title: "CoupleTennis 1999",
                 slug: "couple-tennis-1999",

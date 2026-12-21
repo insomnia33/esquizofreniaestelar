@@ -18,5 +18,20 @@
         "type": "audio",
         "title": "Podcast Estelar",
         "url": "https://open.spotify.com/episode/4D7Spo0DC4JL6r36zhKAZe"
+    },
+    {
+        "type": "video",
+        "title": "Common Side Effects - S01E04 - Johnny Remember Me",
+        "url": "https://youtu.be/znbHZavXucI"
+    },
+    {
+        "type": "video",
+        "title": "The Midnight Gospel - Episódio 5 - Música Dublada",
+        "url": "https://youtu.be/TnrLkOcAA1I"
+    },
+    {
+        "type": "video",
+        "title": "The Midnight Gospel - Episódio 2 - Música Dublada",
+        "url": "https://youtu.be/x9IvI0Y31RA"
     }
 ]
