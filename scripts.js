@@ -221,7 +221,7 @@
         "texts/intro.md": "# Bem-vindo aos Arquivos do Multiverso\n\nDiante de você, o futuro da humanidade desdobra-se — um cosmos onde o familiar dissolve-se no extraordinário. Imagine a luz de um sol artificial filtrando-se pelas frestas de uma megaestrutura, tão colossal que, à distância, confunde-se com uma constelação feita pela mão humana.  \n\nNo coração desse universo pulsante, ergue-se o Computador no Fim do Universo, um Cérebro de Matriosca, obra-prima da engenhosidade da vida, uma catedral de neurônios sintéticos que abriga trilhões de mentes vivendo incontáveis cenários. Alimentadas pela energia de uma estrela branca, essas consciências habitam realidades virtuais — sonhos eternos moldados pela curiosidade do universo em conhecer a si mesmo.  \n\nA missão de vigiar esse equilíbrio delicado são dos Maltuks, arquivistas e sacerdotes enigmáticos, cujos segredos serão cantados adiante por eles mesmos, e suas máquinas sencientes zeladoras.  \n\nCada história aqui preservada é um universo em si mesma. Cada linha que você lerá a seguir é uma fenda por onde escapa o infinito. Parabéns por chegar até aqui, pois além desse portal da quinta dimensão, estão os Arquivos do Multiverso.",
         "texts/01_os_arquivistas.md": "# Os Arquivistas\n\n* Apresentação do primeiro contato com um Maltuk (O Arquivista)\n* Contar a história dos Maltuks e seu propósito\n* Os Maltuks cantam canções em vibrações inexplicáveis, somente presenciando tal proeza para compreender esse fenômeno. Aqui é uma tradução descritiva auxiliada pelas máquinas sencientes, o sistema que permite a interação entre nós seres vivos dessa dimensão, e os arautos do fim do mundo\n* \n\nMaltuk Arquivista\n<img src=\"images/maltuk1.webp\" alt=\"Maltuk e seu manto\" width=\"333\"/>\n\nMaltuk Priestess\n<img src=\"images/maltuk2.webp\" alt=\"Maltuk Priestess\" width=\"333\"/>",
         "texts/02_metamorphis.md": "# A Saga Metamorphis\n\n## Prelúdio do Caos\n\n* Transcrever aqui as notas do papel sobre a história da formação, ascenção e declínio do Conselho Solar da Nova Era.\n\nEsboço inicial do banner:\n* Os Maltuks ao centro deveriam ser mais insetídeos\n* Os Thyrexianos mecanos da esquerda ao meio são mais reptlianos tecnologicos\n\n\n<img src=\"images/conselho_solar_01.webp\" alt=\"Maltuk e seu manto\" width=\"333\"/>",
-        "texts/game_couple_tennis.md": "# CoupleTennis 1999 — Millenium Tournament Arcade Tennis\n\n## Sobre o Jogo\n\n*Espaço reservado para apresentar a proposta, a inspiração retrô e os controles de CoupleTennis 1999.*\n\nUse o botão **JOGAR AGORA** acima para abrir o jogo diretamente no navegador ou ative **INCORPORAR NO PORTAL** para experimentar dentro desta janela.\n\n## Capturas de Tela\n\n*Adicione prints e imagens do jogo aqui pelo Studio utilizando o botão **+ Imagem**.*\n\n## Bastidores & Notas de Desenvolvimento\n\n*Registre aqui ideias, mecânicas, atualizações do torneio ou curiosidades sobre a produção.*"
+        "texts/game_couple_tennis.md": "# CoupleTennis 1999 — Millenium Tournament Arcade Tennis\n\n## Sobre o Jogo\n\n*Espaço reservado para apresentar a proposta, a inspiração retrô e os controles de CoupleTennis 1999.*\n\n## Capturas de Tela\n\n*Adicione prints e imagens do jogo aqui pelo Studio utilizando o botão **+ Imagem**.*\n\n## Jogar Agora\n\n[game:https://coupletennis.pcesar333.workers.dev/ | layout=portrait | title=CoupleTennis 1999 — Millenium Tournament | cta=JOGAR AGORA]\n\n## Bastidores & Notas de Desenvolvimento\n\n*Registre aqui ideias, mecânicas, atualizações do torneio ou curiosidades sobre a produção. Você também pode inserir outros trechos ou demos jogáveis em qualquer ponto do texto usando o botão **+ Jogo** no Studio.*"
     };
 
     // Built-in Default Theme
@@ -1125,87 +1125,185 @@
         return '<iframe src="' + escapeHtml(url) + '" title="' + escapeHtml(title || 'Jogo') + '" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="lazy"></iframe>';
     }
 
-    function buildHeavyGateHtml(url, title) {
+    function buildHeavyGateHtml(widgetId, url, title) {
+        var jsId = String(widgetId).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         var jsUrl = String(url).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         var jsTitle = String(title || 'Jogo').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         return '<div class="game-heavy-gate">' +
             '<span class="game-heavy-badge">◈ JOGO PESADO — CARREGAMENTO SOB DEMANDA</span>' +
             '<p class="game-heavy-desc">Este jogo exige mais recursos do navegador. Clique abaixo quando quiser iniciá-lo nesta janela ou abra em uma nova aba.</p>' +
-            '<button type="button" class="game-action-btn game-action-primary" onclick="loadHeavyGameEmbed(\'' + jsUrl + '\', \'' + jsTitle + '\')">▸ CARREGAR JOGO AGORA</button>' +
+            '<button type="button" class="game-action-btn game-action-primary" onclick="loadHeavyGameEmbed(\'' + jsId + '\', \'' + jsUrl + '\', \'' + jsTitle + '\')">▸ CARREGAR JOGO AGORA</button>' +
         '</div>';
     }
 
-    function renderGamePanel(story) {
-        var gamePanel = document.getElementById('story-game-panel');
-        if (!gamePanel) return;
-
-        if (!story || story.type !== 'game' || !story.url) {
-            gamePanel.innerHTML = '';
-            gamePanel.classList.add('hidden');
-            return;
-        }
-
-        var safeUrl = escapeHtml(story.url);
-        var jsUrl = String(story.url).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-        var ctaLabel = escapeHtml(story.ctaLabel || 'JOGAR AGORA');
-        var hostLabel = story.url;
+    function renderGameEmbedWidget(opts, widgetId, extraClass) {
+        if (!opts || !opts.url) return '';
+        var wId = widgetId || 'game-widget-main';
+        var safeUrl = escapeHtml(opts.url);
+        var jsId = String(wId).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        var jsUrl = String(opts.url).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        var jsTitle = String(opts.title || 'Jogo').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        var ctaLabel = escapeHtml(opts.ctaLabel || 'JOGAR AGORA');
+        var hostLabel = opts.url;
         try {
-            hostLabel = new URL(story.url).hostname;
+            hostLabel = new URL(opts.url).hostname;
         } catch (e) {
             // Keep raw url
         }
 
-        var shouldEmbed = !!story.embedGame;
-        var isHeavy = !!story.heavyGame;
-        var activeLayout = getValidGameLayout(story.embedLayout);
-        var stageStyle = buildGameStageStyle(story, activeLayout);
+        var shouldEmbed = opts.autoEmbed !== false;
+        var isHeavy = !!opts.heavy;
+        var activeLayout = getValidGameLayout(opts.layout);
+        var stageStyle = buildGameStageStyle({ embedWidth: opts.width, embedHeight: opts.height }, activeLayout);
+
+        var stageId = wId + '-stage';
+        var switcherId = wId + '-switcher';
+        var toggleBtnId = wId + '-toggle';
 
         var stageClass = 'game-embed-stage layout-' + activeLayout + (shouldEmbed ? '' : ' hidden');
         var stageInner = '';
         if (shouldEmbed) {
             stageInner = isHeavy
-                ? buildHeavyGateHtml(story.url, story.title)
-                : buildGameIframeHtml(story.url, story.title);
+                ? buildHeavyGateHtml(wId, opts.url, opts.title)
+                : buildGameIframeHtml(opts.url, opts.title);
         }
 
         var layoutSwitcherHtml =
-            '<div id="game-layout-switcher" class="game-layout-switcher' + (shouldEmbed ? '' : ' hidden') + '" role="group" aria-label="Formato da área do jogo">' +
-                '<button type="button" class="game-layout-btn' + (activeLayout === 'portrait' ? ' active' : '') + '" data-layout="portrait" onclick="setGameEmbedLayout(\'portrait\')" title="Formato vertical (9:16)">VERT</button>' +
-                '<button type="button" class="game-layout-btn' + (activeLayout === 'landscape' ? ' active' : '') + '" data-layout="landscape" onclick="setGameEmbedLayout(\'landscape\')" title="Formato paisagem (16:9)">PAIS</button>' +
-                '<button type="button" class="game-layout-btn' + (activeLayout === 'wide' ? ' active' : '') + '" data-layout="wide" onclick="setGameEmbedLayout(\'wide\')" title="Área ampla">AMPLO</button>' +
+            '<div id="' + switcherId + '" class="game-layout-switcher' + (shouldEmbed ? '' : ' hidden') + '" role="group" aria-label="Formato da área do jogo">' +
+                '<button type="button" class="game-layout-btn' + (activeLayout === 'portrait' ? ' active' : '') + '" data-layout="portrait" onclick="setGameEmbedLayout(\'' + jsId + '\', \'portrait\')" title="Formato vertical (9:16)">VERT</button>' +
+                '<button type="button" class="game-layout-btn' + (activeLayout === 'landscape' ? ' active' : '') + '" data-layout="landscape" onclick="setGameEmbedLayout(\'' + jsId + '\', \'landscape\')" title="Formato paisagem (16:9)">PAIS</button>' +
+                '<button type="button" class="game-layout-btn' + (activeLayout === 'wide' ? ' active' : '') + '" data-layout="wide" onclick="setGameEmbedLayout(\'' + jsId + '\', \'wide\')" title="Área ampla">AMPLO</button>' +
             '</div>';
 
-        gamePanel.innerHTML =
+        var headerTitle = opts.title ? escapeHtml(opts.title) : (opts.category || 'WEB GAME');
+
+        return '<div class="story-game-panel ' + (extraClass || '') + '" data-game-widget="' + escapeHtml(wId) + '" data-heavy="' + (isHeavy ? '1' : '0') + '" data-title="' + escapeHtml(opts.title || 'Jogo') + '">' +
             '<div class="game-panel-bar">' +
                 '<div class="game-panel-info">' +
-                    '<span class="game-panel-label">◈ TERMINAL DE JOGO // ' + escapeHtml(story.category || 'WEB GAME') + (isHeavy ? ' · PESADO' : '') + '</span>' +
+                    '<span class="game-panel-label">◈ ' + headerTitle + (isHeavy ? ' · PESADO' : '') + '</span>' +
                     '<span class="game-panel-host">' + escapeHtml(hostLabel) + '</span>' +
                 '</div>' +
                 '<div class="game-panel-actions">' +
                     layoutSwitcherHtml +
+                    '<button type="button" class="game-action-btn game-action-fs" onclick="toggleGameFullscreen(\'' + jsId + '\')" title="Abrir jogo em tela cheia" aria-label="Tela cheia">⛶ TELA CHEIA</button>' +
                     '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="game-action-btn game-action-primary">' +
                         '<span>▸ ' + ctaLabel + '</span>' +
                         '<span aria-hidden="true">↗</span>' +
                     '</a>' +
-                    '<button id="btn-toggle-game-embed" type="button" class="game-action-btn game-action-embed" onclick="toggleGameEmbed(\'' + jsUrl + '\')" aria-pressed="' + (shouldEmbed ? 'true' : 'false') + '">' +
+                    '<button id="' + toggleBtnId + '" type="button" class="game-action-btn game-action-embed" onclick="toggleGameEmbed(\'' + jsId + '\', \'' + jsUrl + '\', \'' + jsTitle + '\')" aria-pressed="' + (shouldEmbed ? 'true' : 'false') + '">' +
                         (shouldEmbed ? '✕ OCULTAR' : '◈ INCORPORAR') +
                     '</button>' +
                 '</div>' +
             '</div>' +
-            '<div id="game-embed-stage" class="' + stageClass + '"' + stageStyle + '>' + stageInner + '</div>';
+            '<div id="' + stageId + '" class="' + stageClass + '"' + stageStyle + '>' + stageInner + '</div>' +
+        '</div>';
+    }
+
+    function expandGameShortcodes(mdContent, story) {
+        var widgets = [];
+        var regex = /\[game(?::([^\]|]+))?([^\]]*)\]/gi;
+        var counter = 0;
+
+        var processed = String(mdContent).replace(regex, function(fullMatch, rawUrl, rawParams) {
+            counter++;
+            var opts = {
+                url: (rawUrl || (story && story.url) || '').trim(),
+                title: (story && story.title) || 'Jogo',
+                category: (story && story.category) || 'WEB GAME',
+                ctaLabel: (story && story.ctaLabel) || 'JOGAR AGORA',
+                layout: (story && story.embedLayout) || 'landscape',
+                width: (story && story.embedWidth) || '',
+                height: (story && story.embedHeight) || '',
+                heavy: !!(story && story.heavyGame),
+                autoEmbed: true
+            };
+
+            if (rawParams) {
+                rawParams.split('|').forEach(function(part) {
+                    var eqIdx = part.indexOf('=');
+                    if (eqIdx === -1) return;
+                    var key = part.slice(0, eqIdx).trim().toLowerCase();
+                    var val = part.slice(eqIdx + 1).trim();
+                    if (key === 'layout') opts.layout = val;
+                    else if (key === 'title') opts.title = val;
+                    else if (key === 'cta') opts.ctaLabel = val;
+                    else if (key === 'width') opts.width = val;
+                    else if (key === 'height') opts.height = val;
+                    else if (key === 'heavy') opts.heavy = (val === 'true' || val === '1' || val === 'sim');
+                    else if (key === 'embed') opts.autoEmbed = !(val === 'false' || val === '0' || val === 'nao');
+                });
+            }
+
+            if (!opts.url) return fullMatch;
+
+            var token = '<!--EE_GAME_WIDGET_' + counter + '-->';
+            widgets.push({
+                token: token,
+                html: renderGameEmbedWidget(opts, 'game-widget-' + counter, 'inline-game-widget')
+            });
+            return '\n\n' + token + '\n\n';
+        });
+
+        return {
+            markdown: processed,
+            widgets: widgets
+        };
+    }
+
+    function renderGamePanel(story, hasInlineWidgets) {
+        var gamePanel = document.getElementById('story-game-panel');
+        if (!gamePanel) return;
+
+        // When the author already embedded [game:...] inside the narrative text, avoid duplicating at the top!
+        if (!story || story.type !== 'game' || !story.url || hasInlineWidgets) {
+            gamePanel.innerHTML = '';
+            gamePanel.classList.add('hidden');
+            return;
+        }
+
+        gamePanel.innerHTML = renderGameEmbedWidget({
+            url: story.url,
+            title: story.title,
+            category: story.category,
+            ctaLabel: story.ctaLabel,
+            layout: story.embedLayout,
+            width: story.embedWidth,
+            height: story.embedHeight,
+            heavy: !!story.heavyGame,
+            autoEmbed: !!story.embedGame
+        }, 'game-widget-main', '');
         gamePanel.classList.remove('hidden');
     }
 
-    function loadHeavyGameEmbed(url, title) {
-        var stage = document.getElementById('game-embed-stage');
+    function loadHeavyGameEmbed(widgetId, url, title) {
+        var stage = document.getElementById(widgetId + '-stage');
         if (!stage) return;
         stage.innerHTML = buildGameIframeHtml(url, title);
         ArchiveSFX.openArchive();
     }
 
-    function setGameEmbedLayout(layout) {
-        var stage = document.getElementById('game-embed-stage');
-        var switcher = document.getElementById('game-layout-switcher');
+    function toggleGameFullscreen(widgetId) {
+        var stage = document.getElementById(widgetId + '-stage');
+        if (!stage) return;
+        if (stage.classList.contains('hidden')) return;
+
+        if (document.fullscreenElement === stage || document.webkitFullscreenElement === stage) {
+            if (document.exitFullscreen) document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            return;
+        }
+
+        if (stage.requestFullscreen) {
+            stage.requestFullscreen().catch(function() {});
+        } else if (stage.webkitRequestFullscreen) {
+            stage.webkitRequestFullscreen();
+        }
+        ArchiveSFX.openArchive();
+    }
+
+    function setGameEmbedLayout(widgetId, layout) {
+        var stage = document.getElementById(widgetId + '-stage');
+        var switcher = document.getElementById(widgetId + '-switcher');
         if (!stage) return;
         var validLayout = getValidGameLayout(layout);
         stage.classList.remove('layout-portrait', 'layout-landscape', 'layout-square', 'layout-wide', 'layout-custom');
@@ -1219,16 +1317,16 @@
         ArchiveSFX.switchTab();
     }
 
-    function toggleGameEmbed(url) {
-        var stage = document.getElementById('game-embed-stage');
-        var btn = document.getElementById('btn-toggle-game-embed');
-        var switcher = document.getElementById('game-layout-switcher');
+    function toggleGameEmbed(widgetId, url, title) {
+        var stage = document.getElementById(widgetId + '-stage');
+        var btn = document.getElementById(widgetId + '-toggle');
+        var switcher = document.getElementById(widgetId + '-switcher');
+        var wrapper = document.querySelector('[data-game-widget="' + widgetId + '"]');
         if (!stage || !btn) return;
         var isHidden = stage.classList.contains('hidden');
         if (isHidden) {
-            var title = (state.activeStory && state.activeStory.title) ? state.activeStory.title : 'Jogo';
-            var isHeavy = !!(state.activeStory && state.activeStory.heavyGame);
-            stage.innerHTML = isHeavy ? buildHeavyGateHtml(url, title) : buildGameIframeHtml(url, title);
+            var isHeavy = wrapper && wrapper.getAttribute('data-heavy') === '1';
+            stage.innerHTML = isHeavy ? buildHeavyGateHtml(widgetId, url, title) : buildGameIframeHtml(url, title);
             stage.classList.remove('hidden');
             if (switcher) switcher.classList.remove('hidden');
             btn.textContent = '✕ OCULTAR';
@@ -1295,9 +1393,6 @@
             dialog.classList.add('matrix-switching');
         }
 
-        // Render optional game launcher/embed panel for type === 'game'
-        renderGamePanel(story);
-
         // Fetch and Render Markdown Content via Tri-Tier loader
         var bodyContainer = document.getElementById('story-body');
         if (bodyContainer) {
@@ -1311,7 +1406,17 @@
                     .replace(/images\/maltuk2\.(png|jpg)/gi, 'images/maltuk2.webp')
                     .replace(/images\/conselho_solar_01\.(png|jpg)/gi, 'images/conselho_solar_01.webp');
 
-                bodyContainer.innerHTML = converter.makeHtml(mdContent);
+                // Expand inline [game:...] shortcodes into full narrative game widgets
+                var expanded = expandGameShortcodes(mdContent, story);
+                var renderedHtml = converter.makeHtml(expanded.markdown);
+                expanded.widgets.forEach(function(w) {
+                    renderedHtml = renderedHtml.replace(w.token, w.html);
+                });
+
+                // Render top panel ONLY if no inline [game:...] widgets were placed in the text
+                renderGamePanel(story, expanded.widgets.length > 0);
+
+                bodyContainer.innerHTML = renderedHtml;
 
                 // Smooth Matrix reveal on rendered story content
                 bodyContainer.classList.remove('matrix-switching');
@@ -2101,6 +2206,7 @@
     global.toggleGameEmbed = toggleGameEmbed;
     global.setGameEmbedLayout = setGameEmbedLayout;
     global.loadHeavyGameEmbed = loadHeavyGameEmbed;
+    global.toggleGameFullscreen = toggleGameFullscreen;
 
     // Holographic Cursor Sheen & Subtle Hover Sound Listeners
     function initInteractiveEffects() {

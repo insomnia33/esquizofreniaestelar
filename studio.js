@@ -290,7 +290,7 @@
     "texts/intro.md": "# Bem-vindo aos Arquivos do Multiverso\n\nDiante de você, o futuro da humanidade desdobra-se — um cosmos onde o familiar dissolve-se no extraordinário. Imagine a luz de um sol artificial filtrando-se pelas frestas de uma megaestrutura, tão colossal que, à distância, confunde-se com uma constelação feita pela mão humana.\n\nNo coração desse universo pulsante, ergue-se o Computador no Fim do Universo, um Cérebro de Matriosca, obra-prima da engenhosidade da vida, uma catedral de neurônios sintéticos que abriga trilhões de mentes vivendo incontáveis cenários.",
     "texts/01_os_arquivistas.md": "# Os Arquivistas\n\n* Apresentação do primeiro contato com um Maltuk (O Arquivista)\n* Contar a história dos Maltuks e seu propósito\n* Os Maltuks cantam canções em vibrações inexplicáveis, somente presenciando tal proeza para compreender esse fenômeno. Aqui é uma tradução descritiva auxiliada pelas máquinas sencientes, o sistema que permite a interação entre nós seres vivos dessa dimensão, e os arautos do fim do mundo.\n\nMaltuk Arquivista\n<img src=\"images/maltuk1.webp\" alt=\"Maltuk e seu manto\" width=\"333\"/>\n\nMaltuk Priestess\n<img src=\"images/maltuk2.webp\" alt=\"Maltuk Priestess\" width=\"333\"/>",
     "texts/02_metamorphis.md": "# A Saga Metamorphis\n\n## Prelúdio do Caos\n\n* Transcrever aqui as notas do papel sobre a história da formação, ascensão e declínio do Conselho Solar da Nova Era.\n\nEsboço inicial do banner:\n* Os Maltuks ao centro deveriam ser mais insetídeos\n* Os Thyrexianos mecanos da esquerda ao meio são mais reptilianos tecnológicos\n\n<img src=\"images/conselho_solar_01.webp\" alt=\"Conselho Solar\" width=\"333\"/>",
-    "texts/game_couple_tennis.md": "# CoupleTennis 1999 — Millenium Tournament Arcade Tennis\n\n## Sobre o Jogo\n\n*Espaço reservado para apresentar a proposta, a inspiração retrô e os controles de CoupleTennis 1999.*\n\n## Capturas de Tela\n\n*Adicione prints e imagens do jogo aqui pelo Studio utilizando o botão **+ Imagem**.*\n\n## Bastidores & Notas de Desenvolvimento\n\n*Registre aqui ideias, mecânicas, atualizações do torneio ou curiosidades sobre a produção.*"
+    "texts/game_couple_tennis.md": "# CoupleTennis 1999 — Millenium Tournament Arcade Tennis\n\n## Sobre o Jogo\n\n*Espaço reservado para apresentar a proposta, a inspiração retrô e os controles de CoupleTennis 1999.*\n\n## Capturas de Tela\n\n*Adicione prints e imagens do jogo aqui pelo Studio utilizando o botão **+ Imagem**.*\n\n## Jogar Agora\n\n[game:https://coupletennis.pcesar333.workers.dev/ | layout=portrait | title=CoupleTennis 1999 — Millenium Tournament | cta=JOGAR AGORA]\n\n## Bastidores & Notas de Desenvolvimento\n\n*Registre aqui ideias, mecânicas, atualizações do torneio ou curiosidades sobre a produção. Você também pode inserir outros trechos ou demos jogáveis em qualquer ponto do texto usando o botão **+ Jogo** no Studio.*"
   };
 
   // =========================================================================
@@ -1099,12 +1099,52 @@
 
     } else {
       // PREVIEW DA LEITURA (EXATAMENTE COMO APARECE NO LEITOR DO PORTAL)
-      var htmlContent = state.converter ? state.converter.makeHtml(mdContent) : mdContent;
+      var hasInlineGame = /\[game(?::[^\]]*)?\]/i.test(mdContent);
+      var previewWidgets = [];
+      var previewMd = String(mdContent).replace(/\[game(?::([^\]|]+))?([^\]]*)\]/gi, function(match, rawUrl, rawParams) {
+        var wUrl = (rawUrl || gameUrl || '').trim();
+        var wLayout = gameLayout;
+        var wTitle = title;
+        var wHeavy = gameHeavy;
+        if (rawParams) {
+          rawParams.split('|').forEach(function(part) {
+            var eqIdx = part.indexOf('=');
+            if (eqIdx === -1) return;
+            var k = part.slice(0, eqIdx).trim().toLowerCase();
+            var v = part.slice(eqIdx + 1).trim();
+            if (k === 'layout') wLayout = v;
+            else if (k === 'title') wTitle = v;
+            else if (k === 'heavy') wHeavy = (v === 'true' || v === '1' || v === 'sim');
+          });
+        }
+        if (!wUrl) return match;
+        var st = wLayout === 'portrait' ? 'max-width:340px;aspect-ratio:9/16;margin:0.65rem auto 0 auto;'
+          : (wLayout === 'square' ? 'max-width:460px;aspect-ratio:4/3;margin:0.65rem auto 0 auto;'
+          : (wLayout === 'wide' ? 'width:100%;height:420px;margin-top:0.65rem;' : 'width:100%;aspect-ratio:16/9;margin-top:0.65rem;'));
+        var token = '<!--STUDIO_GAME_' + previewWidgets.length + '-->';
+        previewWidgets.push({
+          token: token,
+          html: '<div style="margin:1rem 0;padding:0.75rem;border:1px solid rgba(230,168,23,0.4);border-left:3px solid var(--accent-primary);background:rgba(8,16,30,0.75);border-radius:4px;">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">' +
+              '<span style="font-family:var(--font-mono);font-size:0.7rem;color:#c084fc;">◈ ' + escapeHtml(wTitle) + ' · ' + escapeHtml(wLayout.toUpperCase()) + (wHeavy ? ' · PESADO' : '') + '</span>' +
+              '<a href="' + escapeHtml(wUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-cyber btn-small btn-primary" style="text-decoration:none;">' + escapeHtml(gameCta) + ' ↗</a>' +
+            '</div>' +
+            (wHeavy
+              ? '<div style="' + st + 'display:flex;align-items:center;justify-content:center;background:#04070d;border:1px dashed rgba(230,168,23,0.45);border-radius:3px;color:#fde68a;font-family:var(--font-mono);font-size:0.72rem;padding:1rem;text-align:center;">JOGO PESADO — CARREGA SOMENTE APÓS CLIQUE</div>'
+              : '<div style="' + st + 'background:#04070d;border:1px solid rgba(0,240,255,0.28);border-radius:3px;overflow:hidden;"><iframe src="' + escapeHtml(wUrl) + '" style="width:100%;height:100%;border:none;" loading="lazy"></iframe></div>') +
+          '</div>'
+        });
+        return '\n\n' + token + '\n\n';
+      });
+
+      var htmlContent = state.converter ? state.converter.makeHtml(previewMd) : previewMd;
+      previewWidgets.forEach(function(w) { htmlContent = htmlContent.replace(w.token, w.html); });
+
       var coverReaderHtml = cover ?
         '<div class="preview-reader-cover"><img src="' + escapeHtml(cover) + '" alt="' + escapeHtml(title) + '"></div>' : '';
 
       var gameActionPreview = '';
-      if (isGame && gameUrl) {
+      if (isGame && gameUrl && !hasInlineGame) {
         var pStageStyle = '';
         if (gameLayout === 'portrait') pStageStyle = 'max-width:340px;aspect-ratio:9/16;margin:0.65rem auto 0 auto;';
         else if (gameLayout === 'square') pStageStyle = 'max-width:460px;aspect-ratio:4/3;margin:0.65rem auto 0 auto;';
@@ -2242,6 +2282,33 @@
     document.getElementById('btn-open-image-modal').addEventListener('click', function() {
       openModal('modal-image');
     });
+
+    var btnInsertGameShortcode = document.getElementById('btn-insert-game-shortcode');
+    if (btnInsertGameShortcode) {
+      btnInsertGameShortcode.addEventListener('click', function() {
+        var urlInput = document.getElementById('meta-game-url');
+        var layoutInput = document.getElementById('meta-game-layout');
+        var ctaInput = document.getElementById('meta-game-cta');
+        var titleInput = document.getElementById('meta-title');
+        var heavyInput = document.getElementById('meta-game-heavy');
+
+        var defaultUrl = (urlInput && urlInput.value.trim()) ? urlInput.value.trim() : '';
+        var targetUrl = prompt('URL do jogo ou demo para incorporar neste ponto do texto:', defaultUrl);
+        if (!targetUrl || !targetUrl.trim()) return;
+
+        var chosenLayout = prompt('Formato da área (portrait, landscape, square ou wide):', (layoutInput && layoutInput.value) ? layoutInput.value : 'portrait');
+        if (!chosenLayout) chosenLayout = 'portrait';
+
+        var parts = [targetUrl.trim(), 'layout=' + chosenLayout.trim()];
+        if (titleInput && titleInput.value.trim()) parts.push('title=' + titleInput.value.trim());
+        if (ctaInput && ctaInput.value.trim()) parts.push('cta=' + ctaInput.value.trim());
+        if (heavyInput && heavyInput.checked) parts.push('heavy=true');
+
+        insertTextAtCursor('\n\n[game:' + parts.join(' | ') + ']\n\n');
+        updateTextLivePreview();
+        showToast('Embed de jogo inserido no cursor', 'success');
+      });
+    }
 
     document.getElementById('btn-open-convert-modal').addEventListener('click', function() {
       openModal('modal-convert');
