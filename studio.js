@@ -47,7 +47,7 @@
         "file": "texts/01_os_arquivistas.md",
         "readingTime": 2,
         "createdAt": "2025-01-15",
-        "relatedIds": ["02-metamorphis", "audio-podcast-estelar"]
+        "relatedIds": ["02-metamorphis"]
       },
       {
         "id": "02-metamorphis",
@@ -66,34 +66,6 @@
         "relatedIds": ["01-os-arquivistas"]
       },
       {
-        "id": "audio-podcast-estelar",
-        "title": "Podcast Estelar",
-        "slug": "podcast-estelar",
-        "type": "audio",
-        "status": "published",
-        "category": "Transmissões Sonoras",
-        "saga": "Ecos da Quinta Dimensão",
-        "tags": ["Podcast", "Transmissão", "Multiverso"],
-        "summary": "Frequência de áudio captada nos setores externos do Cérebro de Matriosca — relatos narrados sobre as realidades simuladas.",
-        "url": "https://open.spotify.com/episode/4D7Spo0DC4JL6r36zhKAZe",
-        "createdAt": "2025-01-20",
-        "relatedIds": ["01-os-arquivistas"]
-      },
-      {
-        "id": "video-coleta-sisab-gestantes",
-        "title": "Exercício de coleta de dados SISAB - Gestantes",
-        "slug": "exercicio-coleta-dados-sisab-gestantes",
-        "type": "video",
-        "status": "published",
-        "category": "Arquivos Técnicos",
-        "saga": "Arquivos do Multiverso",
-        "tags": ["SISAB", "Dados", "Saúde Pública", "Instrução Técnica"],
-        "summary": "Exercício técnico de extração e consolidação de registros de dados no sistema de informação em saúde.",
-        "url": "https://youtu.be/j-t7r_016bM",
-        "createdAt": "2024-11-10",
-        "relatedIds": []
-      },
-      {
         "id": "video-ilya-breshov",
         "title": "Ilya Breshov - dlya nashego zdorov'ya",
         "slug": "ilya-breshov-dlya-nashego-zdorovya",
@@ -106,20 +78,6 @@
         "url": "https://youtu.be/VeegmvsqbcQ",
         "createdAt": "2024-12-05",
         "relatedIds": []
-      },
-      {
-        "id": "video-itk-snap-segmentacao",
-        "title": "ITK-SNAP - Segmentação de RM Flair",
-        "slug": "itk-snap-segmentacao-rm-flair",
-        "type": "video",
-        "status": "published",
-        "category": "Arquivos Técnicos",
-        "saga": "Neurociência Computacional",
-        "tags": ["ITK-SNAP", "Ressonância Magnética", "Segmentação", "Neuroimagem"],
-        "summary": "Procedimento de segmentação volumétrica em imagens de ressonância magnética utilizando protocolo Flair no ITK-SNAP.",
-        "url": "https://youtu.be/bPWUpCkYksM",
-        "createdAt": "2025-01-08",
-        "relatedIds": ["01-os-arquivistas"]
       },
       {
         "id": "video-common-side-effects-johnny-remember-me",

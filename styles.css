@@ -91,9 +91,10 @@ body {
 }
 
 a, button, [role="button"], select, summary, label[for],
-.nav-tab, .deck-module, .hud-action-btn, .sector-chip,
+.logo-cluster, .nav-tab, .deck-module, .hud-action-btn, .sector-chip,
 .cyber-card-clickable, .cyber-card-clickable .card-cover-wrapper,
 .card-primary-trigger, .card-cover-zoom-btn, .search-result-item,
+.action-rail-link, .game-action-btn, .game-layout-btn,
 .story-body-content img, .story-side-arrow, .story-external-close-btn,
 .lightbox-close-btn, .reader-share-btn, .reader-icon-btn {
     cursor: var(--cursor-pointer);
@@ -281,7 +282,7 @@ body.has-modal-open .multiverse-hud-bar {
     font-size: 0.66rem;
     font-weight: 600;
     letter-spacing: 0.07em;
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     transition: all var(--transition-fast);
     white-space: nowrap;
 }
@@ -360,7 +361,7 @@ body.header-compact .main-header {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     text-decoration: none;
     max-width: 100%;
     transition: transform var(--transition-norm);
@@ -644,7 +645,7 @@ body.header-compact .main-header {
     font-size: 0.76rem;
     font-weight: 600;
     letter-spacing: 0.08em;
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     text-transform: uppercase;
     transition: all var(--transition-fast);
     position: relative;
@@ -926,7 +927,7 @@ body.header-compact .main-header {
     font-size: 0.66rem;
     font-weight: 700;
     letter-spacing: 0.08em;
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     padding: 0.18rem 0.24rem;
     transition: color var(--transition-fast);
 }
@@ -1052,7 +1053,7 @@ body.header-compact .main-header {
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
     color: var(--text-primary);
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     overflow: hidden;
     transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
 }
@@ -1256,7 +1257,7 @@ body.header-compact .main-header {
     font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.04em;
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     transition: all var(--transition-fast);
 }
 
@@ -1426,7 +1427,7 @@ body.header-compact .main-header {
     justify-content: center;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
     transition: all var(--transition-fast);
 }
@@ -1534,7 +1535,7 @@ body.header-compact .main-header {
     color: inherit;
     font: inherit;
     text-align: left;
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     padding: 0;
     width: 100%;
 }
@@ -1812,7 +1813,7 @@ body.header-compact .main-header {
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border-subtle);
     color: var(--text-secondary);
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     padding: 0.35rem;
     display: inline-flex;
     align-items: center;
@@ -1844,7 +1845,7 @@ body.header-compact .main-header {
     background: rgba(8, 15, 28, 0.82);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     transition: all var(--transition-fast);
     text-align: left;
     display: flex;
@@ -2234,7 +2235,7 @@ body.header-compact .main-header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
     transition: all var(--transition-fast);
 }
@@ -2264,7 +2265,7 @@ body.header-compact .main-header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     transition: all var(--transition-fast);
@@ -2334,7 +2335,7 @@ body.header-compact .main-header {
     display: inline-flex;
     align-items: center;
     color: var(--accent-primary);
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
 }
 
 .reader-label-tiny {
@@ -2350,7 +2351,7 @@ body.header-compact .main-header {
     color: var(--text-primary);
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     outline: none;
 }
 
@@ -2363,7 +2364,7 @@ body.header-compact .main-header {
     background: transparent;
     border: none;
     color: var(--accent-primary);
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     padding: 0.18rem 0.35rem;
     font-family: var(--font-mono);
     font-weight: 700;
@@ -2403,7 +2404,7 @@ body.header-compact .main-header {
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 600;
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     transition: all var(--transition-fast);
 }
 
@@ -2786,7 +2787,7 @@ body[data-reading-width="wide"] #story-reader .story-modal-stage { max-width: 12
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     transition: var(--transition-fast);
 }
 
