@@ -140,29 +140,28 @@
         "embedWidth": "",
         "embedHeight": "",
         "ctaLabel": "JOGAR AGORA",
+        "gameSpecs": {
+          "platform": "Web / Navegador",
+          "status": "Jogável",
+          "version": "1999 Arcade",
+          "controls": "Teclado / Toque"
+        },
         "readingTime": 1,
         "createdAt": "2026-12-21",
         "relatedIds": []
       }
     ],
-    "notes": [
-      {
-        "id": "note-catedral-neuronios",
-        "title": "Catedral de Neurônios Sintéticos - A Estrela Branca",
-        "category": "Crônicas & Sagas",
-        "tags": ["Cérebro de Matriosca", "Estrela Branca", "Supercomputador", "Cosmologia"],
-        "content": "A estrutura de esferas concêntricas captura a radiação total da anã branca moribunda para alimentar os bilhões de nós sinápticos. As mentes arquivadas não sabem que habitam um invólucro estelar.",
-        "createdAt": "2025-02-15"
-      },
-      {
-        "id": "note-cantos-maltuks",
-        "title": "Anatomia e Cantos Vibracionais dos Maltuks",
-        "category": "Raças & Entidades",
-        "tags": ["Maltuks", "Anatomia", "Bioacústica", "Quinta Dimensão"],
-        "content": "Com carapaças quitinosas de reflexo obsidiano e órgãos ressonantes na cavidade torácica, os Maltuks emitem frequências moduladas capazes de desestabilizar hologramas e sintonizar cordas dimensionais.",
-        "createdAt": "2025-02-18"
-      }
-    ]
+    "notes": [],
+    "profile": {
+      "name": "Insomnia",
+      "role": "Criador — Esquizofrenia Estelar",
+      "bio": "Arquivos narrativos, experimentos audiovisuais e jogos autorais.",
+      "links": [
+        { "label": "YouTube", "url": "https://www.youtube.com/watch?v=znbHZavXucI" },
+        { "label": "GitHub", "url": "https://github.com/insomnia33" },
+        { "label": "CoupleTennis 1999", "url": "https://coupletennis.pcesar333.workers.dev/" }
+      ]
+    }
   };
 
   var DEFAULT_THEME = {
@@ -312,6 +311,7 @@
     searchQuery: "",
     previewMode: "reader", // "reader" ou "card"
     isSaving: false,
+    hasUnsavedChanges: false,
 
     // Web Speech State
     speechRecognition: null,
@@ -391,18 +391,21 @@
       Promise.all([
         fetch('catalog.json').then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; }),
         fetch('theme.json').then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; }),
+        fetch('texts/intro.md').then(function(r) { return r.ok ? r.text() : null; }).catch(function() { return null; }),
         fetch('texts/01_os_arquivistas.md').then(function(r) { return r.ok ? r.text() : null; }).catch(function() { return null; }),
         fetch('texts/02_metamorphis.md').then(function(r) { return r.ok ? r.text() : null; }).catch(function() { return null; }),
         fetch('texts/game_couple_tennis.md').then(function(r) { return r.ok ? r.text() : null; }).catch(function() { return null; })
       ]).then(function(results) {
         var cat = results[0];
         var thm = results[1];
-        var txt1 = results[2];
-        var txt2 = results[3];
-        var txtGame = results[4];
+        var txtIntro = results[2];
+        var txt1 = results[3];
+        var txt2 = results[4];
+        var txtGame = results[5];
 
         if (cat && cat.items) state.catalog = cat;
         if (thm && thm.colors) state.theme = thm;
+        if (txtIntro) state.markdownFiles['texts/intro.md'] = txtIntro;
         if (txt1) state.markdownFiles['texts/01_os_arquivistas.md'] = txt1;
         if (txt2) state.markdownFiles['texts/02_metamorphis.md'] = txt2;
         if (txtGame) state.markdownFiles['texts/game_couple_tennis.md'] = txtGame;
@@ -620,6 +623,7 @@
         await mediaJsonWritable.close();
 
         state.isSaving = false;
+        markDirty(false);
         updateSaveStatus('Salvo no disco');
         showToast('Projeto salvo no disco com sucesso', 'success');
         return;
@@ -632,8 +636,16 @@
       }
     }
 
+    markDirty(false);
     updateSaveStatus('Salvo no cache local');
     showToast('Salvo no cache local. Conecte a pasta para gravar no disco.', 'info');
+  }
+
+  function markDirty(isDirty) {
+    state.hasUnsavedChanges = !!isDirty;
+    var saveBtn = document.getElementById('btn-save-project');
+    if (saveBtn) saveBtn.classList.toggle('has-unsaved', state.hasUnsavedChanges);
+    if (state.hasUnsavedChanges) updateSaveStatus('Alterações não salvas');
   }
 
   function updateSaveStatus(text) {
@@ -685,6 +697,23 @@
 
     listEl.innerHTML = '';
 
+    // Pinned editable Intro item (edits texts/intro.md without polluting catalog.items)
+    if (state.activeFilter === 'all' || state.activeFilter === 'text') {
+      var introEl = document.createElement('div');
+      introEl.className = 'record-item record-item-intro' + (state.activeItemId === '__intro__' ? ' active' : '');
+      introEl.dataset.id = '__intro__';
+      introEl.innerHTML =
+        '<div class="record-item-top">' +
+          '<div class="record-item-badges">' +
+            '<span class="badge badge-cyan">INTRO</span>' +
+            '<span class="badge badge-emerald">FIXO</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="record-item-title">Apresentação do Portal (intro.md)</div>';
+      introEl.addEventListener('click', function() { selectItem('__intro__'); });
+      listEl.appendChild(introEl);
+    }
+
     if (items.length === 0) {
       var emptyEl = document.createElement('div');
       emptyEl.style.padding = '20px 10px';
@@ -702,7 +731,7 @@
       itemEl.dataset.id = item.id;
 
       var typeBadgeClass = item.type === 'text' ? 'badge-cyan' : (item.type === 'audio' ? 'badge-amber' : (item.type === 'game' ? 'badge-gold' : 'badge-purple'));
-      var typeLabel = item.type === 'text' ? 'TEXTO' : (item.type === 'audio' ? 'ÁUDIO' : (item.type === 'game' ? 'JOGO' : 'VÍDEO'));
+      var typeLabel = item.type === 'text' ? 'LER' : (item.type === 'audio' ? 'OUVIR' : (item.type === 'game' ? 'JOGAR' : 'ASSISTIR'));
 
       var statusBadgeClass = item.status === 'published' ? 'badge-emerald' : 'badge-amber';
       var statusLabel = item.status === 'published' ? 'PUB' : 'RASC';
@@ -713,11 +742,21 @@
             '<span class="badge ' + typeBadgeClass + '">' + typeLabel + '</span>' +
             '<span class="badge ' + statusBadgeClass + '">' + statusLabel + '</span>' +
           '</div>' +
-          '<button class="btn-item-delete" data-delete-id="' + item.id + '" type="button" title="Excluir item">&times;</button>' +
+          '<div class="record-item-actions">' +
+            '<button class="btn-item-move" data-move-up="' + item.id + '" type="button" title="Mover para cima">&uarr;</button>' +
+            '<button class="btn-item-move" data-move-down="' + item.id + '" type="button" title="Mover para baixo">&darr;</button>' +
+            '<button class="btn-item-delete" data-delete-id="' + item.id + '" type="button" title="Excluir item">&times;</button>' +
+          '</div>' +
         '</div>' +
         '<div class="record-item-title">' + escapeHtml(item.title || '(Sem título)') + '</div>';
 
       itemEl.addEventListener('click', function(e) {
+        if (e.target.closest('.btn-item-move')) {
+          e.stopPropagation();
+          var upBtn = e.target.closest('[data-move-up]');
+          moveItemOrder(item.id, upBtn ? -1 : 1);
+          return;
+        }
         if (e.target.closest('.btn-item-delete')) {
           e.stopPropagation();
           deleteItem(item.id);
@@ -728,6 +767,18 @@
 
       listEl.appendChild(itemEl);
     });
+  }
+
+  function moveItemOrder(itemId, delta) {
+    var idx = state.catalog.items.findIndex(function(i) { return i.id === itemId; });
+    if (idx === -1) return;
+    var target = idx + delta;
+    if (target < 0 || target >= state.catalog.items.length) return;
+    var temp = state.catalog.items[idx];
+    state.catalog.items[idx] = state.catalog.items[target];
+    state.catalog.items[target] = temp;
+    markDirty(true);
+    renderSidebarRecordsList();
   }
 
   function selectItem(itemId) {
@@ -854,7 +905,16 @@
     var mediaEditorView = document.getElementById('media-editor-view');
     var emptyEditorView = document.getElementById('empty-editor-view');
 
-    var item = state.catalog.items.find(function(i) { return i.id === state.activeItemId; });
+    var introItem = state.activeItemId === '__intro__' ? {
+      id: '__intro__',
+      title: 'Apresentação do Portal',
+      type: 'text',
+      status: 'published',
+      file: state.catalog.introFile || 'texts/intro.md',
+      isIntro: true
+    } : null;
+
+    var item = introItem || state.catalog.items.find(function(i) { return i.id === state.activeItemId; });
 
     if (!item) {
       if (textEditorView) textEditorView.classList.add('hidden');
@@ -877,13 +937,35 @@
   }
 
   function loadTextItemToEditor(item) {
+    var isIntro = !!item.isIntro;
     document.getElementById('meta-title').value = item.title || '';
     document.getElementById('meta-status').value = item.status || 'published';
     document.getElementById('meta-summary').value = item.summary || '';
 
+    var extMetaRow = document.getElementById('extended-meta-row');
+    if (extMetaRow) {
+      extMetaRow.classList.toggle('hidden', isIntro);
+      if (!isIntro) {
+        var dl = document.getElementById('categories-datalist');
+        if (dl && Array.isArray(state.catalog.categories)) {
+          dl.innerHTML = state.catalog.categories.map(function(c) {
+            return '<option value="' + escapeHtml(c) + '"></option>';
+          }).join('');
+        }
+        var catIn = document.getElementById('meta-category');
+        var sagaIn = document.getElementById('meta-saga');
+        var tagsIn = document.getElementById('meta-tags');
+        var relIn = document.getElementById('meta-related');
+        if (catIn) catIn.value = item.category || '';
+        if (sagaIn) sagaIn.value = item.saga || '';
+        if (tagsIn) tagsIn.value = Array.isArray(item.tags) ? item.tags.join(', ') : '';
+        if (relIn) relIn.value = Array.isArray(item.relatedIds) ? item.relatedIds.join(', ') : '';
+      }
+    }
+
     var gameMetaRow = document.getElementById('game-meta-row');
     if (gameMetaRow) {
-      var isGame = item.type === 'game';
+      var isGame = !isIntro && item.type === 'game';
       gameMetaRow.classList.toggle('hidden', !isGame);
       if (isGame) {
         var gUrl = document.getElementById('meta-game-url');
@@ -894,6 +976,11 @@
         var gWidth = document.getElementById('meta-game-width');
         var gHeight = document.getElementById('meta-game-height');
         var gCustomGroup = document.getElementById('game-custom-size-group');
+        var specs = item.gameSpecs || {};
+        var gPlat = document.getElementById('meta-game-platform');
+        var gStat = document.getElementById('meta-game-status-spec');
+        var gVer = document.getElementById('meta-game-version');
+        var gCtrl = document.getElementById('meta-game-controls');
         if (gUrl) gUrl.value = item.url || '';
         if (gCta) gCta.value = item.ctaLabel || 'JOGAR AGORA';
         if (gEmbed) gEmbed.checked = item.embedGame !== false;
@@ -901,6 +988,10 @@
         if (gLayout) gLayout.value = item.embedLayout || 'landscape';
         if (gWidth) gWidth.value = item.embedWidth || '';
         if (gHeight) gHeight.value = item.embedHeight || '';
+        if (gPlat) gPlat.value = specs.platform || '';
+        if (gStat) gStat.value = specs.status || '';
+        if (gVer) gVer.value = specs.version || '';
+        if (gCtrl) gCtrl.value = specs.controls || '';
         if (gCustomGroup) gCustomGroup.classList.toggle('hidden', (item.embedLayout || 'landscape') !== 'custom');
       }
     }
@@ -951,6 +1042,14 @@
   }
 
   function saveActiveItemFromUI() {
+    if (state.activeItemId === '__intro__') {
+      var introMdInput = document.getElementById('markdown-input');
+      if (introMdInput) {
+        state.markdownFiles[state.catalog.introFile || 'texts/intro.md'] = introMdInput.value;
+      }
+      return;
+    }
+
     var item = state.catalog.items.find(function(i) { return i.id === state.activeItemId; });
     if (!item) return;
 
@@ -966,6 +1065,19 @@
       if (coverSelect) item.coverImage = coverSelect.value;
       if (summaryInput) item.summary = summaryInput.value.trim();
 
+      var catIn = document.getElementById('meta-category');
+      var sagaIn = document.getElementById('meta-saga');
+      var tagsIn = document.getElementById('meta-tags');
+      var relIn = document.getElementById('meta-related');
+      if (catIn) item.category = catIn.value.trim();
+      if (sagaIn) item.saga = sagaIn.value.trim();
+      if (tagsIn) {
+        item.tags = tagsIn.value.split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+      }
+      if (relIn) {
+        item.relatedIds = relIn.value.split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+      }
+
       if (item.type === 'game') {
         var gUrl = document.getElementById('meta-game-url');
         var gCta = document.getElementById('meta-game-cta');
@@ -974,6 +1086,10 @@
         var gLayout = document.getElementById('meta-game-layout');
         var gWidth = document.getElementById('meta-game-width');
         var gHeight = document.getElementById('meta-game-height');
+        var gPlat = document.getElementById('meta-game-platform');
+        var gStat = document.getElementById('meta-game-status-spec');
+        var gVer = document.getElementById('meta-game-version');
+        var gCtrl = document.getElementById('meta-game-controls');
         if (gUrl) item.url = gUrl.value.trim();
         if (gCta) item.ctaLabel = gCta.value.trim() || 'JOGAR AGORA';
         if (gEmbed) item.embedGame = !!gEmbed.checked;
@@ -981,6 +1097,12 @@
         if (gLayout) item.embedLayout = gLayout.value || 'landscape';
         if (gWidth) item.embedWidth = gWidth.value.trim();
         if (gHeight) item.embedHeight = gHeight.value.trim();
+        item.gameSpecs = {
+          platform: gPlat ? gPlat.value.trim() : '',
+          status: gStat ? gStat.value.trim() : '',
+          version: gVer ? gVer.value.trim() : '',
+          controls: gCtrl ? gCtrl.value.trim() : ''
+        };
       }
 
       if (mdInput) {
@@ -1025,7 +1147,10 @@
     var container = document.getElementById('live-preview-container');
     if (!container) return;
 
-    var item = state.catalog.items.find(function(i) { return i.id === state.activeItemId; });
+    var isIntroItem = state.activeItemId === '__intro__';
+    var item = isIntroItem
+      ? { id: '__intro__', title: 'Apresentação do Portal', type: 'text', category: 'Portal', file: state.catalog.introFile || 'texts/intro.md' }
+      : state.catalog.items.find(function(i) { return i.id === state.activeItemId; });
     if (!item || (item.type !== 'text' && item.type !== 'game')) return;
 
     var isGame = item.type === 'game';
@@ -2320,10 +2445,26 @@
     var mdInput = document.getElementById('markdown-input');
     if (mdInput) {
       mdInput.addEventListener('input', function() {
+        markDirty(true);
         updateEditorMetrics(mdInput.value);
         updateTextLivePreview();
       });
     }
+
+    ['meta-title', 'meta-status', 'meta-cover', 'meta-summary', 'meta-category', 'meta-saga', 'meta-tags', 'meta-related', 'meta-game-platform', 'meta-game-status-spec', 'meta-game-version', 'meta-game-controls'].forEach(function(fid) {
+      var fel = document.getElementById(fid);
+      if (fel) {
+        fel.addEventListener('input', function() { markDirty(true); });
+        fel.addEventListener('change', function() { markDirty(true); });
+      }
+    });
+
+    window.addEventListener('beforeunload', function(e) {
+      if (state.hasUnsavedChanges) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
 
     // 8. Alternância de Modo de Prévia (Reader vs Card)
     var btnPrevReader = document.getElementById('btn-preview-mode-reader');

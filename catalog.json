@@ -1,6 +1,6 @@
 {
-  "version": "2.0",
-  "updatedAt": "2026-10-31T01:30:00Z",
+  "version": "3.0",
+  "updatedAt": "2026-12-23T17:25:00Z",
   "introFile": "texts/intro.md",
   "categories": [
     "Raças & Entidades",
@@ -152,38 +152,36 @@
       "embedWidth": "",
       "embedHeight": "",
       "ctaLabel": "JOGAR AGORA",
+      "gameSpecs": {
+        "platform": "Web / Navegador",
+        "status": "Jogável",
+        "version": "1999 Arcade",
+        "controls": "Teclado / Toque"
+      },
       "readingTime": 1,
       "createdAt": "2026-12-21",
       "relatedIds": []
     }
   ],
-  "notes": [
-    {
-      "id": "note-catedral-neuronios",
-      "title": "Catedral de Neurônios Sintéticos - A Estrela Branca",
-      "category": "Crônicas & Sagas",
-      "tags": [
-        "Cérebro de Matriosca",
-        "Estrela Branca",
-        "Supercomputador",
-        "Cosmologia"
-      ],
-      "content": "A estrutura de esferas concêntricas captura a radiação total da anã branca moribunda para alimentar os bilhões de nós sinápticos. As mentes arquivadas não sabem que habitam um invólucro estelar.",
-      "createdAt": "2025-02-15"
-    },
-    {
-      "id": "note-cantos-maltuks",
-      "title": "Anatomia e Cantos Vibracionais dos Maltuks",
-      "category": "Raças & Entidades",
-      "tags": [
-        "Maltuks",
-        "Anatomia",
-        "Bioacústica",
-        "Quinta Dimensão"
-      ],
-      "content": "Com carapaças quitinosas de reflexo obsidiano e órgãos ressonantes na cavidade torácica, os Maltuks emitem frequências moduladas capazes de desestabilizar hologramas e sintonizar cordas dimensionais.",
-      "createdAt": "2025-02-18"
-    }
-  ]
+  "notes": [],
+  "profile": {
+    "name": "Insomnia",
+    "role": "Criador — Esquizofrenia Estelar",
+    "bio": "Arquivos narrativos, experimentos audiovisuais e jogos autorais.",
+    "links": [
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/watch?v=znbHZavXucI"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/insomnia33"
+      },
+      {
+        "label": "CoupleTennis 1999",
+        "url": "https://coupletennis.pcesar333.workers.dev/"
+      }
+    ]
+  }
 }
 

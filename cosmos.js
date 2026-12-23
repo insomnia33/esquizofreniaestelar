@@ -78,6 +78,7 @@
     this.isPaused = false;
     this.isManuallyPaused = false;
     this.pauseReason = null;
+    this.pauseReasons = {};
     this.prefersReducedMotion = false;
 
     this.stars = [];
@@ -185,7 +186,7 @@
 
     this.width = w;
     this.height = h;
-    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.dpr = Math.min(window.devicePixelRatio || 1, (w < 768 ? 1.5 : 2));
 
     this.canvas.width = Math.floor(w * this.dpr);
     this.canvas.height = Math.floor(h * this.dpr);
@@ -241,7 +242,7 @@
     if (this.prefersReducedMotion) {
       this.pause('reduced-motion');
       this._drawSingleFrame();
-    } else if (this.pauseReason === 'reduced-motion') {
+    } else if (this.pauseReasons['reduced-motion']) {
       this.resume('reduced-motion');
     }
   };
@@ -318,6 +319,7 @@
       this._drawSingleFrame();
       return this;
     }
+    this.pauseReasons = {};
     this.isPaused = false;
     this.pauseReason = null;
     if (this.canvas) {
@@ -343,11 +345,13 @@
   };
 
   /**
-   * Smoothly pause animation (e.g. when reading a story or manually toggled).
-   * Freezes motion to ensure zero CPU/GPU drain.
+   * Smoothly pause animation (e.g. when reading a story, playing a game, or manually toggled).
+   * Tracks active reasons independently so overlapping states do not cancel each other.
    */
   CosmosEngineController.prototype.pause = function (reason) {
     reason = reason || 'reading';
+    if (!this.pauseReasons) this.pauseReasons = {};
+    this.pauseReasons[reason] = true;
     this.isPaused = true;
     this.pauseReason = reason;
 
@@ -358,7 +362,7 @@
       this.canvas.classList.add('reading-paused');
     }
 
-    if (reason === 'reading' && typeof document !== 'undefined' && document.body) {
+    if ((reason === 'reading' || reason === 'game') && typeof document !== 'undefined' && document.body) {
       document.body.classList.add('is-reading-mode');
     }
 
@@ -366,18 +370,37 @@
   };
 
   /**
-   * Resume animation when returning to catalog/navigation.
+   * Resume animation only when no other pause reasons remain active.
    */
   CosmosEngineController.prototype.resume = function (reason) {
-    // Respect user accessibility preference
+    if (!this.pauseReasons) this.pauseReasons = {};
+
+    if (reason) {
+      delete this.pauseReasons[reason];
+    } else {
+      delete this.pauseReasons['reading'];
+    }
+
+    if (reason === 'reading' && !this.pauseReasons['game'] && typeof document !== 'undefined' && document.body) {
+      document.body.classList.remove('is-reading-mode');
+    }
+    if (reason === 'game' && !this.pauseReasons['reading'] && typeof document !== 'undefined' && document.body) {
+      document.body.classList.remove('is-reading-mode');
+    }
+
+    // Respect user accessibility preference & remaining pause reasons
     if (this.isManuallyPaused && reason !== 'manual') {
       return this;
     }
     if (this.prefersReducedMotion) {
       return this;
     }
+    if (Object.keys(this.pauseReasons).length > 0) {
+      this.pauseReason = Object.keys(this.pauseReasons)[0];
+      return this;
+    }
 
-    if ((reason === 'reading' || this.pauseReason === 'reading') && typeof document !== 'undefined' && document.body) {
+    if (typeof document !== 'undefined' && document.body) {
       document.body.classList.remove('is-reading-mode');
     }
 

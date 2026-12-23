@@ -82,7 +82,7 @@
     </button>
     <button class="nav-tab" data-tab="notes" type="button">
       <span class="tab-index">[ 02 ]</span>
-      <span class="tab-label">Anotações & Voz</span>
+      <span class="tab-label">Códice &amp; Voz</span>
     </button>
     <button class="nav-tab" data-tab="visual" type="button">
       <span class="tab-index">[ 03 ]</span>
@@ -101,23 +101,23 @@
 
         <!-- Barra Lateral Compacta -->
         <aside class="records-sidebar">
-          <!-- 4 Botões Diretos de Criação -->
+          <!-- 4 Botões Diretos de Criação (Verbos Sensoriais) -->
           <div class="sidebar-creation-group">
-            <button id="btn-create-text" class="btn btn-cyber btn-small btn-create" type="button" title="Criar novo texto">
+            <button id="btn-create-text" class="btn btn-cyber btn-small btn-create" type="button" title="Criar novo registro para Ler">
               <span class="glyph">+</span>
-              <span>Texto</span>
+              <span>Ler</span>
             </button>
-            <button id="btn-create-audio" class="btn btn-cyber btn-small btn-create" type="button" title="Adicionar link de áudio (Spotify)">
+            <button id="btn-create-audio" class="btn btn-cyber btn-small btn-create" type="button" title="Adicionar transmissão para Ouvir">
               <span class="glyph">+</span>
-              <span>Áudio</span>
+              <span>Ouvir</span>
             </button>
-            <button id="btn-create-video" class="btn btn-cyber btn-small btn-create" type="button" title="Adicionar link de vídeo (YouTube)">
+            <button id="btn-create-video" class="btn btn-cyber btn-small btn-create" type="button" title="Adicionar vídeo para Assistir">
               <span class="glyph">+</span>
-              <span>Vídeo</span>
+              <span>Assistir</span>
             </button>
-            <button id="btn-create-game" class="btn btn-cyber btn-small btn-create" type="button" title="Criar página de jogo (link ou embed + texto/prints)">
+            <button id="btn-create-game" class="btn btn-cyber btn-small btn-create" type="button" title="Criar página para Jogar">
               <span class="glyph">+</span>
-              <span>Jogo</span>
+              <span>Jogar</span>
             </button>
           </div>
 
@@ -133,11 +133,11 @@
           <!-- Pílulas de Filtro Compactas -->
           <div class="filter-chips" role="radiogroup" aria-label="Filtrar por tipo de conteúdo">
             <button class="chip active" data-filter="all" type="button">Todos</button>
-            <button class="chip" data-filter="text" type="button">Textos</button>
-            <button class="chip" data-filter="audio" type="button">Áudios</button>
-            <button class="chip" data-filter="video" type="button">Vídeos</button>
-            <button class="chip" data-filter="game" type="button">Jogos</button>
-            <button class="chip" data-filter="draft" type="button">Rascunhos</button>
+            <button class="chip" data-filter="text" type="button">Ler</button>
+            <button class="chip" data-filter="audio" type="button">Ouvir</button>
+            <button class="chip" data-filter="video" type="button">Assistir</button>
+            <button class="chip" data-filter="game" type="button">Jogar</button>
+            <button class="chip" data-filter="draft" type="button">Rasc.</button>
           </div>
 
           <!-- Contador do Acervo -->
@@ -194,6 +194,27 @@
               </div>
             </div>
 
+            <!-- Linha Expandida de Metadados (Categoria, Saga, Tags, Conexões) -->
+            <div id="extended-meta-row" class="meta-row-extended">
+              <div class="meta-field">
+                <label for="meta-category">Categoria</label>
+                <input type="text" id="meta-category" list="categories-datalist" placeholder="Ex: Crônicas & Sagas">
+                <datalist id="categories-datalist"></datalist>
+              </div>
+              <div class="meta-field">
+                <label for="meta-saga">Saga / Coleção</label>
+                <input type="text" id="meta-saga" placeholder="Ex: Cérebro de Matriosca">
+              </div>
+              <div class="meta-field">
+                <label for="meta-tags">Tags (vírgula)</label>
+                <input type="text" id="meta-tags" placeholder="Maltuks, Quinta Dimensão">
+              </div>
+              <div class="meta-field">
+                <label for="meta-related">Conexões (relatedIds)</label>
+                <input type="text" id="meta-related" placeholder="01-os-arquivistas, 02-metamorphis">
+              </div>
+            </div>
+
             <!-- Linha Condicional de Metadados de Jogo (type === 'game') -->
             <div id="game-meta-row" class="meta-row-game hidden">
               <div class="meta-field">
@@ -233,6 +254,24 @@
                   <input type="checkbox" id="meta-game-heavy">
                   <span>Jogo pesado (clique p/ iniciar)</span>
                 </label>
+              </div>
+              <div class="meta-game-specs-grid">
+                <div class="meta-field">
+                  <label for="meta-game-platform">Plataforma</label>
+                  <input type="text" id="meta-game-platform" placeholder="Web / Navegador">
+                </div>
+                <div class="meta-field">
+                  <label for="meta-game-status-spec">Status do Jogo</label>
+                  <input type="text" id="meta-game-status-spec" placeholder="Jogável / Em dev">
+                </div>
+                <div class="meta-field">
+                  <label for="meta-game-version">Versão</label>
+                  <input type="text" id="meta-game-version" placeholder="1.0 / 1999 Arcade">
+                </div>
+                <div class="meta-field">
+                  <label for="meta-game-controls">Controles</label>
+                  <input type="text" id="meta-game-controls" placeholder="Teclado / Toque">
+                </div>
               </div>
             </div>
 
@@ -490,7 +529,7 @@
         <div class="notes-library-section">
           <div class="section-title-row">
             <div class="title-with-badge">
-              <span class="section-title">ANOTAÇÕES DO MULTIVERSO (catalog.notes)</span>
+              <span class="section-title">CÓDICE HOLOGRÁFICO (catalog.notes)</span>
               <span id="notes-counter" class="badge-count">0</span>
             </div>
             <button id="btn-new-note" class="btn btn-cyber btn-small btn-ghost" type="button">

@@ -174,39 +174,28 @@
                 embedWidth: "",
                 embedHeight: "",
                 ctaLabel: "JOGAR AGORA",
+                gameSpecs: {
+                    platform: "Web / Navegador",
+                    status: "Jogável",
+                    version: "1999 Arcade",
+                    controls: "Teclado / Toque"
+                },
                 readingTime: 1,
                 createdAt: "2026-12-21",
                 relatedIds: []
             }
         ],
-        notes: [
-            {
-                id: "note-catedral-neuronios",
-                title: "Catedral de Neurônios Sintéticos - A Estrela Branca",
-                category: "Crônicas & Sagas",
-                tags: [
-                    "Cérebro de Matriosca",
-                    "Estrela Branca",
-                    "Supercomputador",
-                    "Cosmologia"
-                ],
-                content: "A estrutura de esferas concêntricas captura a radiação total da anã branca moribunda para alimentar os bilhões de nós sinápticos. As mentes arquivadas não sabem que habitam um invólucro estelar.",
-                createdAt: "2025-02-15"
-            },
-            {
-                id: "note-cantos-maltuks",
-                title: "Anatomia e Cantos Vibracionais dos Maltuks",
-                category: "Raças & Entidades",
-                tags: [
-                    "Maltuks",
-                    "Anatomia",
-                    "Bioacústica",
-                    "Quinta Dimensão"
-                ],
-                content: "Com carapaças quitinosas de reflexo obsidiano e órgãos ressonantes na cavidade torácica, os Maltuks emitem frequências moduladas capazes de desestabilizar hologramas e sintonizar cordas dimensionais.",
-                createdAt: "2025-02-18"
-            }
-        ]
+        notes: [],
+        profile: {
+            name: "Insomnia",
+            role: "Criador — Esquizofrenia Estelar",
+            bio: "Arquivos narrativos, experimentos audiovisuais e jogos autorais.",
+            links: [
+                { label: "YouTube", url: "https://www.youtube.com/watch?v=znbHZavXucI" },
+                { label: "GitHub", url: "https://github.com/insomnia33" },
+                { label: "CoupleTennis 1999", url: "https://coupletennis.pcesar333.workers.dev/" }
+            ]
+        }
     };
 
     // Built-in Real Content for Markdown Text Files (guarantees immediate rendering on file://)
@@ -474,19 +463,25 @@
 
     var SECTOR_LABELS = {
         intro: 'SETOR 00 // PORTAL CENTRAL',
-        textos: 'SETOR 01 // CRÔNICAS DE TEXTO',
-        audios: 'SETOR 02 // FREQUÊNCIAS SONORAS',
-        videos: 'SETOR 03 // REGISTROS VISUAIS',
-        jogos: 'SETOR 04 // JOGOS & PRODUÇÕES'
+        textos: 'SETOR 01 // LER',
+        audios: 'SETOR 02 // OUVIR',
+        videos: 'SETOR 03 // ASSISTIR',
+        jogos: 'SETOR 04 // JOGAR'
     };
 
     function syncModalBodyFlag() {
         var sr = document.getElementById('story-reader');
         var so = document.getElementById('search-overlay');
         var lb = document.getElementById('image-lightbox');
+        var sm = document.getElementById('starmap-modal');
+        var cx = document.getElementById('codex-modal');
+        var pf = document.getElementById('profile-modal');
         var anyOpen = (sr && !sr.classList.contains('hidden')) ||
                       (so && !so.classList.contains('hidden')) ||
-                      (lb && !lb.classList.contains('hidden'));
+                      (lb && !lb.classList.contains('hidden')) ||
+                      (sm && !sm.classList.contains('hidden')) ||
+                      (cx && !cx.classList.contains('hidden')) ||
+                      (pf && !pf.classList.contains('hidden'));
         document.body.classList.toggle('has-modal-open', !!anyOpen);
     }
 
@@ -709,10 +704,13 @@
             catalogData = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
         }
 
-        state.catalog.version = catalogData.version || '2.0';
+        state.catalog.version = catalogData.version || '3.0';
         state.catalog.introFile = catalogData.introFile || 'texts/intro.md';
         state.catalog.categories = Array.isArray(catalogData.categories) ? catalogData.categories : [];
         state.catalog.notes = Array.isArray(catalogData.notes) ? catalogData.notes : [];
+        state.catalog.profile = (catalogData.profile && typeof catalogData.profile === 'object')
+            ? catalogData.profile
+            : DEFAULT_CATALOG.profile;
 
         // Strictly filter published items for visitors
         var allItems = Array.isArray(catalogData.items) ? catalogData.items : [];
@@ -757,10 +755,28 @@
         var dVideos = document.getElementById('deck-count-videos');
         var dJogos = document.getElementById('deck-count-jogos');
 
-        if (dTextos) dTextos.textContent = textosCount + (textosCount === 1 ? ' registro' : ' registros');
-        if (dAudios) dAudios.textContent = audiosCount + (audiosCount === 1 ? ' frequência' : ' frequências');
-        if (dVideos) dVideos.textContent = videosCount + (videosCount === 1 ? ' transmissão' : ' transmissões');
-        if (dJogos) dJogos.textContent = jogosCount + (jogosCount === 1 ? ' jogo' : ' jogos');
+        if (dTextos) dTextos.textContent = textosCount === 0 ? 'Em breve' : (textosCount + (textosCount === 1 ? ' leitura' : ' leituras'));
+        if (dAudios) dAudios.textContent = audiosCount === 0 ? 'Em breve' : (audiosCount + (audiosCount === 1 ? ' frequência' : ' frequências'));
+        if (dVideos) dVideos.textContent = videosCount === 0 ? 'Em breve' : (videosCount + (videosCount === 1 ? ' vídeo' : ' vídeos'));
+        if (dJogos) dJogos.textContent = jogosCount === 0 ? 'Em breve' : (jogosCount + (jogosCount === 1 ? ' jogo' : ' jogos'));
+
+        // Smart empty-sector styling (signals silently when 0 items are published)
+        var pairs = [
+            ['textos', textosCount],
+            ['audios', audiosCount],
+            ['videos', videosCount],
+            ['jogos', jogosCount]
+        ];
+        pairs.forEach(function(p) {
+            var navBtn = document.getElementById('nav-btn-' + p[0]);
+            var deckBtn = document.getElementById('deck-btn-' + p[0]);
+            if (navBtn) navBtn.classList.toggle('is-empty', p[1] === 0);
+            if (deckBtn) deckBtn.classList.toggle('is-empty', p[1] === 0);
+        });
+
+        if (window.MultiverseOS && typeof window.MultiverseOS.refreshSyncUI === 'function') {
+            window.MultiverseOS.refreshSyncUI();
+        }
     }
 
     /* ------------------------------------------------------------------------
@@ -908,9 +924,9 @@
         renderSectorSection('textos', 'text', 'Nenhum texto publicado no momento.');
     }
 
-    // Section 3: Áudios
+    // Section 3: Ouvir (Áudios)
     function renderAudiosSection() {
-        renderSectorSection('audios', 'audio', 'Nenhuma frequência de áudio publicada no momento.');
+        renderSectorSection('audios', 'audio', 'Frequência em sintonização — novas transmissões sonoras em breve.');
     }
 
     // Section 4: Vídeos
@@ -1002,8 +1018,21 @@
         } else if (isVideo) {
             var youtubeId = getYoutubeId(item.url);
             if (youtubeId) {
-                mediaHtml = '<div class="media-embed-frame video-embed-container">' +
-                    '<iframe src="https://www.youtube-nocookie.com/embed/' + escapeHtml(youtubeId) + '?rel=0" title="' + escapeHtml(item.title) + '" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>' +
+                var jsYtId = String(youtubeId).replace(/[^a-zA-Z0-9_-]/g, '');
+                var jsItemId = String(item.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                var jsVidTitle = String(item.title || 'Vídeo').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                mediaHtml = '<div class="media-embed-frame video-embed-container yt-facade-container">' +
+                    '<button type="button" class="yt-facade-btn" onclick="activateYoutubeFacade(this, \'' + jsYtId + '\', \'' + jsVidTitle + '\', \'' + jsItemId + '\')" aria-label="Assistir: ' + escapeHtml(item.title) + '">' +
+                        '<img src="https://i.ytimg.com/vi/' + escapeHtml(jsYtId) + '/hqdefault.jpg" alt="' + escapeHtml(item.title) + '" class="yt-facade-thumb" loading="lazy">' +
+                        '<span class="card-scanline-overlay" aria-hidden="true"></span>' +
+                        '<span class="yt-facade-play-reticle" aria-hidden="true">' +
+                            '<svg viewBox="0 0 64 64" width="56" height="56" fill="none">' +
+                                '<polygon points="32 4 56 18 56 46 32 60 8 46 8 18" stroke="currentColor" stroke-width="2" fill="rgba(5,10,20,0.72)"></polygon>' +
+                                '<polygon points="26 21 45 32 26 43" fill="currentColor"></polygon>' +
+                            '</svg>' +
+                        '</span>' +
+                        '<span class="yt-facade-label">ASSISTIR ▸</span>' +
+                    '</button>' +
                 '</div>';
             } else if (item.url && (item.url.endsWith('.mp4') || item.url.endsWith('.webm'))) {
                 mediaHtml = '<div class="media-embed-frame video-embed-container">' +
@@ -1275,6 +1304,87 @@
         ArchiveSFX.openArchive();
     }
 
+    function activateYoutubeFacade(btn, youtubeId, title, itemId) {
+        if (!btn || !youtubeId) return;
+        var wrapper = btn.parentNode;
+        if (!wrapper) return;
+        ArchiveSFX.openArchive();
+        if (window.MultiverseOS) {
+            if (typeof window.MultiverseOS.onMediaPlaybackStart === 'function') {
+                window.MultiverseOS.onMediaPlaybackStart('video');
+            }
+            if (itemId && typeof window.MultiverseOS.markDecoded === 'function') {
+                window.MultiverseOS.markDecoded(itemId);
+            }
+        }
+        wrapper.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + escapeHtml(youtubeId) + '?autoplay=1&rel=0" title="' + escapeHtml(title || 'Vídeo') + '" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    }
+
+    function renderGameSpecsBar(story) {
+        if (!story || story.type !== 'game' || !story.gameSpecs || typeof story.gameSpecs !== 'object') return '';
+        var s = story.gameSpecs;
+        var entries = [];
+        if (s.platform) entries.push(['PLATAFORMA', s.platform]);
+        if (s.status) entries.push(['STATUS', s.status]);
+        if (s.version) entries.push(['VERSÃO', s.version]);
+        if (s.controls) entries.push(['CONTROLES', s.controls]);
+        if (entries.length === 0) return '';
+        return '<div class="game-specs-bar" aria-label="Ficha técnica do jogo">' +
+            entries.map(function(pair) {
+                return '<div class="game-spec-item"><span class="game-spec-key">' + escapeHtml(pair[0]) + '</span><span class="game-spec-val">' + escapeHtml(pair[1]) + '</span></div>';
+            }).join('') +
+        '</div>';
+    }
+
+    function enhanceStoryImageCarousel(bodyContainer) {
+        if (!bodyContainer) return;
+        var imgs = Array.prototype.slice.call(bodyContainer.querySelectorAll('img'));
+        if (imgs.length < 2) return;
+        // Group consecutive paragraph-wrapped or sibling images into a horizontal carousel
+        var groups = [];
+        var current = [];
+        imgs.forEach(function(img) {
+            var block = (img.parentNode && img.parentNode.tagName === 'P' && img.parentNode.childNodes.length === 1) ? img.parentNode : img;
+            if (current.length === 0) {
+                current.push({ img: img, block: block });
+            } else {
+                var prevBlock = current[current.length - 1].block;
+                if (prevBlock.nextElementSibling === block) {
+                    current.push({ img: img, block: block });
+                } else {
+                    if (current.length >= 2) groups.push(current);
+                    current = [{ img: img, block: block }];
+                }
+            }
+        });
+        if (current.length >= 2) groups.push(current);
+
+        groups.forEach(function(group) {
+            var carousel = document.createElement('div');
+            carousel.className = 'story-gallery-carousel';
+            carousel.setAttribute('role', 'region');
+            carousel.setAttribute('aria-label', 'Galeria de capturas');
+            var firstBlock = group[0].block;
+            if (firstBlock.parentNode) {
+                firstBlock.parentNode.insertBefore(carousel, firstBlock);
+                group.forEach(function(entry) {
+                    var slide = document.createElement('figure');
+                    slide.className = 'gallery-slide';
+                    slide.appendChild(entry.img);
+                    if (entry.img.alt) {
+                        var cap = document.createElement('figcaption');
+                        cap.textContent = entry.img.alt;
+                        slide.appendChild(cap);
+                    }
+                    carousel.appendChild(slide);
+                    if (entry.block !== entry.img && entry.block.parentNode) {
+                        entry.block.parentNode.removeChild(entry.block);
+                    }
+                });
+            }
+        });
+    }
+
     function toggleGameFullscreen(widgetId) {
         var stage = document.getElementById(widgetId + '-stage');
         if (!stage) return;
@@ -1286,6 +1396,7 @@
             return;
         }
 
+        if (window.CosmosEngine) window.CosmosEngine.pause('game');
         if (stage.requestFullscreen) {
             stage.requestFullscreen().catch(function() {});
         } else if (stage.webkitRequestFullscreen) {
@@ -1358,9 +1469,15 @@
         state.activeStory = story;
         ArchiveSFX.openArchive();
 
-        // CRITICAL REQUIREMENT: Automatically pause animated cosmos canvas during reading
+        // CRITICAL REQUIREMENT: Pause cosmos canvas during reading (and additionally for active games)
         if (window.CosmosEngine) {
             window.CosmosEngine.pause('reading');
+            if (story.type === 'game' && story.embedGame && !story.heavyGame) {
+                window.CosmosEngine.pause('game');
+            }
+        }
+        if (window.MultiverseOS && typeof window.MultiverseOS.onMediaPlaybackStart === 'function' && story.type === 'game' && story.embedGame && !story.heavyGame) {
+            window.MultiverseOS.onMediaPlaybackStart('game');
         }
 
         // Show Story Reader Popup Modal (do NOT hide underlying catalog section)
@@ -1410,6 +1527,24 @@
                 renderGamePanel(story, expanded.widgets.length > 0);
 
                 bodyContainer.innerHTML = renderedHtml;
+
+                // Inject optional Game Specs technical bar right after <h1> for game posts
+                if (story.type === 'game') {
+                    var specsHtml = renderGameSpecsBar(story);
+                    if (specsHtml) {
+                        var h1El = bodyContainer.querySelector('h1');
+                        if (h1El) h1El.insertAdjacentHTML('afterend', specsHtml);
+                        else bodyContainer.insertAdjacentHTML('afterbegin', specsHtml);
+                    }
+                }
+
+                // Auto-wrap consecutive screenshots into a horizontal carousel
+                enhanceStoryImageCarousel(bodyContainer);
+
+                // Notify MultiverseOS (marks decoded in Sincronia & auto-links Codex terms)
+                if (window.MultiverseOS && typeof window.MultiverseOS.onRecordOpened === 'function') {
+                    window.MultiverseOS.onRecordOpened(story, bodyContainer);
+                }
 
                 // Smooth Matrix reveal on rendered story content
                 bodyContainer.classList.remove('matrix-switching');
@@ -1486,7 +1621,11 @@
 
         // CRITICAL REQUIREMENT: Automatically resume Cosmos animation on exit
         if (window.CosmosEngine) {
+            window.CosmosEngine.resume('game');
             window.CosmosEngine.resume('reading');
+        }
+        if (window.MultiverseOS && typeof window.MultiverseOS.onMediaPlaybackStop === 'function') {
+            window.MultiverseOS.onMediaPlaybackStop('game');
         }
 
         // Reset progress bar
@@ -1583,8 +1722,15 @@
        ------------------------------------------------------------------------ */
     function getStoryShareUrl() {
         if (!state.activeStory) return window.location.href;
+        var slug = state.activeStory.slug || state.activeStory.id;
+        var isProdHost = window.location.protocol === 'https:' &&
+            window.location.hostname !== 'localhost' &&
+            window.location.hostname !== '127.0.0.1';
+        if (isProdHost) {
+            return window.location.origin + '/arquivo/' + encodeURIComponent(slug);
+        }
         var base = window.location.protocol + '//' + window.location.host + window.location.pathname;
-        return base + '#story=' + (state.activeStory.slug || state.activeStory.id);
+        return base + '#story=' + slug;
     }
 
     function copyStoryLink() {
@@ -1893,6 +2039,18 @@
     }
 
     function handleHashRoute() {
+        // Support clean shareable OpenGraph routes: /arquivo/<slug>
+        if (window.location.pathname && window.location.pathname.indexOf('/arquivo/') === 0) {
+            var pathSlug = decodeURIComponent(window.location.pathname.replace(/^\/arquivo\//, '').replace(/\/+$/, ''));
+            if (pathSlug) {
+                if (history.replaceState) {
+                    history.replaceState(null, null, '/#story=' + pathSlug);
+                }
+                openStory(pathSlug);
+                return;
+            }
+        }
+
         var hash = window.location.hash.slice(1);
         if (!hash) {
             if (state.activeSection !== 'intro') {
@@ -2200,6 +2358,25 @@
     global.setGameEmbedLayout = setGameEmbedLayout;
     global.loadHeavyGameEmbed = loadHeavyGameEmbed;
     global.toggleGameFullscreen = toggleGameFullscreen;
+    global.activateYoutubeFacade = activateYoutubeFacade;
+
+    // Decoupled Bridge API for multiverse-os.js
+    global.EEPortal = {
+        getCatalog: function() { return state.catalog; },
+        getTheme: function() { return state.theme; },
+        getActiveSection: function() { return state.activeSection; },
+        getActiveStory: function() { return state.activeStory; },
+        applyThemePreset: applyThemePreset,
+        fetchMarkdownFile: fetchMarkdownFile,
+        escapeHtml: escapeHtml,
+        navigateTo: navigateTo,
+        openStory: openStory,
+        openRandomRecord: openRandomRecord,
+        toggleCosmosMotion: toggleCosmosMotion,
+        syncModalBodyFlag: syncModalBodyFlag,
+        getYoutubeId: getYoutubeId,
+        sfx: ArchiveSFX
+    };
 
     // Holographic Cursor Sheen & Subtle Hover Sound Listeners
     function initInteractiveEffects() {

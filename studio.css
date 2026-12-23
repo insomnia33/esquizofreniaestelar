@@ -413,9 +413,9 @@ html, body {
 
 .filter-chips {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
   padding: 0 0.75rem 0.5rem 0.75rem;
-  overflow-x: auto;
 }
 
 .chip {
@@ -666,8 +666,66 @@ html, body {
   accent-color: #e6a817;
 }
 
+/* Extended Metadata Row (Category, Saga, Tags, RelatedIds) */
+.meta-row-extended {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1.5fr 1.5fr;
+  gap: 0.6rem;
+  padding: 0.45rem 1rem;
+  background: rgba(8, 12, 22, 0.72);
+  border-bottom: 1px solid var(--border-subtle);
+  align-items: end;
+}
+
+.meta-row-extended.hidden {
+  display: none !important;
+}
+
+.meta-game-specs-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+/* Reorder buttons + Unsaved indicator */
+.record-item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.btn-item-move {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.72rem;
+  line-height: 1;
+  padding: 0.12rem 0.26rem;
+  border-radius: 2px;
+  transition: var(--transition-fast);
+}
+
+.btn-item-move:hover {
+  color: var(--accent-secondary);
+  background: rgba(0, 240, 255, 0.12);
+}
+
+.record-item-intro {
+  border-left: 2px solid var(--accent-secondary) !important;
+  background: rgba(0, 240, 255, 0.04);
+}
+
+#btn-save-project.has-unsaved {
+  box-shadow: 0 0 18px rgba(230, 168, 23, 0.65);
+  border-color: #fde68a;
+}
+
 @media (max-width: 1100px) {
-  .meta-row-game {
+  .meta-row-game,
+  .meta-row-extended,
+  .meta-game-specs-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -707,10 +765,18 @@ html, body {
 .cover-input-group {
   display: flex;
   gap: 0.35rem;
+  min-width: 0;
 }
 
 .cover-input-group select {
   flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
+.cover-input-group .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* Barra de Ferramentas Compacta */
