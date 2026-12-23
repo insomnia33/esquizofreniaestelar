@@ -122,9 +122,35 @@ O Cloudflare Pages detectará o novo commit na ramificação `main` e publicará
 ## ◈ 5. DIRETRIZES DE DESIGN
 
 * **Zero Emojis**: todo o projeto utiliza estritamente vetores SVG inline ou glifos tipográficos (`ƎƎ`, `[ // ]`, `◈`, `∷`, `<>`).
-* **Acessibilidade e Desempenho**: suporte nativo a `prefers-reduced-motion`, pausa automática das animações cósmicas durante a leitura e renderização com aceleração por hardware.
+* **Acessibilidade e Desempenho**: suporte nativo a `prefers-reduced-motion`, pausa automática das animações cósmicas durante a leitura e durante jogos, YouTube Facade (carregamento sob demanda) e renderização com aceleração por hardware.
 * **Preservação de Conteúdo**: compatibilidade retroativa para formatos Markdown existentes e sincronização bidirecional de catálogos.
 
 ---
 
-*© 2026 Esquizofrenia Estelar — Os Arquivos do Multiverso.*
+## ◈ 6. VERSIONAMENTO, ROLLBACK & MULTIVERSO OS v3.0
+
+O projeto usa **tags Git anotadas** para permitir rollback imediato caso qualquer evolução visual ou funcional precise ser revertida:
+
+* `v2.1-pre-evolution` — Checkpoint estável imediatamente anterior ao Multiverso OS v3.0 (commit `eb2fef3`).
+* `v3.0-multiverso-os` — Release com verbos sensoriais (`Ler`, `Ouvir`, `Assistir`, `Jogar`), ícones vetoriais, Paleta de Comandos Sci-Fi (`Ctrl+K`), Mapa Estelar interativo, Códice Holográfico (vazio para curadoria autoral), Sincronia do Viajante, YouTube Facade, seletor de temas, drone ambiente opt-in, PWA offline, OpenGraph dinâmico (`/arquivo/<slug>`) e Studio Pro.
+
+### Como fazer rollback seguro:
+```bash
+# Inspecionar versões salvas
+git tag -l
+
+# Criar branch temporária a partir do checkpoint v2.1 para comparar ou restaurar
+git checkout -b rollback-v2.1 v2.1-pre-evolution
+
+# Ou reverter a main preservando o histórico (recomendado)
+git revert --no-commit v2.1-pre-evolution..HEAD
+git commit -m "Rollback para v2.1-pre-evolution"
+git push origin main
+```
+
+### Cloudflare Web Analytics (Sem Cookies)
+Para ativar métricas anônimas gratuitas sem banners de cookies, basta acessar o painel do **Cloudflare Pages → `esquizofreniaestelar` → Metrics → Web Analytics → Enable**.
+
+---
+
+*© Esquizofrenia Estelar — Os Arquivos do Multiverso.*
