@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Concept Art — Daati e a Travessia do Abismo">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050712"/>
+      <stop offset="38%" stop-color="#0b1330"/>
+      <stop offset="72%" stop-color="#13183a"/>
+      <stop offset="100%" stop-color="#04050b"/>
+    </linearGradient>
+    <radialGradient id="abyssGlow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#e6a817" stop-opacity="0.34"/>
+      <stop offset="28%" stop-color="#00f0ff" stop-opacity="0.16"/>
+      <stop offset="62%" stop-color="#4c1d95" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#04050b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="voidPit" cx="50%" cy="88%" r="48%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#09112b" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#04050b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0b3"/>
+      <stop offset="45%" stop-color="#e6a817"/>
+      <stop offset="100%" stop-color="#925e08"/>
+    </linearGradient>
+    <linearGradient id="cardBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111936"/>
+      <stop offset="50%" stop-color="#0a0f24"/>
+      <stop offset="100%" stop-color="#1a1236"/>
+    </linearGradient>
+    <linearGradient id="bridgeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c233a"/>
+      <stop offset="100%" stop-color="#060812"/>
+    </linearGradient>
+    <filter id="glowGold" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <!-- Sky & Cosmic Mist -->
+  <rect width="1280" height="720" fill="url(#skyGrad)"/>
+  <ellipse cx="640" cy="310" rx="560" ry="300" fill="url(#abyssGlow)"/>
+  <ellipse cx="320" cy="210" rx="220" ry="120" fill="#1e3a8a" opacity="0.22" filter="url(#softGlow)"/>
+  <ellipse cx="960" cy="220" rx="240" ry="130" fill="#581c87" opacity="0.24" filter="url(#softGlow)"/>
+
+  <!-- Stars -->
+  <g fill="#e8eef6" opacity="0.85">
+    <circle cx="110" cy="84" r="1.4"/><circle cx="178" cy="142" r="1"/>
+    <circle cx="246" cy="68" r="1.6"/><circle cx="312" cy="190" r="1.1"/>
+    <circle cx="408" cy="96" r="1.3"/><circle cx="492" cy="162" r="0.9"/>
+    <circle cx="776" cy="88" r="1.5"/><circle cx="842" cy="154" r="1"/>
+    <circle cx="918" cy="74" r="1.7"/><circle cx="1012" cy="138" r="1.1"/>
+    <circle cx="1108" cy="92" r="1.4"/><circle cx="1186" cy="166" r="1.2"/>
+    <circle cx="144" cy="276" r="1"/><circle cx="222" cy="336" r="1.3"/>
+    <circle cx="1064" cy="268" r="1.2"/><circle cx="1148" cy="322" r="1.5"/>
+    <circle cx="92" cy="404" r="1.1"/><circle cx="1194" cy="410" r="1.1"/>
+  </g>
+  <g fill="#ffd666" opacity="0.9">
+    <circle cx="288" cy="118" r="1.9"/><circle cx="972" cy="112" r="2"/>
+    <circle cx="546" cy="72" r="1.5"/><circle cx="734" cy="68" r="1.5"/>
+    <circle cx="192" cy="240" r="1.4"/><circle cx="1090" cy="230" r="1.4"/>
+  </g>
+
+  <!-- Sacred Alchemical Rings (The Abyss Portal / Sephiroth-inspired Geometry) -->
+  <g transform="translate(640,305)" opacity="0.72">
+    <circle r="245" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" stroke-dasharray="6 10"/>
+    <circle r="210" fill="none" stroke="#00f0ff" stroke-width="0.9" opacity="0.45"/>
+    <circle r="170" fill="none" stroke="url(#goldGrad)" stroke-width="1.6"/>
+    <circle r="126" fill="none" stroke="#00f0ff" stroke-width="0.8" stroke-dasharray="2 8" opacity="0.6"/>
+    <!-- Hexagram / Star Geometry -->
+    <polygon points="0,-170 147,85 -147,85" fill="none" stroke="#e6a817" stroke-width="0.9" opacity="0.38"/>
+    <polygon points="0,170 147,-85 -147,-85" fill="none" stroke="#00f0ff" stroke-width="0.9" opacity="0.3"/>
+    <!-- Radiant Eclipse Core -->
+    <circle r="66" fill="#050712" stroke="url(#goldGrad)" stroke-width="2.2" filter="url(#glowGold)"/>
+    <circle r="54" fill="none" stroke="#00f0ff" stroke-width="0.9" opacity="0.55"/>
+    <circle r="32" fill="#e6a817" opacity="0.18" filter="url(#softGlow)"/>
+    <!-- Eye of the Abyss -->
+    <path d="M-40,0 Q0,-26 40,0 Q0,26 -40,0 Z" fill="none" stroke="url(#goldGrad)" stroke-width="1.8"/>
+    <circle r="8" fill="#ffd666" filter="url(#glowGold)"/>
+    <circle r="3.5" fill="#050712"/>
+  </g>
+
+  <!-- 12 Orbiting Minor Arcana Shards (Spinning Deck Halo) -->
+  <g transform="translate(640,320)" opacity="0.82">
+    <g transform="rotate(-76) translate(0,-275)"><rect x="-12" y="-19" width="24" height="38" rx="3" fill="url(#cardBack)" stroke="#00f0ff" stroke-width="1.1"/><circle r="3.5" fill="#00f0ff" opacity="0.8"/></g>
+    <g transform="rotate(-62) translate(0,-292)"><rect x="-11" y="-17" width="22" height="34" rx="3" fill="url(#cardBack)" stroke="#e6a817" stroke-width="1.1"/><path d="M0,-8 L5,0 L0,8 L-5,0 Z" fill="#e6a817"/></g>
+    <g transform="rotate(-48) translate(0,-265)"><rect x="-10" y="-16" width="20" height="32" rx="3" fill="url(#cardBack)" stroke="#00ff9d" stroke-width="1.1"/><circle r="3" fill="#00ff9d"/></g>
+    <g transform="rotate(-32) translate(0,-285)"><rect x="-11" y="-17" width="22" height="34" rx="3" fill="url(#cardBack)" stroke="#c084fc" stroke-width="1.1"/><path d="M0,-7 L5,6 L-5,6 Z" fill="#c084fc"/></g>
+    <g transform="rotate(-16) translate(0,-262)"><rect x="-9" y="-15" width="18" height="30" rx="3" fill="url(#cardBack)" stroke="#e6a817" stroke-width="1"/><circle r="2.6" fill="#ffd666"/></g>
+    <g transform="rotate(-5) translate(0,-290)"><rect x="-10" y="-16" width="20" height="32" rx="3" fill="url(#cardBack)" stroke="#00f0ff" stroke-width="1"/><path d="M0,-6 L4,0 L0,6 L-4,0 Z" fill="#00f0ff"/></g>
+    <g transform="rotate(8) translate(0,-290)"><rect x="-10" y="-16" width="20" height="32" rx="3" fill="url(#cardBack)" stroke="#e6a817" stroke-width="1"/><path d="M0,-6 L4,0 L0,6 L-4,0 Z" fill="#ffd666"/></g>
+    <g transform="rotate(21) translate(0,-262)"><rect x="-9" y="-15" width="18" height="30" rx="3" fill="url(#cardBack)" stroke="#c084fc" stroke-width="1"/><circle r="2.6" fill="#c084fc"/></g>
+    <g transform="rotate(36) translate(0,-286)"><rect x="-11" y="-17" width="22" height="34" rx="3" fill="url(#cardBack)" stroke="#00ff9d" stroke-width="1.1"/><path d="M0,-7 L5,0 L0,7 L-5,0 Z" fill="#00ff9d"/></g>
+    <g transform="rotate(50) translate(0,-268)"><rect x="-10" y="-16" width="20" height="32" rx="3" fill="url(#cardBack)" stroke="#00f0ff" stroke-width="1.1"/><circle r="3" fill="#00f0ff"/></g>
+    <g transform="rotate(64) translate(0,-292)"><rect x="-11" y="-17" width="22" height="34" rx="3" fill="url(#cardBack)" stroke="#e6a817" stroke-width="1.1"/><path d="M0,-8 L5,0 L0,8 L-5,0 Z" fill="#e6a817"/></g>
+    <g transform="rotate(78) translate(0,-275)"><rect x="-12" y="-19" width="24" height="38" rx="3" fill="url(#cardBack)" stroke="#c084fc" stroke-width="1.1"/><circle r="3.5" fill="#c084fc" opacity="0.85"/></g>
+  </g>
+
+  <!-- 3 Major Arcana Floating Cards (Golden Ornate Crescent) -->
+  <!-- Left Major Arcana: The Star / Light -->
+  <g transform="translate(362,286) rotate(-13)" filter="url(#glowCyan)">
+    <rect x="-56" y="-92" width="112" height="184" rx="9" fill="url(#cardBack)" stroke="url(#goldGrad)" stroke-width="3"/>
+    <rect x="-46" y="-82" width="92" height="164" rx="5" fill="none" stroke="#00f0ff" stroke-width="1.1" opacity="0.7"/>
+    <circle cx="0" cy="-12" r="24" fill="none" stroke="#00f0ff" stroke-width="1.6"/>
+    <polygon points="0,-42 7,-19 30,-12 7,-5 0,18 -7,-5 -30,-12 -7,-19" fill="#00f0ff" opacity="0.9"/>
+    <line x1="-28" y1="48" x2="28" y2="48" stroke="url(#goldGrad)" stroke-width="1.4"/>
+    <circle cx="0" cy="62" r="5" fill="none" stroke="#ffd666" stroke-width="1.4"/>
+  </g>
+
+  <!-- Center Major Arcana: The Abyss / Daati -->
+  <g transform="translate(640,188)" filter="url(#glowGold)">
+    <rect x="-64" y="-104" width="128" height="208" rx="10" fill="url(#cardBack)" stroke="url(#goldGrad)" stroke-width="3.6"/>
+    <rect x="-53" y="-93" width="106" height="186" rx="6" fill="none" stroke="#ffd666" stroke-width="1.2" opacity="0.78"/>
+    <!-- Sacred Tree / Crown Motif -->
+    <circle cx="0" cy="-28" r="28" fill="none" stroke="url(#goldGrad)" stroke-width="1.8"/>
+    <polygon points="0,-60 24,-14 -24,-14" fill="none" stroke="#ffd666" stroke-width="1.5"/>
+    <line x1="0" y1="-60" x2="0" y2="54" stroke="url(#goldGrad)" stroke-width="1.6"/>
+    <circle cx="0" cy="-28" r="6" fill="#ffd666"/>
+    <circle cx="-18" cy="14" r="5" fill="none" stroke="#00f0ff" stroke-width="1.5"/>
+    <circle cx="18" cy="14" r="5" fill="none" stroke="#00ff9d" stroke-width="1.5"/>
+    <circle cx="0" cy="40" r="6" fill="none" stroke="#c084fc" stroke-width="1.6"/>
+    <line x1="-18" y1="14" x2="18" y2="14" stroke="#ffd666" stroke-width="1"/>
+    <line x1="-18" y1="14" x2="0" y2="40" stroke="#ffd666" stroke-width="1"/>
+    <line x1="18" y1="14" x2="0" y2="40" stroke="#ffd666" stroke-width="1"/>
+    <line x1="-30" y1="68" x2="30" y2="68" stroke="url(#goldGrad)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Right Major Arcana: The Flame / Arcana -->
+  <g transform="translate(918,286) rotate(13)" filter="url(#glowGold)">
+    <rect x="-56" y="-92" width="112" height="184" rx="9" fill="url(#cardBack)" stroke="url(#goldGrad)" stroke-width="3"/>
+    <rect x="-46" y="-82" width="92" height="164" rx="5" fill="none" stroke="#00ff9d" stroke-width="1.1" opacity="0.65"/>
+    <path d="M0,-44 C22,-18 28,2 14,22 C8,30 -8,30 -14,22 C-28,2 -22,-18 0,-44 Z" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+    <path d="M0,-24 C10,-8 12,4 0,16 C-12,4 -10,-8 0,-24 Z" fill="#00ff9d" opacity="0.82"/>
+    <line x1="-28" y1="48" x2="28" y2="48" stroke="url(#goldGrad)" stroke-width="1.4"/>
+    <path d="M-8,62 L0,54 L8,62 L0,70 Z" fill="none" stroke="#ffd666" stroke-width="1.4"/>
+  </g>
+
+  <!-- Abyss Chasm & Mist -->
+  <rect x="0" y="450" width="1280" height="270" fill="url(#voidPit)"/>
+  <ellipse cx="640" cy="560" rx="460" ry="60" fill="#00f0ff" opacity="0.08" filter="url(#softGlow)"/>
+
+  <!-- Distant Shattered Pillars -->
+  <g fill="#0c1226" stroke="#1e294d" stroke-width="1">
+    <polygon points="108,720 142,418 190,428 214,720"/>
+    <polygon points="1066,720 1094,404 1144,418 1172,720"/>
+    <polygon points="242,720 264,510 296,522 308,720" opacity="0.72"/>
+    <polygon points="972,720 990,504 1022,516 1044,720" opacity="0.72"/>
+  </g>
+
+  <!-- Shattered Obsidian Bridge Leading Into the Abyss -->
+  <g>
+    <polygon points="445,720 582,472 698,472 835,720" fill="url(#bridgeGrad)" stroke="url(#goldGrad)" stroke-width="1.6"/>
+    <!-- Perspective Rune Lines on Bridge -->
+    <line x1="640" y1="472" x2="640" y2="720" stroke="#e6a817" stroke-width="1.2" stroke-dasharray="10 12" opacity="0.65"/>
+    <line x1="560" y1="530" x2="720" y2="530" stroke="#00f0ff" stroke-width="0.9" opacity="0.4"/>
+    <line x1="530" y1="585" x2="750" y2="585" stroke="#00f0ff" stroke-width="0.9" opacity="0.4"/>
+    <line x1="496" y1="648" x2="784" y2="648" stroke="#e6a817" stroke-width="1.1" opacity="0.45"/>
+    <!-- Floating Broken Stones Beyond the Edge -->
+    <polygon points="596,456 626,448 636,462 606,468" fill="#18203a" stroke="#e6a817" stroke-width="0.9" opacity="0.85"/>
+    <polygon points="658,448 686,442 692,456 664,462" fill="#18203a" stroke="#00f0ff" stroke-width="0.9" opacity="0.8"/>
+    <polygon points="622,428 654,424 658,434 628,438" fill="#1f2947" stroke="#e6a817" stroke-width="0.8" opacity="0.72"/>
+  </g>
+
+  <!-- Solitary Hooded Mystic Traveler (Daati) -->
+  <g transform="translate(640,488)">
+    <!-- Rim Halo -->
+    <ellipse cx="0" cy="-22" rx="34" ry="52" fill="#e6a817" opacity="0.16" filter="url(#softGlow)"/>
+    <!-- Cloak & Hood Silhouette -->
+    <path d="M-26,46 L-18,-10 C-18,-28 -10,-42 0,-48 C10,-42 18,-28 18,-10 L26,46 C14,42 8,50 0,48 C-8,50 -14,42 -26,46 Z" fill="#060812" stroke="url(#goldGrad)" stroke-width="1.4"/>
+    <!-- Hood Inner Fold -->
+    <path d="M-8,-28 C-6,-36 6,-36 8,-28 C6,-20 -6,-20 -8,-28 Z" fill="#020308"/>
+    <!-- Glowing Eyes -->
+    <circle cx="-3" cy="-27" r="1.4" fill="#00f0ff" filter="url(#glowCyan)"/>
+    <circle cx="3" cy="-27" r="1.4" fill="#00f0ff" filter="url(#glowCyan)"/>
+    <!-- Golden Mantle Trim -->
+    <path d="M-16,-6 Q0,6 16,-6" fill="none" stroke="url(#goldGrad)" stroke-width="1.4"/>
+    <!-- Staff with Floating Sigil -->
+    <line x1="22" y1="-34" x2="26" y2="48" stroke="url(#goldGrad)" stroke-width="2"/>
+    <path d="M22,-46 L27,-39 L22,-32 L17,-39 Z" fill="#ffd666" filter="url(#glowGold)"/>
+  </g>
+
+  <!-- Subtle Floating Ember & Star Motes -->
+  <g fill="#ffd666" opacity="0.75">
+    <circle cx="512" cy="402" r="2"/><circle cx="770" cy="396" r="1.8"/>
+    <circle cx="446" cy="462" r="1.6"/><circle cx="842" cy="458" r="1.6"/>
+    <circle cx="586" cy="350" r="1.5"/><circle cx="696" cy="348" r="1.5"/>
+    <circle cx="478" cy="540" r="1.8"/><circle cx="808" cy="546" r="1.7"/>
+  </g>
+</svg>

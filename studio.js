@@ -149,6 +149,64 @@
         "readingTime": 1,
         "createdAt": "2026-12-21",
         "relatedIds": []
+      },
+      {
+        "id": "game-awww2",
+        "title": "AWWW2",
+        "slug": "awww2",
+        "type": "game",
+        "status": "published",
+        "category": "Estratégia & Tática",
+        "saga": "Teatro de Operações HD-2D",
+        "tags": ["Tático", "WW2", "FEB", "HD-2D", "Three.js"],
+        "summary": "Estratégia tática em turnos HD-2D inspirada em Advance Wars e Fire Emblem, estrelando a FEB em Monte Castello (1944–1945).",
+        "coverImage": "images/awww2_monte_castello.webp",
+        "file": "texts/game_awww2.md",
+        "url": "",
+        "embedGame": false,
+        "heavyGame": false,
+        "embedLayout": "landscape",
+        "embedWidth": "",
+        "embedHeight": "",
+        "ctaLabel": "EM DESENVOLVIMENTO",
+        "gameSpecs": {
+          "platform": "Web / Three.js HD-2D",
+          "status": "Em desenvolvimento",
+          "version": "Vertical Slice C1",
+          "controls": "Mouse / Teclado"
+        },
+        "readingTime": 2,
+        "createdAt": "2026-12-23",
+        "relatedIds": []
+      },
+      {
+        "id": "game-daati-travessia-abismo",
+        "title": "Daati e a Travessia do Abismo",
+        "slug": "daati-e-a-travessia-do-abismo",
+        "type": "game",
+        "status": "published",
+        "category": "Roguelite & Cardgame",
+        "saga": "Projeto Daati",
+        "tags": ["Tarot", "Deckbuilder", "Roguelite", "Místico", "Concept Art"],
+        "summary": "Cardgame roguelite místico com todos os arcanos do Tarot: deck rotativo de 3 Arcanos Maiores e 12 Menores com passivas, ativas e combos de Ultimate.",
+        "coverImage": "images/daati_travessia_abismo.svg",
+        "file": "texts/game_daati.md",
+        "url": "",
+        "embedGame": false,
+        "heavyGame": false,
+        "embedLayout": "landscape",
+        "embedWidth": "",
+        "embedHeight": "",
+        "ctaLabel": "EM CONCEITO",
+        "gameSpecs": {
+          "platform": "A definir",
+          "status": "Conceito / Pré-produção",
+          "version": "Projeto Daati",
+          "controls": "Cartas / Turnos"
+        },
+        "readingTime": 2,
+        "createdAt": "2026-12-23",
+        "relatedIds": []
       }
     ],
     "notes": [],
@@ -394,7 +452,9 @@
         fetch('texts/intro.md').then(function(r) { return r.ok ? r.text() : null; }).catch(function() { return null; }),
         fetch('texts/01_os_arquivistas.md').then(function(r) { return r.ok ? r.text() : null; }).catch(function() { return null; }),
         fetch('texts/02_metamorphis.md').then(function(r) { return r.ok ? r.text() : null; }).catch(function() { return null; }),
-        fetch('texts/game_couple_tennis.md').then(function(r) { return r.ok ? r.text() : null; }).catch(function() { return null; })
+        fetch('texts/game_couple_tennis.md').then(function(r) { return r.ok ? r.text() : null; }).catch(function() { return null; }),
+        fetch('texts/game_awww2.md').then(function(r) { return r.ok ? r.text() : null; }).catch(function() { return null; }),
+        fetch('texts/game_daati.md').then(function(r) { return r.ok ? r.text() : null; }).catch(function() { return null; })
       ]).then(function(results) {
         var cat = results[0];
         var thm = results[1];
@@ -402,6 +462,8 @@
         var txt1 = results[3];
         var txt2 = results[4];
         var txtGame = results[5];
+        var txtAwww2 = results[6];
+        var txtDaati = results[7];
 
         if (cat && cat.items) state.catalog = cat;
         if (thm && thm.colors) state.theme = thm;
@@ -409,6 +471,8 @@
         if (txt1) state.markdownFiles['texts/01_os_arquivistas.md'] = txt1;
         if (txt2) state.markdownFiles['texts/02_metamorphis.md'] = txt2;
         if (txtGame) state.markdownFiles['texts/game_couple_tennis.md'] = txtGame;
+        if (txtAwww2) state.markdownFiles['texts/game_awww2.md'] = txtAwww2;
+        if (txtDaati) state.markdownFiles['texts/game_daati.md'] = txtDaati;
 
         applyTheme(state.theme);
         renderAll();

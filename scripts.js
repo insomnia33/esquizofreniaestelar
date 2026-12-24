@@ -183,6 +183,64 @@
                 readingTime: 1,
                 createdAt: "2026-12-21",
                 relatedIds: []
+            },
+            {
+                id: "game-awww2",
+                title: "AWWW2",
+                slug: "awww2",
+                type: "game",
+                status: "published",
+                category: "Estratégia & Tática",
+                saga: "Teatro de Operações HD-2D",
+                tags: ["Tático", "WW2", "FEB", "HD-2D", "Three.js"],
+                summary: "Estratégia tática em turnos HD-2D inspirada em Advance Wars e Fire Emblem, estrelando a FEB em Monte Castello (1944–1945).",
+                coverImage: "images/awww2_monte_castello.webp",
+                file: "texts/game_awww2.md",
+                url: "",
+                embedGame: false,
+                heavyGame: false,
+                embedLayout: "landscape",
+                embedWidth: "",
+                embedHeight: "",
+                ctaLabel: "EM DESENVOLVIMENTO",
+                gameSpecs: {
+                    platform: "Web / Three.js HD-2D",
+                    status: "Em desenvolvimento",
+                    version: "Vertical Slice C1",
+                    controls: "Mouse / Teclado"
+                },
+                readingTime: 2,
+                createdAt: "2026-12-23",
+                relatedIds: []
+            },
+            {
+                id: "game-daati-travessia-abismo",
+                title: "Daati e a Travessia do Abismo",
+                slug: "daati-e-a-travessia-do-abismo",
+                type: "game",
+                status: "published",
+                category: "Roguelite & Cardgame",
+                saga: "Projeto Daati",
+                tags: ["Tarot", "Deckbuilder", "Roguelite", "Místico", "Concept Art"],
+                summary: "Cardgame roguelite místico com todos os arcanos do Tarot: deck rotativo de 3 Arcanos Maiores e 12 Menores com passivas, ativas e combos de Ultimate.",
+                coverImage: "images/daati_travessia_abismo.svg",
+                file: "texts/game_daati.md",
+                url: "",
+                embedGame: false,
+                heavyGame: false,
+                embedLayout: "landscape",
+                embedWidth: "",
+                embedHeight: "",
+                ctaLabel: "EM CONCEITO",
+                gameSpecs: {
+                    platform: "A definir",
+                    status: "Conceito / Pré-produção",
+                    version: "Projeto Daati",
+                    controls: "Cartas / Turnos"
+                },
+                readingTime: 2,
+                createdAt: "2026-12-23",
+                relatedIds: []
             }
         ],
         notes: [],
@@ -203,7 +261,9 @@
         "texts/intro.md": "# Bem-vindo aos Arquivos do Multiverso\n\nDiante de você, o futuro da humanidade desdobra-se — um cosmos onde o familiar dissolve-se no extraordinário. Imagine a luz de um sol artificial filtrando-se pelas frestas de uma megaestrutura, tão colossal que, à distância, confunde-se com uma constelação feita pela mão humana.  \n\nNo coração desse universo pulsante, ergue-se o Computador no Fim do Universo, um Cérebro de Matriosca, obra-prima da engenhosidade da vida, uma catedral de neurônios sintéticos que abriga trilhões de mentes vivendo incontáveis cenários. Alimentadas pela energia de uma estrela branca, essas consciências habitam realidades virtuais — sonhos eternos moldados pela curiosidade do universo em conhecer a si mesmo.  \n\nA missão de vigiar esse equilíbrio delicado são dos Maltuks, arquivistas e sacerdotes enigmáticos, cujos segredos serão cantados adiante por eles mesmos, e suas máquinas sencientes zeladoras.  \n\nCada história aqui preservada é um universo em si mesma. Cada linha que você lerá a seguir é uma fenda por onde escapa o infinito. Parabéns por chegar até aqui, pois além desse portal da quinta dimensão, estão os Arquivos do Multiverso.",
         "texts/01_os_arquivistas.md": "# Os Arquivistas\n\n* Apresentação do primeiro contato com um Maltuk (O Arquivista)\n* Contar a história dos Maltuks e seu propósito\n* Os Maltuks cantam canções em vibrações inexplicáveis, somente presenciando tal proeza para compreender esse fenômeno. Aqui é uma tradução descritiva auxiliada pelas máquinas sencientes, o sistema que permite a interação entre nós seres vivos dessa dimensão, e os arautos do fim do mundo\n* \n\nMaltuk Arquivista\n<img src=\"images/maltuk1.webp\" alt=\"Maltuk e seu manto\" width=\"333\"/>\n\nMaltuk Priestess\n<img src=\"images/maltuk2.webp\" alt=\"Maltuk Priestess\" width=\"333\"/>",
         "texts/02_metamorphis.md": "# A Saga Metamorphis\n\n## Prelúdio do Caos\n\n* Transcrever aqui as notas do papel sobre a história da formação, ascenção e declínio do Conselho Solar da Nova Era.\n\nEsboço inicial do banner:\n* Os Maltuks ao centro deveriam ser mais insetídeos\n* Os Thyrexianos mecanos da esquerda ao meio são mais reptlianos tecnologicos\n\n\n<img src=\"images/conselho_solar_01.webp\" alt=\"Maltuk e seu manto\" width=\"333\"/>",
-        "texts/game_couple_tennis.md": "# CoupleTennis 1999 — Millenium Tournament Arcade Tennis\n\n## Sobre o Jogo\n\n*Espaço reservado para apresentar a proposta, a inspiração retrô e os controles de CoupleTennis 1999.*\n\n## Capturas de Tela\n\n*Adicione prints e imagens do jogo aqui pelo Studio utilizando o botão **+ Imagem**.*\n\n## Jogar Agora\n\n[game:https://coupletennis.pcesar333.workers.dev/ | layout=portrait | title=CoupleTennis 1999 — Millenium Tournament | cta=JOGAR AGORA]\n\n## Bastidores & Notas de Desenvolvimento\n\n*Registre aqui ideias, mecânicas, atualizações do torneio ou curiosidades sobre a produção. Você também pode inserir outros trechos ou demos jogáveis em qualquer ponto do texto usando o botão **+ Jogo** no Studio.*"
+        "texts/game_couple_tennis.md": "# CoupleTennis 1999 — Millenium Tournament Arcade Tennis\n\n## Sobre o Jogo\n\n*Espaço reservado para apresentar a proposta, a inspiração retrô e os controles de CoupleTennis 1999.*\n\n## Capturas de Tela\n\n*Adicione prints e imagens do jogo aqui pelo Studio utilizando o botão **+ Imagem**.*\n\n## Jogar Agora\n\n[game:https://coupletennis.pcesar333.workers.dev/ | layout=portrait | title=CoupleTennis 1999 — Millenium Tournament | cta=JOGAR AGORA]\n\n## Bastidores & Notas de Desenvolvimento\n\n*Registre aqui ideias, mecânicas, atualizações do torneio ou curiosidades sobre a produção. Você também pode inserir outros trechos ou demos jogáveis em qualquer ponto do texto usando o botão **+ Jogo** no Studio.*",
+        "texts/game_awww2.md": "# AWWW2 — Teatro de Operações HD-2D\n\n> *Status atual: Em desenvolvimento ativo — versão de playtest público ainda não disponível.*\n\n**AWWW2** é um jogo de estratégia em turnos tática em estilo **HD-2D** (Three.js), inspirado em *Advance Wars* e *Fire Emblem*, com foco exclusivo em campanhas Aliadas jogáveis.\n\n<img src=\"images/awww2_monte_castello.webp\" alt=\"Concept de referência — Monte Castello nos Apeninos italianos\" width=\"640\"/>",
+        "texts/game_daati.md": "# Daati e a Travessia do Abismo\n\n> *Status atual: Projeto em fase de conceito e pré-produção.*\n\n<img src=\"images/daati_travessia_abismo.svg\" alt=\"Concept art mística — Daati diante do abismo\" width=\"760\"/>\n\nCardgame roguelite místico com todos os arcanos do Tarot (**3 Arcanos Maiores + 12 Arcanos Menores**), efeitos passivos e ativos em rotação e **Ultimate** em combo com cartas da mesma afinidade."
     };
 
     // Built-in Default Theme
