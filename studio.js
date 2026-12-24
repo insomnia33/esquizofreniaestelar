@@ -131,7 +131,7 @@
         "saga": "Millenium Tournament",
         "tags": ["Arcade", "Tênis", "Web Game", "1999"],
         "summary": "Millenium Tournament Arcade Tennis — jogo arcade de tênis para navegador. Acesse para jogar, ver capturas e acompanhar notas do desenvolvimento.",
-        "coverImage": "",
+        "coverImage": "images/couple_tennis_1999.svg",
         "file": "texts/game_couple_tennis.md",
         "url": "https://coupletennis.pcesar333.workers.dev/",
         "embedGame": true,
