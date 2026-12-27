@@ -362,7 +362,10 @@
     images: [
       { name: "maltuk1.webp", path: "images/maltuk1.webp", url: "images/maltuk1.webp" },
       { name: "maltuk2.webp", path: "images/maltuk2.webp", url: "images/maltuk2.webp" },
-      { name: "conselho_solar_01.webp", path: "images/conselho_solar_01.webp", url: "images/conselho_solar_01.webp" }
+      { name: "conselho_solar_01.webp", path: "images/conselho_solar_01.webp", url: "images/conselho_solar_01.webp" },
+      { name: "awww2_monte_castello.webp", path: "images/awww2_monte_castello.webp", url: "images/awww2_monte_castello.webp" },
+      { name: "couple_tennis_1999.svg", path: "images/couple_tennis_1999.svg", url: "images/couple_tennis_1999.svg" },
+      { name: "daati_travessia_abismo.svg", path: "images/daati_travessia_abismo.svg", url: "images/daati_travessia_abismo.svg" }
     ],
     activeItemId: "01-os-arquivistas",
     activeFilter: "all",
@@ -1060,7 +1063,7 @@
       }
     }
 
-    updateCoverSelectors();
+    updateCoverSelectors(item.coverImage || '');
     var coverSelect = document.getElementById('meta-cover');
     if (coverSelect) {
       coverSelect.value = item.coverImage || '';
@@ -1234,7 +1237,9 @@
     var gameHeight = (isGame && gHeightInput) ? gHeightInput.value.trim() : (item.embedHeight || '');
 
     var title = document.getElementById('meta-title').value || item.title || 'Título do Texto';
-    var cover = document.getElementById('meta-cover').value || item.coverImage;
+    var coverSelectEl = document.getElementById('meta-cover');
+    var cover = coverSelectEl ? coverSelectEl.value : (item.coverImage || '');
+    var coverPreviewSrc = cover ? resolveImagePreviewUrl(cover) : '';
     var summary = document.getElementById('meta-summary').value || item.summary;
     var mdInput = document.getElementById('markdown-input');
     var mdContent = mdInput ? mdInput.value : (state.markdownFiles[item.file] || '');
@@ -1244,10 +1249,10 @@
       // PREVIEW DO CARD (EXATAMENTE COMO APARECE NO INDEX.HTML)
       var excerpt = summary.trim() ? summary.trim() : generateExcerpt(mdContent);
       var coverHtml = '';
-      if (cover) {
+      if (coverPreviewSrc) {
         coverHtml =
           '<div class="card-cover-wrapper">' +
-            '<img src="' + escapeHtml(cover) + '" alt="' + escapeHtml(title) + '" class="card-cover-img">' +
+            '<img src="' + escapeHtml(coverPreviewSrc) + '" alt="' + escapeHtml(title) + '" class="card-cover-img">' +
             '<div class="card-scanline-overlay"></div>' +
           '</div>';
       } else {
@@ -1337,8 +1342,8 @@
         }
       });
 
-      var coverReaderHtml = cover ?
-        '<div class="preview-reader-cover"><img src="' + escapeHtml(cover) + '" alt="' + escapeHtml(title) + '"></div>' : '';
+      var coverReaderHtml = coverPreviewSrc ?
+        '<div class="preview-reader-cover"><img src="' + escapeHtml(coverPreviewSrc) + '" alt="' + escapeHtml(title) + '"></div>' : '';
 
       var gameActionPreview = '';
       if (isGame && gameUrl && !hasInlineGame) {
@@ -2035,21 +2040,41 @@
     }
   }
 
-  function updateCoverSelectors() {
+  function resolveImagePreviewUrl(imgPath) {
+    if (!imgPath) return '';
+    var normalized = String(imgPath).trim();
+    var match = state.images.find(function(imgObj) {
+      return imgObj.path === normalized || imgObj.name === normalized;
+    });
+    if (match && match.url) return match.url;
+    return normalized;
+  }
+
+  function updateCoverSelectors(preferredValue) {
     var coverSelect = document.getElementById('meta-cover');
     if (!coverSelect) return;
 
-    var currentVal = coverSelect.value;
+    var targetVal = (typeof preferredValue === 'string') ? preferredValue : coverSelect.value;
     coverSelect.innerHTML = '<option value="">(Sem Capa)</option>';
 
+    var seen = {};
     state.images.forEach(function(img) {
+      if (!img || !img.path || seen[img.path]) return;
+      seen[img.path] = true;
       var opt = document.createElement('option');
       opt.value = img.path;
       opt.textContent = img.path;
       coverSelect.appendChild(opt);
     });
 
-    coverSelect.value = currentVal;
+    if (targetVal && !seen[targetVal]) {
+      var customOpt = document.createElement('option');
+      customOpt.value = targetVal;
+      customOpt.textContent = targetVal;
+      coverSelect.appendChild(customOpt);
+    }
+
+    coverSelect.value = targetVal || '';
   }
 
   async function handleImageUpload(file, isCover) {
@@ -2465,7 +2490,13 @@
 
     if (metaTitle) metaTitle.addEventListener('input', updateTextLivePreview);
     if (metaStatus) metaStatus.addEventListener('change', updateTextLivePreview);
-    if (metaCover) metaCover.addEventListener('change', updateTextLivePreview);
+    if (metaCover) {
+      metaCover.addEventListener('change', function() {
+        var activeItem = state.catalog.items.find(function(i) { return i.id === state.activeItemId; });
+        if (activeItem) activeItem.coverImage = metaCover.value;
+        updateTextLivePreview();
+      });
+    }
     if (metaSummary) metaSummary.addEventListener('input', updateTextLivePreview);
 
     var metaGameUrl = document.getElementById('meta-game-url');
