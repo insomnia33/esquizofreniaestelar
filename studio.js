@@ -1075,7 +1075,7 @@
     }
 
     var fileInfo = document.getElementById('stat-file-info');
-    if (fileInfo) fileInfo.textContent = 'Arquivo: ' + (item.file || 'texts/...');
+    if (fileInfo) fileInfo.textContent = 'Arquivo: ' + (item.file || 'texts/...') + '  ·  Dica: Ctrl+V cola prints direto no texto';
 
     updateTextLivePreview();
   }
@@ -1328,6 +1328,14 @@
 
       var htmlContent = state.converter ? state.converter.makeHtml(previewMd) : previewMd;
       previewWidgets.forEach(function(w) { htmlContent = htmlContent.replace(w.token, w.html); });
+
+      // Substitute newly pasted/uploaded images with in-memory blob URLs so preview shows immediately
+      state.images.forEach(function(imgObj) {
+        if (imgObj.url && imgObj.url.indexOf('blob:') === 0 && imgObj.path) {
+          var escapedPath = imgObj.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          htmlContent = htmlContent.replace(new RegExp(escapedPath, 'g'), imgObj.url);
+        }
+      });
 
       var coverReaderHtml = cover ?
         '<div class="preview-reader-cover"><img src="' + escapeHtml(cover) + '" alt="' + escapeHtml(title) + '"></div>' : '';
@@ -1982,6 +1990,51 @@
     });
   }
 
+  async function handleEditorImagePaste(file) {
+    if (!file) return;
+    try {
+      var activeItem = state.catalog.items.find(function(i) { return i.id === state.activeItemId; });
+      var prefix = activeItem && activeItem.slug ? activeItem.slug : (state.activeItemId === '__intro__' ? 'intro' : 'imagem');
+      var now = new Date();
+      var stamp = now.getFullYear() +
+        String(now.getMonth() + 1).padStart(2, '0') +
+        String(now.getDate()).padStart(2, '0') + '-' +
+        String(now.getHours()).padStart(2, '0') +
+        String(now.getMinutes()).padStart(2, '0') +
+        String(now.getSeconds()).padStart(2, '0');
+      var ext = (file.type && file.type.indexOf('gif') !== -1) ? '.gif' : '.png';
+      var namedFile = new File([file], prefix + '-print-' + stamp + ext, { type: file.type || 'image/png' });
+
+      var result = await optimizeImageToWebP(namedFile, 1600, 0.84);
+      var finalBlob = result.blob;
+      var fileName = result.name;
+      var filePath = 'images/' + fileName;
+      var blobUrl = URL.createObjectURL(finalBlob);
+
+      state.images.push({
+        name: fileName,
+        path: filePath,
+        url: blobUrl,
+        blob: finalBlob,
+        isNew: true
+      });
+
+      updateCoverSelectors();
+      renderImageModalGallery();
+      insertTextAtCursor('\n\n<img src="' + filePath + '" alt="Captura" width="640"/>\n\n');
+      markDirty(true);
+
+      var sizeKb = Math.round(result.optimizedSize / 1024);
+      var origKb = Math.round(result.originalSize / 1024);
+      var reduction = origKb > 0 ? Math.round(((origKb - sizeKb) / origKb) * 100) : 0;
+      var reductionText = (result.optimized && reduction > 0) ? ' (-' + reduction + '%)' : '';
+      showToast('Print colado e otimizado: ' + fileName + ' (' + sizeKb + ' KB' + reductionText + ')', 'success');
+    } catch (err) {
+      console.error('Erro ao colar imagem:', err);
+      showToast('Falha ao colar imagem: ' + err.message, 'error');
+    }
+  }
+
   function updateCoverSelectors() {
     var coverSelect = document.getElementById('meta-cover');
     if (!coverSelect) return;
@@ -2512,6 +2565,53 @@
         markDirty(true);
         updateEditorMetrics(mdInput.value);
         updateTextLivePreview();
+      });
+
+      // Paste image directly from clipboard (Ctrl+V / Print Screen)
+      mdInput.addEventListener('paste', function(e) {
+        var clip = e.clipboardData || window.clipboardData;
+        if (!clip || !clip.items) return;
+        for (var i = 0; i < clip.items.length; i++) {
+          var item = clip.items[i];
+          if (item && item.kind === 'file' && item.type && item.type.indexOf('image/') === 0) {
+            e.preventDefault();
+            var imgFile = item.getAsFile();
+            if (imgFile) handleEditorImagePaste(imgFile);
+            return;
+          }
+        }
+      });
+
+      // Drag & Drop image directly onto the Markdown editor
+      mdInput.addEventListener('dragover', function(e) {
+        if (e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf('Files') !== -1) {
+          e.preventDefault();
+          mdInput.classList.add('is-drop-target');
+        }
+      });
+      mdInput.addEventListener('dragleave', function() {
+        mdInput.classList.remove('is-drop-target');
+      });
+      mdInput.addEventListener('drop', function(e) {
+        mdInput.classList.remove('is-drop-target');
+        if (!e.dataTransfer || !e.dataTransfer.files || e.dataTransfer.files.length === 0) return;
+        var file = e.dataTransfer.files[0];
+        if (file && file.type && file.type.indexOf('image/') === 0) {
+          e.preventDefault();
+          handleEditorImagePaste(file);
+        }
+      });
+    }
+
+    // Progressive Disclosure Toggle for Metadata Details Drawer
+    var btnToggleDetails = document.getElementById('btn-toggle-editor-details');
+    var detailsDrawer = document.getElementById('editor-details-drawer');
+    var detailsLabel = document.getElementById('btn-details-label');
+    if (btnToggleDetails && detailsDrawer) {
+      btnToggleDetails.addEventListener('click', function() {
+        var isHidden = detailsDrawer.classList.toggle('hidden');
+        btnToggleDetails.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+        if (detailsLabel) detailsLabel.textContent = isHidden ? 'Detalhes' : 'Ocultar';
       });
     }
 

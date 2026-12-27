@@ -594,13 +594,121 @@ html, body {
   display: none !important;
 }
 
-/* Linha Mínima de Metadados (Apenas Essenciais!) */
+/* Barra Superior Limpa (Foco Total na Escrita — Progressive Disclosure) */
+.editor-title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 1rem;
+  background: rgba(10, 15, 26, 0.92);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.editor-title-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.32rem 0.55rem;
+  outline: none;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.editor-title-input:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.editor-title-input:focus {
+  border-color: var(--accent-primary);
+  background: rgba(5, 6, 9, 0.7);
+}
+
+.editor-title-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.editor-status-select {
+  height: 32px;
+  padding: 0 0.55rem;
+  background: rgba(5, 6, 9, 0.85);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.editor-status-select:focus {
+  border-color: var(--accent-primary);
+}
+
+.btn-details-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.btn-details-toggle[aria-expanded="true"] {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: rgba(230, 168, 23, 0.14);
+}
+
+/* Gaveta Colapsável de Detalhes */
+.editor-details-drawer {
+  background: rgba(7, 11, 20, 0.94);
+  border-bottom: 1px solid var(--border-color);
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+.editor-details-drawer.hidden {
+  display: none !important;
+}
+
+.drawer-section-label {
+  grid-column: 1 / -1;
+  padding: 0.45rem 1rem 0.15rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent-secondary);
+}
+
+.drawer-section-game {
+  padding: 0 0 0.15rem 0;
+  color: #c084fc;
+}
+
+/* Drag & Drop / Paste Active Feedback on Markdown Editor */
+#markdown-input.is-drop-target {
+  outline: 2px dashed var(--accent-secondary);
+  outline-offset: -4px;
+  background: rgba(0, 240, 255, 0.04) !important;
+}
+
+/* Linha Mínima de Metadados dentro da Gaveta */
 .meta-row-minimal {
   display: grid;
-  grid-template-columns: 2fr 120px 1.8fr 2.2fr;
+  grid-template-columns: 1.5fr 2fr;
   gap: 0.65rem;
-  padding: 0.6rem 1rem;
-  background: rgba(12, 17, 26, 0.75);
+  padding: 0.35rem 1rem 0.6rem 1rem;
+  background: transparent;
   border-bottom: 1px solid var(--border-subtle);
   align-items: end;
 }

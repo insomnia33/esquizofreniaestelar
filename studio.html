@@ -160,117 +160,130 @@
           <!-- ---------------------------------------------------- -->
           <div id="text-editor-view" class="dynamic-editor-view">
 
-            <!-- Linha Mínima de Metadados (Apenas Essenciais!) -->
-            <div class="meta-row-minimal">
-              <div class="meta-field field-title">
-                <label for="meta-title">Título</label>
-                <input type="text" id="meta-title" placeholder="Título da história...">
-              </div>
-
-              <div class="meta-field field-status">
-                <label for="meta-status">Status</label>
-                <select id="meta-status">
+            <!-- Barra Superior Limpa (Foco Total na Escrita — Estilo Notion/Linear) -->
+            <div class="editor-title-bar">
+              <input type="text" id="meta-title" class="editor-title-input" placeholder="Título da obra ou registro..." aria-label="Título">
+              <div class="editor-title-actions">
+                <select id="meta-status" class="editor-status-select" aria-label="Status de publicação">
                   <option value="published">Publicado</option>
                   <option value="draft">Rascunho</option>
                 </select>
+                <button id="btn-toggle-editor-details" class="btn btn-cyber btn-small btn-details-toggle" type="button" aria-expanded="false" aria-controls="editor-details-drawer" title="Mostrar ou ocultar capa, resumo, tags e configurações">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="18" x2="20" y2="18"></line>
+                    <circle cx="8" cy="6" r="2" fill="currentColor"></circle>
+                    <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+                    <circle cx="10" cy="18" r="2" fill="currentColor"></circle>
+                  </svg>
+                  <span id="btn-details-label">Detalhes</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Gaveta Colapsável de Metadados (Fechada por padrão para reduzir poluição visual) -->
+            <div id="editor-details-drawer" class="editor-details-drawer hidden">
+              <div class="drawer-section-label">CARD &amp; ORGANIZAÇÃO</div>
+              <div class="meta-row-minimal">
+                <div class="meta-field field-cover">
+                  <label for="meta-cover">Capa</label>
+                  <div class="cover-input-group">
+                    <select id="meta-cover">
+                      <option value="">(Sem Capa)</option>
+                    </select>
+                    <button id="btn-upload-cover" class="btn btn-cyber btn-small btn-accent" type="button" title="Enviar nova imagem para /images/">
+                      <span>+ Enviar Imagem</span>
+                    </button>
+                    <input type="file" id="input-cover-file" accept="image/*" class="hidden">
+                  </div>
+                </div>
+
+                <div class="meta-field field-summary">
+                  <label for="meta-summary">Resumo (opcional)</label>
+                  <input type="text" id="meta-summary" placeholder="Sinopse curta para o card (se vazio, usa início do texto)...">
+                </div>
               </div>
 
-              <div class="meta-field field-cover">
-                <label for="meta-cover">Capa</label>
-                <div class="cover-input-group">
-                  <select id="meta-cover">
-                    <option value="">(Sem Capa)</option>
+              <!-- Linha Expandida de Metadados (Categoria, Saga, Tags, Conexões) -->
+              <div id="extended-meta-row" class="meta-row-extended">
+                <div class="meta-field">
+                  <label for="meta-category">Categoria</label>
+                  <input type="text" id="meta-category" list="categories-datalist" placeholder="Ex: Crônicas & Sagas">
+                  <datalist id="categories-datalist"></datalist>
+                </div>
+                <div class="meta-field">
+                  <label for="meta-saga">Saga / Coleção</label>
+                  <input type="text" id="meta-saga" placeholder="Ex: Cérebro de Matriosca">
+                </div>
+                <div class="meta-field">
+                  <label for="meta-tags">Tags (vírgula)</label>
+                  <input type="text" id="meta-tags" placeholder="Maltuks, Quinta Dimensão">
+                </div>
+                <div class="meta-field">
+                  <label for="meta-related">Conexões (relatedIds)</label>
+                  <input type="text" id="meta-related" placeholder="01-os-arquivistas, 02-metamorphis">
+                </div>
+              </div>
+
+              <!-- Seção Condicional de Metadados de Jogo (type === 'game') -->
+              <div id="game-meta-row" class="meta-row-game hidden">
+                <div class="drawer-section-label drawer-section-game">CONFIGURAÇÕES DO JOGO</div>
+                <div class="meta-field">
+                  <label for="meta-game-url">URL do Jogo ou Página de Compra</label>
+                  <input type="url" id="meta-game-url" placeholder="https://coupletennis.pcesar333.workers.dev/">
+                </div>
+                <div class="meta-field">
+                  <label for="meta-game-cta">Texto do Botão</label>
+                  <input type="text" id="meta-game-cta" placeholder="JOGAR AGORA ou COMPRAR">
+                </div>
+                <div class="meta-field">
+                  <label for="meta-game-layout">Área do Jogo (Formato)</label>
+                  <select id="meta-game-layout">
+                    <option value="portrait">Vertical (9:16)</option>
+                    <option value="landscape" selected>Paisagem (16:9)</option>
+                    <option value="square">Clássico (4:3)</option>
+                    <option value="wide">Tela Ampla</option>
+                    <option value="custom">Personalizado (L×A)</option>
                   </select>
-                  <button id="btn-upload-cover" class="btn btn-cyber btn-small btn-accent" type="button" title="Enviar nova imagem para /images/">
-                    <span>+ Enviar Imagem</span>
-                  </button>
-                  <input type="file" id="input-cover-file" accept="image/*" class="hidden">
                 </div>
-              </div>
-
-              <div class="meta-field field-summary">
-                <label for="meta-summary">Resumo (opcional)</label>
-                <input type="text" id="meta-summary" placeholder="Sinopse curta para o card (se vazio, usa início do texto)...">
-              </div>
-            </div>
-
-            <!-- Linha Expandida de Metadados (Categoria, Saga, Tags, Conexões) -->
-            <div id="extended-meta-row" class="meta-row-extended">
-              <div class="meta-field">
-                <label for="meta-category">Categoria</label>
-                <input type="text" id="meta-category" list="categories-datalist" placeholder="Ex: Crônicas & Sagas">
-                <datalist id="categories-datalist"></datalist>
-              </div>
-              <div class="meta-field">
-                <label for="meta-saga">Saga / Coleção</label>
-                <input type="text" id="meta-saga" placeholder="Ex: Cérebro de Matriosca">
-              </div>
-              <div class="meta-field">
-                <label for="meta-tags">Tags (vírgula)</label>
-                <input type="text" id="meta-tags" placeholder="Maltuks, Quinta Dimensão">
-              </div>
-              <div class="meta-field">
-                <label for="meta-related">Conexões (relatedIds)</label>
-                <input type="text" id="meta-related" placeholder="01-os-arquivistas, 02-metamorphis">
-              </div>
-            </div>
-
-            <!-- Linha Condicional de Metadados de Jogo (type === 'game') -->
-            <div id="game-meta-row" class="meta-row-game hidden">
-              <div class="meta-field">
-                <label for="meta-game-url">URL do Jogo ou Página de Compra</label>
-                <input type="url" id="meta-game-url" placeholder="https://coupletennis.pcesar333.workers.dev/">
-              </div>
-              <div class="meta-field">
-                <label for="meta-game-cta">Texto do Botão</label>
-                <input type="text" id="meta-game-cta" placeholder="JOGAR AGORA ou COMPRAR">
-              </div>
-              <div class="meta-field">
-                <label for="meta-game-layout">Área do Jogo (Formato)</label>
-                <select id="meta-game-layout">
-                  <option value="portrait">Vertical (9:16)</option>
-                  <option value="landscape" selected>Paisagem (16:9)</option>
-                  <option value="square">Clássico (4:3)</option>
-                  <option value="wide">Tela Ampla</option>
-                  <option value="custom">Personalizado (L×A)</option>
-                </select>
-              </div>
-              <div id="game-custom-size-group" class="meta-game-custom-size hidden">
-                <div class="meta-field">
-                  <label for="meta-game-width">Largura</label>
-                  <input type="text" id="meta-game-width" placeholder="Ex: 420px">
+                <div id="game-custom-size-group" class="meta-game-custom-size hidden">
+                  <div class="meta-field">
+                    <label for="meta-game-width">Largura</label>
+                    <input type="text" id="meta-game-width" placeholder="Ex: 420px">
+                  </div>
+                  <div class="meta-field">
+                    <label for="meta-game-height">Altura</label>
+                    <input type="text" id="meta-game-height" placeholder="Ex: 720px">
+                  </div>
                 </div>
-                <div class="meta-field">
-                  <label for="meta-game-height">Altura</label>
-                  <input type="text" id="meta-game-height" placeholder="Ex: 720px">
+                <div class="meta-game-flags">
+                  <label class="meta-game-embed-toggle" for="meta-game-embed">
+                    <input type="checkbox" id="meta-game-embed" checked>
+                    <span>Incorporar jogo (embed)</span>
+                  </label>
+                  <label class="meta-game-embed-toggle meta-game-heavy-toggle" for="meta-game-heavy" title="Exibe botão de confirmação antes de carregar o iframe">
+                    <input type="checkbox" id="meta-game-heavy">
+                    <span>Jogo pesado (clique p/ iniciar)</span>
+                  </label>
                 </div>
-              </div>
-              <div class="meta-game-flags">
-                <label class="meta-game-embed-toggle" for="meta-game-embed">
-                  <input type="checkbox" id="meta-game-embed" checked>
-                  <span>Incorporar jogo (embed)</span>
-                </label>
-                <label class="meta-game-embed-toggle meta-game-heavy-toggle" for="meta-game-heavy" title="Exibe botão de confirmação antes de carregar o iframe">
-                  <input type="checkbox" id="meta-game-heavy">
-                  <span>Jogo pesado (clique p/ iniciar)</span>
-                </label>
-              </div>
-              <div class="meta-game-specs-grid">
-                <div class="meta-field">
-                  <label for="meta-game-platform">Plataforma</label>
-                  <input type="text" id="meta-game-platform" placeholder="Web / Navegador">
-                </div>
-                <div class="meta-field">
-                  <label for="meta-game-status-spec">Status do Jogo</label>
-                  <input type="text" id="meta-game-status-spec" placeholder="Jogável / Em dev">
-                </div>
-                <div class="meta-field">
-                  <label for="meta-game-version">Versão</label>
-                  <input type="text" id="meta-game-version" placeholder="1.0 / 1999 Arcade">
-                </div>
-                <div class="meta-field">
-                  <label for="meta-game-controls">Controles</label>
-                  <input type="text" id="meta-game-controls" placeholder="Teclado / Toque">
+                <div class="meta-game-specs-grid">
+                  <div class="meta-field">
+                    <label for="meta-game-platform">Plataforma</label>
+                    <input type="text" id="meta-game-platform" placeholder="Web / Navegador">
+                  </div>
+                  <div class="meta-field">
+                    <label for="meta-game-status-spec">Status do Jogo</label>
+                    <input type="text" id="meta-game-status-spec" placeholder="Jogável / Em dev">
+                  </div>
+                  <div class="meta-field">
+                    <label for="meta-game-version">Versão</label>
+                    <input type="text" id="meta-game-version" placeholder="1.0 / 1999 Arcade">
+                  </div>
+                  <div class="meta-field">
+                    <label for="meta-game-controls">Controles</label>
+                    <input type="text" id="meta-game-controls" placeholder="Teclado / Toque">
+                  </div>
                 </div>
               </div>
             </div>
