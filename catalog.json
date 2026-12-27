@@ -231,6 +231,77 @@
       "readingTime": 2,
       "createdAt": "2026-12-23",
       "relatedIds": []
+    },
+    {
+      "id": "game-defenda-a-fazenda",
+      "title": "Defenda a Fazenda",
+      "slug": "defenda-a-fazenda",
+      "type": "game",
+      "status": "published",
+      "category": "Base Defense & Co-op",
+      "saga": "Mechas Agrícolas",
+      "tags": [
+        "Co-op",
+        "Base Defense",
+        "Mechas",
+        "Godot",
+        "Blender",
+        "Concept Art"
+      ],
+      "summary": "Defesa de base isométrica co-op (1–5 jogadores) com mechas modulares, estética cel-shading industrial-agrícola e ondas de hordas insetídeas.",
+      "coverImage": "images/defenda_fazenda_key_art.webp",
+      "file": "texts/game_defenda_a_fazenda.md",
+      "url": "",
+      "embedGame": false,
+      "heavyGame": false,
+      "embedLayout": "landscape",
+      "embedWidth": "",
+      "embedHeight": "",
+      "ctaLabel": "EM DESENVOLVIMENTO",
+      "gameSpecs": {
+        "platform": "PC / Console / Mobile (Godot 4.8)",
+        "status": "Vertical Slice em dev",
+        "version": "VS 1.0",
+        "controls": "Teclado / Mouse / Controle"
+      },
+      "readingTime": 3,
+      "createdAt": "2026-12-27",
+      "relatedIds": []
+    },
+    {
+      "id": "game-harmonies-web",
+      "title": "HarmoniesWeb",
+      "slug": "harmonies-web",
+      "type": "game",
+      "status": "published",
+      "category": "Boardgame & Puzzle",
+      "saga": "Adaptações Web",
+      "tags": [
+        "Boardgame",
+        "Solo",
+        "Hexágonos",
+        "ES Modules",
+        "Zero-Build"
+      ],
+      "summary": "Adaptação web 100% client-side do modo solo de Harmonies, com drag-and-drop, seeds reproduzíveis, pontuação ao vivo e 2 temas visuais.",
+      "coverImage": "images/harmonies_web_midgame.webp",
+      "file": "texts/game_harmonies_web.md",
+      "url": "",
+      "embedGame": false,
+      "heavyGame": false,
+      "embedLayout": "landscape",
+      "embedWidth": "",
+      "embedHeight": "",
+      "ctaLabel": "EM PREPARO WEB",
+      "gameSpecs": {
+        "platform": "Web / Navegador (ES Modules)",
+        "status": "Solo jogável localmente",
+        "version": "v1.0 Solo",
+        "controls": "Mouse / Drag-and-drop"
+      },
+      "readingTime": 2,
+      "createdAt": "2026-12-27",
+      "relatedIds": []
     }
   ],
   "notes": [],

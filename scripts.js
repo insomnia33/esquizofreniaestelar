@@ -241,6 +241,64 @@
                 readingTime: 2,
                 createdAt: "2026-12-23",
                 relatedIds: []
+            },
+            {
+                id: "game-defenda-a-fazenda",
+                title: "Defenda a Fazenda",
+                slug: "defenda-a-fazenda",
+                type: "game",
+                status: "published",
+                category: "Base Defense & Co-op",
+                saga: "Mechas Agrícolas",
+                tags: ["Co-op", "Base Defense", "Mechas", "Godot", "Blender", "Concept Art"],
+                summary: "Defesa de base isométrica co-op (1–5 jogadores) com mechas modulares, estética cel-shading industrial-agrícola e ondas de hordas insetídeas.",
+                coverImage: "images/defenda_fazenda_key_art.webp",
+                file: "texts/game_defenda_a_fazenda.md",
+                url: "",
+                embedGame: false,
+                heavyGame: false,
+                embedLayout: "landscape",
+                embedWidth: "",
+                embedHeight: "",
+                ctaLabel: "EM DESENVOLVIMENTO",
+                gameSpecs: {
+                    platform: "PC / Console / Mobile (Godot 4.8)",
+                    status: "Vertical Slice em dev",
+                    version: "VS 1.0",
+                    controls: "Teclado / Mouse / Controle"
+                },
+                readingTime: 3,
+                createdAt: "2026-12-27",
+                relatedIds: []
+            },
+            {
+                id: "game-harmonies-web",
+                title: "HarmoniesWeb",
+                slug: "harmonies-web",
+                type: "game",
+                status: "published",
+                category: "Boardgame & Puzzle",
+                saga: "Adaptações Web",
+                tags: ["Boardgame", "Solo", "Hexágonos", "ES Modules", "Zero-Build"],
+                summary: "Adaptação web 100% client-side do modo solo de Harmonies, com drag-and-drop, seeds reproduzíveis, pontuação ao vivo e 2 temas visuais.",
+                coverImage: "images/harmonies_web_midgame.webp",
+                file: "texts/game_harmonies_web.md",
+                url: "",
+                embedGame: false,
+                heavyGame: false,
+                embedLayout: "landscape",
+                embedWidth: "",
+                embedHeight: "",
+                ctaLabel: "EM PREPARO WEB",
+                gameSpecs: {
+                    platform: "Web / Navegador (ES Modules)",
+                    status: "Solo jogável localmente",
+                    version: "v1.0 Solo",
+                    controls: "Mouse / Drag-and-drop"
+                },
+                readingTime: 2,
+                createdAt: "2026-12-27",
+                relatedIds: []
             }
         ],
         notes: [],
@@ -263,7 +321,9 @@
         "texts/02_metamorphis.md": "# A Saga Metamorphis\n\n## Prelúdio do Caos\n\n* Transcrever aqui as notas do papel sobre a história da formação, ascenção e declínio do Conselho Solar da Nova Era.\n\nEsboço inicial do banner:\n* Os Maltuks ao centro deveriam ser mais insetídeos\n* Os Thyrexianos mecanos da esquerda ao meio são mais reptlianos tecnologicos\n\n\n<img src=\"images/conselho_solar_01.webp\" alt=\"Maltuk e seu manto\" width=\"333\"/>",
         "texts/game_couple_tennis.md": "# CoupleTennis 1999 — Millenium Tournament Arcade Tennis\n\n## Sobre o Jogo\n\n*Espaço reservado para apresentar a proposta, a inspiração retrô e os controles de CoupleTennis 1999.*\n\n## Capturas de Tela\n\n*Adicione prints e imagens do jogo aqui pelo Studio utilizando o botão **+ Imagem**.*\n\n## Jogar Agora\n\n[game:https://coupletennis.pcesar333.workers.dev/ | layout=portrait | title=CoupleTennis 1999 — Millenium Tournament | cta=JOGAR AGORA]\n\n## Bastidores & Notas de Desenvolvimento\n\n*Registre aqui ideias, mecânicas, atualizações do torneio ou curiosidades sobre a produção. Você também pode inserir outros trechos ou demos jogáveis em qualquer ponto do texto usando o botão **+ Jogo** no Studio.*",
         "texts/game_awww2.md": "# AWWW2 — Teatro de Operações HD-2D\n\n> *Status atual: Em desenvolvimento ativo — versão de playtest público ainda não disponível.*\n\n**AWWW2** é um jogo de estratégia em turnos tática em estilo **HD-2D** (Three.js), inspirado em *Advance Wars* e *Fire Emblem*, com foco exclusivo em campanhas Aliadas jogáveis.\n\n<img src=\"images/awww2_monte_castello.webp\" alt=\"Concept de referência — Monte Castello nos Apeninos italianos\" width=\"640\"/>",
-        "texts/game_daati.md": "# Daati e a Travessia do Abismo\n\n> *Status atual: Projeto em fase de conceito e pré-produção.*\n\n<img src=\"images/daati_travessia_abismo.svg\" alt=\"Concept art mística — Daati diante do abismo\" width=\"760\"/>\n\nCardgame roguelite místico com todos os arcanos do Tarot (**3 Arcanos Maiores + 12 Arcanos Menores**), efeitos passivos e ativos em rotação e **Ultimate** em combo com cartas da mesma afinidade."
+        "texts/game_daati.md": "# Daati e a Travessia do Abismo\n\n> *Status atual: Projeto em fase de conceito e pré-produção.*\n\n<img src=\"images/daati_travessia_abismo.svg\" alt=\"Concept art mística — Daati diante do abismo\" width=\"760\"/>\n\nCardgame roguelite místico com todos os arcanos do Tarot (**3 Arcanos Maiores + 12 Arcanos Menores**), efeitos passivos e ativos em rotação e **Ultimate** em combo com cartas da mesma afinidade.",
+        "texts/game_defenda_a_fazenda.md": "# Defenda a Fazenda — Mecha Co-op Base Defense\n\n> *Status atual: Vertical Slice em desenvolvimento ativo (Godot 4.8 — GDScript & Blender PBR). Playtest público ainda não disponível.*\n\n<img src=\"images/defenda_fazenda_key_art.webp\" alt=\"Key Art — Defenda a Fazenda\" width=\"640\"/>\n\nDefesa de base isométrica co-op (1–5 jogadores) com mechas modulares, estética cel-shading industrial-agrícola e ondas de hordas insetídeas.",
+        "texts/game_harmonies_web.md": "# HarmoniesWeb — Adaptação Solo no Navegador\n\n> *Status atual: Versão solo jogável localmente (ES Modules nativos, zero build). Deploy público em Cloudflare Workers planejado.*\n\n<img src=\"images/harmonies_web_midgame.webp\" alt=\"HarmoniesWeb — Partida solo em andamento no tema Board Game Arena (BGA)\" width=\"640\"/>\n\nAdaptação digital 100% client-side do modo solo de *Harmonies*, com drag-and-drop, seeds reproduzíveis, pontuação ao vivo e dois temas visuais intercambiáveis."
     };
 
     // Built-in Default Theme
