@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "updatedAt": "2027-01-01T19:18:08.384Z",
+  "updatedAt": "2027-01-01T19:44:02.886Z",
   "introFile": "texts/intro.md",
   "categories": [
     "Raças & Entidades",
@@ -28,7 +28,7 @@
       "summary": "Apresentação do primeiro contato com um Maltuk e suas canções em vibrações inexplicáveis traduzidas pelas máquinas sencientes zeladoras do Arquivo.",
       "coverImage": "images/maltuk1.webp",
       "file": "texts/01_os_arquivistas.md",
-      "readingTime": 2,
+      "readingTime": 1,
       "createdAt": "2025-01-15",
       "relatedIds": [
         "02-metamorphis"
@@ -52,45 +52,27 @@
       "summary": "Prelúdio do Caos: registros sobre a formação, ascensão e declínio do Conselho Solar da Nova Era e as tensões entre Maltuks e Thyrexianos mecanos.",
       "coverImage": "images/conselho_solar_01.webp",
       "file": "texts/02_metamorphis.md",
-      "readingTime": 2,
+      "readingTime": 1,
       "createdAt": "2025-02-10",
       "relatedIds": [
         "01-os-arquivistas"
       ]
     },
     {
-      "id": "video-ilya-breshov",
-      "title": "Ilya Breshov - dlya nashego zdorov'ya",
-      "slug": "ilya-breshov-dlya-nashego-zdorovya",
-      "type": "video",
-      "status": "published",
-      "category": "Registros Visuais",
-      "saga": "Transmissões Terrestres",
-      "tags": [
-        "Registro Audiovisual",
-        "Ilya Breshov",
-        "Histórico"
-      ],
-      "summary": "Registro audiovisual histórico resgatado dos arquivos terrestres antigos.",
-      "url": "https://youtu.be/VeegmvsqbcQ",
-      "createdAt": "2024-12-05",
-      "relatedIds": []
-    },
-    {
-      "id": "video-common-side-effects-johnny-remember-me",
-      "title": "Common Side Effects - S01E04 - Johnny Remember Me",
-      "slug": "common-side-effects-s01e04-johnny-remember-me",
+      "id": "video-midnight-gospel-ep2-musica-dublada",
+      "title": "The Midnight Gospel - Episódio 2 - Música Dublada",
+      "slug": "the-midnight-gospel-episodio-2-musica-dublada",
       "type": "video",
       "status": "published",
       "category": "Registros Visuais",
       "saga": "Transmissões Musicais",
       "tags": [
-        "Common Side Effects",
-        "Trilha Sonora",
-        "Registro Audiovisual"
+        "The Midnight Gospel",
+        "Música Dublada",
+        "Animação"
       ],
-      "summary": "Trecho musical de Common Side Effects (S01E04 — Johnny Remember Me) arquivado nas transmissões visuais.",
-      "url": "https://youtu.be/znbHZavXucI",
+      "summary": "Trecho musical dublado do Episódio 2 de The Midnight Gospel.",
+      "url": "https://youtu.be/x9IvI0Y31RA",
       "createdAt": "2026-12-21",
       "relatedIds": []
     },
@@ -113,55 +95,39 @@
       "relatedIds": []
     },
     {
-      "id": "video-midnight-gospel-ep2-musica-dublada",
-      "title": "The Midnight Gospel - Episódio 2 - Música Dublada",
-      "slug": "the-midnight-gospel-episodio-2-musica-dublada",
+      "id": "video-common-side-effects-johnny-remember-me",
+      "title": "Common Side Effects - S01E04 - Johnny Remember Me",
+      "slug": "common-side-effects-s01e04-johnny-remember-me",
       "type": "video",
       "status": "published",
       "category": "Registros Visuais",
       "saga": "Transmissões Musicais",
       "tags": [
-        "The Midnight Gospel",
-        "Música Dublada",
-        "Animação"
+        "Common Side Effects",
+        "Trilha Sonora",
+        "Registro Audiovisual"
       ],
-      "summary": "Trecho musical dublado do Episódio 2 de The Midnight Gospel.",
-      "url": "https://youtu.be/x9IvI0Y31RA",
+      "summary": "Trecho musical de Common Side Effects (S01E04 — Johnny Remember Me) arquivado nas transmissões visuais.",
+      "url": "https://youtu.be/znbHZavXucI",
       "createdAt": "2026-12-21",
       "relatedIds": []
     },
     {
-      "id": "game-couple-tennis-1999",
-      "title": "CoupleTennis 1999",
-      "slug": "couple-tennis-1999",
-      "type": "game",
+      "id": "video-ilya-breshov",
+      "title": "Ilya Breshov - dlya nashego zdorov'ya",
+      "slug": "ilya-breshov-dlya-nashego-zdorovya",
+      "type": "video",
       "status": "published",
-      "category": "Arcade & Web Games",
-      "saga": "Millenium Tournament",
+      "category": "Registros Visuais",
+      "saga": "Transmissões Terrestres",
       "tags": [
-        "Arcade",
-        "Tênis",
-        "Web Game",
-        "1999"
+        "Registro Audiovisual",
+        "Ilya Breshov",
+        "Histórico"
       ],
-      "summary": "Millenium Tournament Arcade Tennis — jogo arcade de tênis para navegador. Acesse para jogar, ver capturas e acompanhar notas do desenvolvimento.",
-      "coverImage": "images/couple_tennis_1999.svg",
-      "file": "texts/game_couple_tennis.md",
-      "url": "https://coupletennis.pcesar333.workers.dev/",
-      "embedGame": true,
-      "heavyGame": false,
-      "embedLayout": "portrait",
-      "embedWidth": "",
-      "embedHeight": "",
-      "ctaLabel": "JOGAR AGORA",
-      "gameSpecs": {
-        "platform": "Web / Navegador",
-        "status": "Jogável",
-        "version": "1999 Arcade",
-        "controls": "Teclado / Toque"
-      },
-      "readingTime": 1,
-      "createdAt": "2026-12-21",
+      "summary": "Registro audiovisual histórico resgatado dos arquivos terrestres antigos.",
+      "url": "https://youtu.be/VeegmvsqbcQ",
+      "createdAt": "2024-12-05",
       "relatedIds": []
     },
     {
@@ -195,16 +161,52 @@
         "version": "v1.0 Solo",
         "controls": "Mouse / Drag-and-drop"
       },
-      "readingTime": 2,
+      "readingTime": 1,
       "createdAt": "2026-12-27",
-      "relatedIds": []
+      "relatedIds": [],
+      "isDraft": false
+    },
+    {
+      "id": "game-couple-tennis-1999",
+      "title": "CoupleTennis 1999",
+      "slug": "couple-tennis-1999",
+      "type": "game",
+      "status": "published",
+      "category": "Arcade & Web Games",
+      "saga": "Millenium Tournament",
+      "tags": [
+        "Arcade",
+        "Tênis",
+        "Web Game",
+        "1999"
+      ],
+      "summary": "Millenium Tournament Arcade Tennis — jogo arcade de tênis para navegador. Acesse para jogar, ver capturas e acompanhar notas do desenvolvimento.",
+      "coverImage": "images/couple_tennis_1999.svg",
+      "file": "texts/game_couple_tennis.md",
+      "url": "https://coupletennis.pcesar333.workers.dev/",
+      "embedGame": true,
+      "heavyGame": false,
+      "embedLayout": "portrait",
+      "embedWidth": "",
+      "embedHeight": "",
+      "ctaLabel": "JOGAR AGORA",
+      "gameSpecs": {
+        "platform": "Web / Navegador",
+        "status": "Jogável",
+        "version": "1999 Arcade",
+        "controls": "Teclado / Toque"
+      },
+      "readingTime": 1,
+      "createdAt": "2026-12-21",
+      "relatedIds": [],
+      "isDraft": false
     },
     {
       "id": "game-awww2",
       "title": "AWWW2",
       "slug": "awww2",
       "type": "game",
-      "status": "draft",
+      "status": "published",
       "isDraft": true,
       "category": "Estratégia & Tática",
       "saga": "Teatro de Operações HD-2D",
@@ -276,7 +278,7 @@
       "title": "Defenda a Fazenda",
       "slug": "defenda-a-fazenda",
       "type": "game",
-      "status": "published",
+      "status": "draft",
       "isDraft": true,
       "category": "Base Defense & Co-op",
       "saga": "Mechas Agrícolas",

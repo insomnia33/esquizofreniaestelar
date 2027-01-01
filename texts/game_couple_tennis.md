@@ -2,16 +2,34 @@
 
 ## Sobre o Jogo
 
-*Espaço reservado para apresentar a proposta, a inspiração retrô e os controles de CoupleTennis 1999.*
+Jogabilidade fluída e inspirada nos clássicos do gênero, realize disputas contra a IA ou seus amigos no modo online.
 
-## Capturas de Tela
+Possui compatibilidade com controles (gamepads) e diversos ajustes de configuração para sua preferência.
 
-*Adicione prints e imagens do jogo aqui pelo Studio utilizando o botão **+ Imagem**.*
+Atualizações irão vir com efeitos, melhorias gráficas e o modo torneio.
+
+---
 
 ## Jogar Agora
 
 [game:https://coupletennis.pcesar333.workers.dev/ | layout=portrait | title=CoupleTennis 1999 — Millenium Tournament | cta=JOGAR AGORA]
 
-## Bastidores & Notas de Desenvolvimento
+---
+## Capturas de Tela
+Menu inicial:
+<img src="images/couple-tennis-1999-print-20270101-163743.webp" alt="Captura" width="640"/>
 
-*Registre aqui ideias, mecânicas, atualizações do torneio ou curiosidades sobre a produção. Você também pode inserir outros trechos ou demos jogáveis em qualquer ponto do texto usando o botão **+ Jogo** no Studio.*
+Monitor:
+<img src="images/couple-tennis-1999-print-20270101-163814.webp" alt="Captura" width="640"/>
+
+Mobile:
+
+
+<img src="images/couple-tennis-1999-print-20270101-164038.webp" alt="Captura" width="640"/>
+
+
+
+
+
+
+
