@@ -57,6 +57,54 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Barras de Rolagem Personalizadas (Acompanha os Presets de Tema) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(5, 6, 9, 0.72);
+  border-left: 1px solid var(--border-subtle);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(230, 168, 23, 0.34);
+  background: color-mix(in srgb, var(--accent-primary) 38%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 168, 23, 0.72);
+  background: color-mix(in srgb, var(--accent-primary) 78%, transparent);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--accent-secondary);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: rgba(5, 6, 9, 0.85);
+}
+
+.records-list::-webkit-scrollbar,
+.image-thumbnail-grid::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--accent-primary) 55%, transparent) var(--bg-primary);
+  }
+}
+
 /* Fundo Cósmico */
 #cosmos-canvas {
   position: fixed;
@@ -1053,21 +1101,95 @@ html, body {
 /* Split-Pane: Editor Markdown & Live Preview */
 .split-pane {
   flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  height: calc(100% - 130px);
+  min-height: 0;
+  display: flex;
   overflow: hidden;
+  --editor-pane-pct: 50%;
 }
 
 .pane-column {
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-width: 0;
   overflow: hidden;
 }
 
 .pane-editor {
-  border-right: 1px solid var(--border-subtle);
+  flex: 0 0 var(--editor-pane-pct);
+}
+
+.pane-preview {
+  flex: 1 1 0%;
+}
+
+.split-pane-resizer {
+  position: relative;
+  flex: 0 0 6px;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  background: rgba(6, 8, 12, 0.9);
+  touch-action: none;
+  z-index: 5;
+  transition: background var(--transition-fast);
+}
+
+.split-pane-resizer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: var(--border-subtle);
+  transition: background var(--transition-fast), width var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.split-pane-resizer::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 36px;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.14);
+  transition: background var(--transition-fast), height var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.split-pane-resizer:hover,
+.split-pane-resizer:focus-visible,
+.split-pane-resizer.is-dragging {
+  outline: none;
+  background: rgba(230, 168, 23, 0.12);
+}
+
+.split-pane-resizer:hover::before,
+.split-pane-resizer:focus-visible::before,
+.split-pane-resizer.is-dragging::before {
+  width: 2px;
+  background: var(--accent-primary);
+  box-shadow: 0 0 10px rgba(230, 168, 23, 0.45);
+}
+
+.split-pane-resizer:hover::after,
+.split-pane-resizer:focus-visible::after,
+.split-pane-resizer.is-dragging::after {
+  height: 52px;
+  background: var(--accent-primary);
+  box-shadow: 0 0 8px rgba(230, 168, 23, 0.7);
+}
+
+body.is-resizing-split {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+.split-pane.is-resizing iframe {
+  pointer-events: none !important;
 }
 
 .pane-header {
@@ -1075,12 +1197,14 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   padding: 0 0.85rem;
   background: rgba(6, 8, 12, 0.92);
   border-bottom: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-muted);
+  overflow: hidden;
 }
 
 .pane-title {

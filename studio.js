@@ -2948,6 +2948,107 @@
       });
     }
 
+    // Resizable Split-Pane (Editor vs Preview)
+    var splitPaneEl = document.getElementById('editor-split-pane');
+    var splitResizerEl = document.getElementById('split-pane-resizer');
+    if (splitPaneEl && splitResizerEl) {
+      var SPLIT_STORAGE_KEY = 'ee_studio_split_pct';
+      var MIN_SPLIT_PCT = 20;
+      var MAX_SPLIT_PCT = 88;
+      var MIN_EDITOR_PX = 220;
+      var MIN_PREVIEW_PX = 140;
+      var currentSplitPct = 50;
+
+      function applySplitPct(pct, persist) {
+        var clamped = Math.max(MIN_SPLIT_PCT, Math.min(MAX_SPLIT_PCT, pct));
+        currentSplitPct = Math.round(clamped * 100) / 100;
+        splitPaneEl.style.setProperty('--editor-pane-pct', currentSplitPct + '%');
+        splitResizerEl.setAttribute('aria-valuenow', String(Math.round(currentSplitPct)));
+        if (persist) {
+          try {
+            localStorage.setItem(SPLIT_STORAGE_KEY, String(currentSplitPct));
+          } catch (e) {}
+        }
+      }
+
+      try {
+        var savedSplit = parseFloat(localStorage.getItem(SPLIT_STORAGE_KEY));
+        if (!isNaN(savedSplit) && savedSplit >= MIN_SPLIT_PCT && savedSplit <= MAX_SPLIT_PCT) {
+          applySplitPct(savedSplit, false);
+        }
+      } catch (e) {}
+
+      var isDraggingSplit = false;
+      var activePointerId = null;
+
+      function updateSplitFromClientX(clientX) {
+        var rect = splitPaneEl.getBoundingClientRect();
+        var resizerWidth = splitResizerEl.getBoundingClientRect().width || 6;
+        var availableWidth = rect.width - resizerWidth;
+        if (availableWidth <= 0) return;
+
+        var rawPx = clientX - rect.left - (resizerWidth / 2);
+        var minPx = Math.max(MIN_EDITOR_PX, (MIN_SPLIT_PCT / 100) * availableWidth);
+        var maxPx = Math.min(availableWidth - MIN_PREVIEW_PX, (MAX_SPLIT_PCT / 100) * availableWidth);
+        if (maxPx < minPx) maxPx = minPx;
+
+        var clampedPx = Math.max(minPx, Math.min(maxPx, rawPx));
+        var pct = (clampedPx / rect.width) * 100;
+        applySplitPct(pct, false);
+      }
+
+      function stopSplitDrag() {
+        if (!isDraggingSplit) return;
+        isDraggingSplit = false;
+        activePointerId = null;
+        splitResizerEl.classList.remove('is-dragging');
+        splitPaneEl.classList.remove('is-resizing');
+        document.body.classList.remove('is-resizing-split');
+        applySplitPct(currentSplitPct, true);
+      }
+
+      splitResizerEl.addEventListener('pointerdown', function(e) {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        e.preventDefault();
+        isDraggingSplit = true;
+        activePointerId = e.pointerId;
+        splitResizerEl.classList.add('is-dragging');
+        splitPaneEl.classList.add('is-resizing');
+        document.body.classList.add('is-resizing-split');
+        if (splitResizerEl.setPointerCapture) {
+          try { splitResizerEl.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        updateSplitFromClientX(e.clientX);
+      });
+
+      splitResizerEl.addEventListener('pointermove', function(e) {
+        if (!isDraggingSplit || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+        updateSplitFromClientX(e.clientX);
+      });
+
+      splitResizerEl.addEventListener('pointerup', stopSplitDrag);
+      splitResizerEl.addEventListener('pointercancel', stopSplitDrag);
+      window.addEventListener('blur', stopSplitDrag);
+
+      splitResizerEl.addEventListener('dblclick', function() {
+        applySplitPct(50, true);
+      });
+
+      splitResizerEl.addEventListener('keydown', function(e) {
+        var step = e.shiftKey ? 5 : 2;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          applySplitPct(currentSplitPct - step, true);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          applySplitPct(currentSplitPct + step, true);
+        } else if (e.key === 'Home' || e.key === 'Enter') {
+          e.preventDefault();
+          applySplitPct(50, true);
+        }
+      });
+    }
+
     ['meta-title', 'meta-status', 'meta-is-draft', 'meta-cover', 'meta-summary', 'meta-category', 'meta-saga', 'meta-tags', 'meta-related', 'meta-game-platform', 'meta-game-status-spec', 'meta-game-version', 'meta-game-controls'].forEach(function(fid) {
       var fel = document.getElementById(fid);
       if (fel) {

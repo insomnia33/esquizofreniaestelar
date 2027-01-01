@@ -375,7 +375,7 @@
             </div>
 
             <!-- Split-Pane: Editor Markdown & Live Preview -->
-            <div class="split-pane">
+            <div id="editor-split-pane" class="split-pane">
               <!-- Painel Esquerdo: Markdown Textarea -->
               <div class="pane-column pane-editor">
                 <div class="pane-header">
@@ -388,6 +388,9 @@
                 </div>
                 <textarea id="markdown-input" spellcheck="false" placeholder="# Escreva sua história cósmica aqui..."></textarea>
               </div>
+
+              <!-- Divisor Redimensionável -->
+              <div id="split-pane-resizer" class="split-pane-resizer" role="separator" aria-orientation="vertical" aria-label="Redimensionar editor e preview" aria-valuemin="20" aria-valuemax="88" aria-valuenow="50" tabindex="0" title="Arraste para redimensionar (duplo clique para 50/50)"></div>
 
               <!-- Painel Direito: Live Preview com Alternância Leitura / Card -->
               <div class="pane-column pane-preview">

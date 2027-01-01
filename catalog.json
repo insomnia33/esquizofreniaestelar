@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "updatedAt": "2027-01-01T19:58:08.780Z",
+  "updatedAt": "2027-01-01T23:22:39.761Z",
   "introFile": "texts/intro.md",
   "categories": [
     "Raças & Entidades",
@@ -11,6 +11,23 @@
     "Arcade & Web Games"
   ],
   "items": [
+    {
+      "id": "audio-1798833526728",
+      "title": "Nova Transmissão Sonora",
+      "slug": "nova-transmissao-1798833526728",
+      "type": "audio",
+      "status": "draft",
+      "category": "Transmissões Sonoras",
+      "saga": "Ecos da Quinta Dimensão",
+      "tags": [
+        "Podcast",
+        "Transmissão"
+      ],
+      "summary": "",
+      "url": "",
+      "createdAt": "2027-01-01",
+      "relatedIds": []
+    },
     {
       "id": "text-1798832676550",
       "title": "Origens da vida - Parte I: Humanos",
@@ -28,7 +45,7 @@
       "summary": "Um registro dos viajantes cósmicos que trazem vida aos mundos. Nesse caso veremos como os humanos surgiram.",
       "coverImage": "images/banner-origem-da-especie.webp",
       "file": "texts/novo-texto-1798832676550.md",
-      "readingTime": 3,
+      "readingTime": 6,
       "createdAt": "2027-01-01",
       "relatedIds": [],
       "isDraft": false
