@@ -420,6 +420,17 @@
         ctx: null,
         enabled: true,
         lastHoverTime: 0,
+        lastVariant: { hover: -1, switchTab: -1, openArchive: -1 },
+        _pickVariant: function(channel, count) {
+            if (count <= 1) return 0;
+            var prev = this.lastVariant[channel];
+            var next = Math.floor(Math.random() * count);
+            if (next === prev) {
+                next = (next + 1 + Math.floor(Math.random() * (count - 1))) % count;
+            }
+            this.lastVariant[channel] = next;
+            return next;
+        },
         init: function() {
             var defaultEnabled = !(prefersReducedMotionQuery && prefersReducedMotionQuery.matches);
             try {
@@ -478,57 +489,99 @@
             var ctx = this._ensureContext();
             if (!ctx || ctx.state !== 'running') return;
             var t = ctx.currentTime;
+            var profiles = [
+                { f1: 1260, f2: 1580, dur: 0.030, type: 'sine', gain: 0.018 },
+                { f1: 1440, f2: 1760, dur: 0.026, type: 'sine', gain: 0.016 },
+                { f1: 1120, f2: 1390, dur: 0.032, type: 'triangle', gain: 0.014 },
+                { f1: 1580, f2: 1890, dur: 0.024, type: 'sine', gain: 0.015 }
+            ];
+            var p = profiles[this._pickVariant('hover', profiles.length)];
             var osc = ctx.createOscillator();
             var gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(1320, t);
-            osc.frequency.exponentialRampToValueAtTime(1680, t + 0.028);
+            osc.type = p.type;
+            osc.frequency.setValueAtTime(p.f1, t);
+            osc.frequency.exponentialRampToValueAtTime(p.f2, t + p.dur);
             gain.gain.setValueAtTime(0.0001, t);
-            gain.gain.exponentialRampToValueAtTime(0.022, t + 0.005);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
+            gain.gain.exponentialRampToValueAtTime(p.gain, t + 0.004);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + p.dur + 0.005);
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.start(t);
-            osc.stop(t + 0.035);
+            osc.stop(t + p.dur + 0.01);
         },
         switchTab: function() {
             var ctx = this._ensureContext();
             if (!ctx) return;
             var t = ctx.currentTime;
+            var variants = [
+                // 0: Quinta harmônica clássica (Zion glass chime)
+                { filter: 2200, notes: [{ f: 528, f2: 528, d: 0.13, w: 'sine', g: 0.030, o: 0 }, { f: 792, f2: 792, d: 0.13, w: 'triangle', g: 0.015, o: 0 }] },
+                // 1: Pulso ascendente curto (interface tátil)
+                { filter: 2600, notes: [{ f: 466, f2: 698, d: 0.075, w: 'sine', g: 0.028, o: 0 }, { f: 932, f2: 932, d: 0.08, w: 'triangle', g: 0.012, o: 0.03 }] },
+                // 2: Clique duplo de confirmação (relay)
+                { filter: 2400, notes: [{ f: 587, f2: 587, d: 0.045, w: 'triangle', g: 0.024, o: 0 }, { f: 880, f2: 880, d: 0.085, w: 'sine', g: 0.024, o: 0.042 }] },
+                // 3: Quarta aberta suave (cristalino)
+                { filter: 2000, notes: [{ f: 440, f2: 440, d: 0.12, w: 'sine', g: 0.028, o: 0 }, { f: 587, f2: 587, d: 0.14, w: 'sine', g: 0.018, o: 0.015 }] },
+                // 4: Micro-descida harmônica (switch seco futurista)
+                { filter: 2100, notes: [{ f: 740, f2: 554, d: 0.09, w: 'sine', g: 0.025, o: 0 }, { f: 1110, f2: 830, d: 0.06, w: 'triangle', g: 0.010, o: 0 }] }
+            ];
+            var v = variants[this._pickVariant('switchTab', variants.length)];
             var filter = ctx.createBiquadFilter();
             filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(2200, t);
+            filter.frequency.setValueAtTime(v.filter, t);
             filter.connect(ctx.destination);
-            [528, 792].forEach(function(freq, idx) {
+            v.notes.forEach(function(n) {
                 var osc = ctx.createOscillator();
                 var gain = ctx.createGain();
-                osc.type = idx === 0 ? 'sine' : 'triangle';
-                osc.frequency.setValueAtTime(freq, t);
-                gain.gain.setValueAtTime(0.0001, t);
-                gain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.032 : 0.016, t + 0.012);
-                gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+                osc.type = n.w;
+                osc.frequency.setValueAtTime(n.f, t + n.o);
+                if (n.f2 !== n.f) {
+                    osc.frequency.exponentialRampToValueAtTime(n.f2, t + n.o + n.d);
+                }
+                gain.gain.setValueAtTime(0.0001, t + n.o);
+                gain.gain.exponentialRampToValueAtTime(n.g, t + n.o + 0.010);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + n.o + n.d);
                 osc.connect(gain);
                 gain.connect(filter);
-                osc.start(t);
-                osc.stop(t + 0.14);
+                osc.start(t + n.o);
+                osc.stop(t + n.o + n.d + 0.015);
             });
         },
         openArchive: function() {
             var ctx = this._ensureContext();
             if (!ctx) return;
             var t = ctx.currentTime;
-            var osc = ctx.createOscillator();
-            var gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(440, t);
-            osc.frequency.exponentialRampToValueAtTime(880, t + 0.14);
-            gain.gain.setValueAtTime(0.0001, t);
-            gain.gain.exponentialRampToValueAtTime(0.03, t + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.17);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(t);
-            osc.stop(t + 0.18);
+            var variants = [
+                // 0: Varredura clássica de oitava
+                { filter: 2400, notes: [{ f: 440, f2: 880, d: 0.14, w: 'sine', g: 0.028, o: 0 }] },
+                // 1: Tríade holográfica ascendente
+                { filter: 2600, notes: [{ f: 392, f2: 392, d: 0.12, w: 'sine', g: 0.024, o: 0 }, { f: 587, f2: 587, d: 0.12, w: 'triangle', g: 0.016, o: 0.04 }, { f: 784, f2: 784, d: 0.15, w: 'sine', g: 0.020, o: 0.08 }] },
+                // 2: Decodificação em 2 passos (cyber lock)
+                { filter: 2800, notes: [{ f: 523, f2: 659, d: 0.07, w: 'triangle', g: 0.022, o: 0 }, { f: 659, f2: 1046, d: 0.13, w: 'sine', g: 0.024, o: 0.055 }] },
+                // 3: Ressonância quente em quinta
+                { filter: 1900, notes: [{ f: 330, f2: 494, d: 0.16, w: 'sine', g: 0.026, o: 0 }, { f: 660, f2: 988, d: 0.14, w: 'triangle', g: 0.011, o: 0.02 }] }
+            ];
+            var v = variants[this._pickVariant('openArchive', variants.length)];
+            var filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(v.filter, t);
+            filter.connect(ctx.destination);
+            v.notes.forEach(function(n) {
+                var osc = ctx.createOscillator();
+                var gain = ctx.createGain();
+                osc.type = n.w;
+                osc.frequency.setValueAtTime(n.f, t + n.o);
+                if (n.f2 !== n.f) {
+                    osc.frequency.exponentialRampToValueAtTime(n.f2, t + n.o + n.d);
+                }
+                gain.gain.setValueAtTime(0.0001, t + n.o);
+                gain.gain.exponentialRampToValueAtTime(n.g, t + n.o + 0.014);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + n.o + n.d + 0.02);
+                osc.connect(gain);
+                gain.connect(filter);
+                osc.start(t + n.o);
+                osc.stop(t + n.o + n.d + 0.03);
+            });
         }
     };
 
@@ -1227,10 +1280,11 @@
     /* ------------------------------------------------------------------------
        Carousel Navigation Helpers for Published Text Stories & Games
        ------------------------------------------------------------------------ */
-    function getTextStories() {
+    function getSectionStories(itemType) {
+        var targetType = itemType || (state.activeStory && state.activeStory.type) || 'text';
         return state.catalog.items
             .filter(function(i) {
-                return i.type === 'text' || i.type === 'game';
+                return i.type === targetType;
             })
             .slice()
             .sort(function(a, b) {
@@ -1240,26 +1294,68 @@
             });
     }
 
+    function getTextStories() {
+        return getSectionStories('text');
+    }
+
+    function updateReaderNowReading(story) {
+        var sectorEl = document.getElementById('reader-now-sector');
+        var titleEl = document.getElementById('reader-now-title');
+        var counterEl = document.getElementById('reader-now-counter');
+        var prevBtn = document.getElementById('btn-story-prev-side');
+        var nextBtn = document.getElementById('btn-story-next-side');
+        if (!story) return;
+
+        var list = getSectionStories(story.type);
+        var idx = list.findIndex(function(i) {
+            return i.id === story.id || i.slug === story.slug;
+        });
+
+        var isGame = story.type === 'game';
+        if (sectorEl) sectorEl.textContent = isGame ? 'JOGAR' : 'LER';
+        if (titleEl) {
+            titleEl.textContent = story.title || 'Registro';
+            titleEl.title = story.title || '';
+        }
+        if (counterEl) {
+            counterEl.textContent = (idx !== -1 && list.length > 0) ? ((idx + 1) + ' / ' + list.length) : '';
+        }
+
+        var showArrows = list.length > 1;
+        if (prevBtn) {
+            prevBtn.classList.toggle('hidden', !showArrows);
+            prevBtn.title = isGame ? 'Jogo anterior (Seta Esquerda)' : 'Texto anterior (Seta Esquerda)';
+            prevBtn.setAttribute('aria-label', isGame ? 'Jogo anterior' : 'Texto anterior');
+        }
+        if (nextBtn) {
+            nextBtn.classList.toggle('hidden', !showArrows);
+            nextBtn.title = isGame ? 'Próximo jogo (Seta Direita)' : 'Próximo texto (Seta Direita)';
+            nextBtn.setAttribute('aria-label', isGame ? 'Próximo jogo' : 'Próximo texto');
+        }
+    }
+
     function prevStory() {
-        var textStories = getTextStories();
-        if (textStories.length <= 1 || !state.activeStory) return;
-        var currentIndex = textStories.findIndex(function(i) {
+        if (!state.activeStory) return;
+        var list = getSectionStories(state.activeStory.type);
+        if (list.length <= 1) return;
+        var currentIndex = list.findIndex(function(i) {
             return i.id === state.activeStory.id || i.slug === state.activeStory.slug;
         });
         if (currentIndex === -1) return;
-        var targetIndex = (currentIndex - 1 + textStories.length) % textStories.length;
-        openStory(textStories[targetIndex].slug || textStories[targetIndex].id);
+        var targetIndex = (currentIndex - 1 + list.length) % list.length;
+        openStory(list[targetIndex].slug || list[targetIndex].id);
     }
 
     function nextStory() {
-        var textStories = getTextStories();
-        if (textStories.length <= 1 || !state.activeStory) return;
-        var currentIndex = textStories.findIndex(function(i) {
+        if (!state.activeStory) return;
+        var list = getSectionStories(state.activeStory.type);
+        if (list.length <= 1) return;
+        var currentIndex = list.findIndex(function(i) {
             return i.id === state.activeStory.id || i.slug === state.activeStory.slug;
         });
         if (currentIndex === -1) return;
-        var targetIndex = (currentIndex + 1) % textStories.length;
-        openStory(textStories[targetIndex].slug || textStories[targetIndex].id);
+        var targetIndex = (currentIndex + 1) % list.length;
+        openStory(list[targetIndex].slug || list[targetIndex].id);
     }
 
     function scrollStoryToTop() {
@@ -1626,6 +1722,7 @@
         }
 
         // Show Story Reader Popup Modal (do NOT hide underlying catalog section)
+        updateReaderNowReading(story);
         var readerModal = document.getElementById('story-reader');
         if (readerModal) readerModal.classList.remove('hidden');
         document.body.classList.add('story-modal-open');

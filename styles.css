@@ -2497,10 +2497,92 @@ body.header-compact .main-header {
 }
 
 /* Reading Dialog */
+.reader-now-reading {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    padding: 0.42rem 1rem;
+    margin-bottom: 0.4rem;
+    background: rgba(8, 12, 22, 0.9);
+    border: 1px solid rgba(230, 168, 23, 0.28);
+    border-left: 3px solid var(--accent-primary);
+    border-radius: var(--radius-sm);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    min-width: 0;
+}
+
+.reader-now-sector {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--accent-secondary);
+    padding: 0.12rem 0.4rem;
+    border-radius: 2px;
+    background: rgba(0, 240, 255, 0.1);
+    border: 1px solid rgba(0, 240, 255, 0.28);
+}
+
+.reader-now-title {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.reader-now-counter {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--accent-primary);
+    letter-spacing: 0.08em;
+}
+
+body[data-reading-theme="matrix"] #story-reader .reader-now-reading {
+    background: rgba(3, 12, 7, 0.94);
+    border-color: rgba(0, 255, 136, 0.34);
+    border-left-color: #00ff88;
+}
+
+body[data-reading-theme="amber"] #story-reader .reader-now-reading {
+    background: rgba(15, 9, 3, 0.94);
+    border-color: rgba(230, 168, 23, 0.4);
+    border-left-color: #e6a817;
+}
+
+body[data-reading-theme="light"] #story-reader .reader-now-reading {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    border-left-color: #d97706;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+}
+
+body[data-reading-theme="light"] #story-reader .reader-now-title {
+    color: #0f172a;
+}
+
+body[data-reading-theme="light"] #story-reader .reader-now-sector {
+    color: #0369a1;
+    background: #e0f2fe;
+    border-color: #7dd3fc;
+}
+
+body[data-reading-theme="light"] #story-reader .reader-now-counter {
+    color: #b45309;
+}
+
 .story-popup-dialog {
     position: relative;
     width: 100%;
-    max-height: calc(92vh - 58px);
+    max-height: calc(92vh - 96px);
     overflow-y: auto;
     overflow-x: hidden;
     background: #070b13;
