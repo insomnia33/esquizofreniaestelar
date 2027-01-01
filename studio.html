@@ -137,7 +137,7 @@
             <button class="chip" data-filter="audio" type="button">Ouvir</button>
             <button class="chip" data-filter="video" type="button">Assistir</button>
             <button class="chip" data-filter="game" type="button">Jogar</button>
-            <button class="chip" data-filter="draft" type="button">Rasc.</button>
+            <button class="chip" data-filter="draft" type="button" title="Mostrar apenas posts ocultos do portal">Ocultos</button>
           </div>
 
           <!-- Contador do Acervo -->
@@ -171,9 +171,9 @@
             <div class="editor-title-bar">
               <input type="text" id="meta-title" class="editor-title-input" placeholder="Título da obra ou registro..." aria-label="Título">
               <div class="editor-title-actions">
-                <select id="meta-status" class="editor-status-select" aria-label="Status de publicação">
-                  <option value="published">Publicado</option>
-                  <option value="draft">Rascunho</option>
+                <select id="meta-status" class="editor-status-select" aria-label="Visibilidade no portal">
+                  <option value="published">Visível no portal</option>
+                  <option value="draft">Oculto (Privado)</option>
                 </select>
                 <button id="btn-toggle-editor-details" class="btn btn-cyber btn-small btn-details-toggle" type="button" aria-expanded="false" aria-controls="editor-details-drawer" title="Mostrar ou ocultar capa, resumo, tags e configurações">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -438,10 +438,10 @@
                 </div>
 
                 <div class="form-group col-span-4">
-                  <label for="media-status">Status</label>
+                  <label for="media-status">Visibilidade</label>
                   <select id="media-status">
-                    <option value="published">Publicado</option>
-                    <option value="draft">Rascunho</option>
+                    <option value="published">Visível no portal</option>
+                    <option value="draft">Oculto (Privado)</option>
                   </select>
                 </div>
 

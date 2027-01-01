@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "updatedAt": "2026-12-23T17:25:00Z",
+  "updatedAt": "2027-01-01T19:18:08.384Z",
   "introFile": "texts/intro.md",
   "categories": [
     "Raças & Entidades",
@@ -165,11 +165,46 @@
       "relatedIds": []
     },
     {
+      "id": "game-harmonies-web",
+      "title": "HarmoniesWeb",
+      "slug": "harmonies-web",
+      "type": "game",
+      "status": "published",
+      "category": "Boardgame & Puzzle",
+      "saga": "Adaptações Web",
+      "tags": [
+        "Boardgame",
+        "Solo",
+        "Hexágonos",
+        "ES Modules",
+        "Zero-Build"
+      ],
+      "summary": "Adaptação web 100% client-side do modo solo de Harmonies, com drag-and-drop, seeds reproduzíveis, pontuação ao vivo, glossário integrado e 42 cartas de animais.",
+      "coverImage": "images/harmonies_web_gameplay.webp",
+      "file": "texts/game_harmonies_web.md",
+      "url": "",
+      "embedGame": false,
+      "heavyGame": false,
+      "embedLayout": "wide",
+      "embedWidth": "",
+      "embedHeight": "",
+      "ctaLabel": "EM BREVE NO GITHUB",
+      "gameSpecs": {
+        "platform": "Web / Navegador (ES Modules)",
+        "status": "Em preparo para GitHub",
+        "version": "v1.0 Solo",
+        "controls": "Mouse / Drag-and-drop"
+      },
+      "readingTime": 2,
+      "createdAt": "2026-12-27",
+      "relatedIds": []
+    },
+    {
       "id": "game-awww2",
       "title": "AWWW2",
       "slug": "awww2",
       "type": "game",
-      "status": "published",
+      "status": "draft",
       "isDraft": true,
       "category": "Estratégia & Tática",
       "saga": "Teatro de Operações HD-2D",
@@ -205,7 +240,7 @@
       "title": "Daati e a Travessia do Abismo",
       "slug": "daati-e-a-travessia-do-abismo",
       "type": "game",
-      "status": "published",
+      "status": "draft",
       "isDraft": true,
       "category": "Roguelite & Cardgame",
       "saga": "Projeto Daati",
@@ -272,41 +307,6 @@
       "readingTime": 3,
       "createdAt": "2026-12-27",
       "relatedIds": []
-    },
-    {
-      "id": "game-harmonies-web",
-      "title": "HarmoniesWeb",
-      "slug": "harmonies-web",
-      "type": "game",
-      "status": "published",
-      "category": "Boardgame & Puzzle",
-      "saga": "Adaptações Web",
-      "tags": [
-        "Boardgame",
-        "Solo",
-        "Hexágonos",
-        "ES Modules",
-        "Zero-Build"
-      ],
-      "summary": "Adaptação web 100% client-side do modo solo de Harmonies, com drag-and-drop, seeds reproduzíveis, pontuação ao vivo, glossário integrado e 42 cartas de animais.",
-      "coverImage": "images/harmonies_web_gameplay.webp",
-      "file": "texts/game_harmonies_web.md",
-      "url": "",
-      "embedGame": false,
-      "heavyGame": false,
-      "embedLayout": "wide",
-      "embedWidth": "",
-      "embedHeight": "",
-      "ctaLabel": "EM BREVE NO GITHUB",
-      "gameSpecs": {
-        "platform": "Web / Navegador (ES Modules)",
-        "status": "Em preparo para GitHub",
-        "version": "v1.0 Solo",
-        "controls": "Mouse / Drag-and-drop"
-      },
-      "readingTime": 2,
-      "createdAt": "2026-12-27",
-      "relatedIds": []
     }
   ],
   "notes": [],
@@ -330,4 +330,3 @@
     ]
   }
 }
-

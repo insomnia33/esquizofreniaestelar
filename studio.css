@@ -593,6 +593,56 @@ html, body {
   border: 1px solid rgba(168, 85, 247, 0.4);
 }
 
+.badge-hidden-post {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px dashed rgba(245, 158, 11, 0.5);
+}
+
+.record-item.is-hidden-post {
+  opacity: 0.62;
+  border-left: 2px dashed rgba(245, 158, 11, 0.55);
+}
+
+.record-item.is-hidden-post:hover,
+.record-item.is-hidden-post.active {
+  opacity: 0.96;
+}
+
+.record-item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+
+.btn-item-visibility {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.12rem 0.22rem;
+  border-radius: 2px;
+  transition: var(--transition-fast);
+}
+
+.btn-item-visibility:hover {
+  color: #00f0ff;
+  background: rgba(0, 240, 255, 0.12);
+}
+
+.btn-item-visibility.is-hidden {
+  color: #f59e0b;
+}
+
+.btn-item-visibility.is-hidden:hover {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.18);
+}
+
 .btn-item-delete {
   background: transparent;
   border: none;
@@ -616,7 +666,7 @@ html, body {
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
-  text-overflow ellipsis;
+  text-overflow: ellipsis;
 }
 
 /* Área Principal de Edição Dinâmica */

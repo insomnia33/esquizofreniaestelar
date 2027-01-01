@@ -868,16 +868,22 @@
     }
 
     items.forEach(function(item) {
+      var isHidden = item.status === 'draft';
       var itemEl = document.createElement('div');
-      itemEl.className = 'record-item' + (item.id === state.activeItemId ? ' active' : '');
+      itemEl.className = 'record-item' + (item.id === state.activeItemId ? ' active' : '') + (isHidden ? ' is-hidden-post' : '');
       itemEl.dataset.id = item.id;
 
       var typeBadgeClass = item.type === 'text' ? 'badge-cyan' : (item.type === 'audio' ? 'badge-amber' : (item.type === 'game' ? 'badge-gold' : 'badge-purple'));
       var typeLabel = item.type === 'text' ? 'LER' : (item.type === 'audio' ? 'OUVIR' : (item.type === 'game' ? 'JOGAR' : 'ASSISTIR'));
 
-      var statusBadgeClass = item.status === 'published' ? 'badge-emerald' : 'badge-amber';
-      var statusLabel = item.status === 'published' ? 'PUB' : 'RASC';
+      var statusBadgeClass = isHidden ? 'badge-hidden-post' : 'badge-emerald';
+      var statusLabel = isHidden ? 'OCULTO' : 'PUB';
       var draftFlagHtml = item.isDraft ? '<span class="badge badge-draft-flag" title="Exibe selo RASCUNHO no portal">DRAFT</span>' : '';
+
+      var eyeSvg = isHidden
+        ? '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+        : '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+      var eyeTitle = isHidden ? 'Post oculto — clique para exibir no portal' : 'Ocultar post do portal';
 
       itemEl.innerHTML =
         '<div class="record-item-top">' +
@@ -887,6 +893,7 @@
             draftFlagHtml +
           '</div>' +
           '<div class="record-item-actions">' +
+            '<button class="btn-item-visibility' + (isHidden ? ' is-hidden' : '') + '" data-toggle-vis="' + item.id + '" type="button" title="' + eyeTitle + '" aria-label="' + eyeTitle + '">' + eyeSvg + '</button>' +
             '<button class="btn-item-move" data-move-up="' + item.id + '" type="button" title="Mover para cima">&uarr;</button>' +
             '<button class="btn-item-move" data-move-down="' + item.id + '" type="button" title="Mover para baixo">&darr;</button>' +
             '<button class="btn-item-delete" data-delete-id="' + item.id + '" type="button" title="Excluir item">&times;</button>' +
@@ -895,6 +902,11 @@
         '<div class="record-item-title">' + escapeHtml(item.title || '(Sem título)') + '</div>';
 
       itemEl.addEventListener('click', function(e) {
+        if (e.target.closest('.btn-item-visibility')) {
+          e.stopPropagation();
+          toggleItemVisibility(item.id);
+          return;
+        }
         if (e.target.closest('.btn-item-move')) {
           e.stopPropagation();
           var upBtn = e.target.closest('[data-move-up]');
@@ -911,6 +923,30 @@
 
       listEl.appendChild(itemEl);
     });
+  }
+
+  function toggleItemVisibility(itemId) {
+    var item = state.catalog.items.find(function(i) { return i.id === itemId; });
+    if (!item) return;
+
+    var willHide = item.status !== 'draft';
+    item.status = willHide ? 'draft' : 'published';
+
+    if (state.activeItemId === itemId) {
+      var metaStatusEl = document.getElementById('meta-status');
+      var mediaStatusEl = document.getElementById('media-status');
+      if (metaStatusEl) metaStatusEl.value = item.status;
+      if (mediaStatusEl) mediaStatusEl.value = item.status;
+    }
+
+    markDirty(true);
+    renderSidebarRecordsList();
+    showToast(
+      willHide
+        ? 'Post "' + (item.title || 'Sem título') + '" ocultado — clique em Salvar para aplicar.'
+        : 'Post "' + (item.title || 'Sem título') + '" visível novamente — clique em Salvar para aplicar.',
+      willHide ? 'info' : 'success'
+    );
   }
 
   function moveItemOrder(itemId, delta) {
@@ -2589,7 +2625,16 @@
     var coverFileInput = document.getElementById('input-cover-file');
 
     if (metaTitle) metaTitle.addEventListener('input', updateTextLivePreview);
-    if (metaStatus) metaStatus.addEventListener('change', updateTextLivePreview);
+    if (metaStatus) {
+      metaStatus.addEventListener('change', function() {
+        var activeItem = state.catalog.items.find(function(i) { return i.id === state.activeItemId; });
+        if (activeItem) {
+          activeItem.status = metaStatus.value;
+          renderSidebarRecordsList();
+        }
+        updateTextLivePreview();
+      });
+    }
     if (metaCover) {
       metaCover.addEventListener('change', function() {
         var activeItem = state.catalog.items.find(function(i) { return i.id === state.activeItemId; });
@@ -2859,7 +2904,17 @@
     }
 
     if (mediaTitle) mediaTitle.addEventListener('input', updateMediaLivePreview);
-    if (mediaStatus) mediaStatus.addEventListener('change', updateMediaLivePreview);
+    if (mediaStatus) {
+      mediaStatus.addEventListener('change', function() {
+        var activeItem = state.catalog.items.find(function(i) { return i.id === state.activeItemId; });
+        if (activeItem) {
+          activeItem.status = mediaStatus.value;
+          markDirty(true);
+          renderSidebarRecordsList();
+        }
+        updateMediaLivePreview();
+      });
+    }
     if (mediaSummary) mediaSummary.addEventListener('input', updateMediaLivePreview);
 
     // 10. Aba de Anotações & Voz

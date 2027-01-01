@@ -975,7 +975,14 @@
         var countEl = document.getElementById('visible-count-' + sectionKey);
         if (!grid) return;
 
-        var allItems = state.catalog.items.filter(function(item) { return item.type === itemType; });
+        var allItems = state.catalog.items
+            .filter(function(item) { return item.type === itemType; })
+            .slice()
+            .sort(function(a, b) {
+                var aDraft = a && a.isDraft ? 1 : 0;
+                var bDraft = b && b.isDraft ? 1 : 0;
+                return aDraft - bDraft;
+            });
         if (allItems.length === 0) {
             if (filterContainer) filterContainer.innerHTML = '';
             if (countEl) countEl.textContent = '0 visíveis';
@@ -1221,9 +1228,16 @@
        Carousel Navigation Helpers for Published Text Stories & Games
        ------------------------------------------------------------------------ */
     function getTextStories() {
-        return state.catalog.items.filter(function(i) {
-            return i.type === 'text' || i.type === 'game';
-        });
+        return state.catalog.items
+            .filter(function(i) {
+                return i.type === 'text' || i.type === 'game';
+            })
+            .slice()
+            .sort(function(a, b) {
+                var aDraft = a && a.isDraft ? 1 : 0;
+                var bDraft = b && b.isDraft ? 1 : 0;
+                return aDraft - bDraft;
+            });
     }
 
     function prevStory() {
