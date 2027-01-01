@@ -2471,11 +2471,6 @@
         panel.classList.remove('active');
       }
     });
-
-    var sidebarToggleBtn = document.getElementById('btn-toggle-sidebar');
-    if (sidebarToggleBtn) {
-      sidebarToggleBtn.classList.toggle('is-hidden-tab', tabId !== 'content');
-    }
   }
 
   function escapeHtml(str) {
@@ -2710,17 +2705,14 @@
 
     // Progressive Disclosure Toggle for Left Sidebar (Focus Mode)
     var btnToggleSidebar = document.getElementById('btn-toggle-sidebar');
-    var btnSidebarLabel = document.getElementById('btn-sidebar-label');
     var contentWorkspace = document.querySelector('.content-workspace');
     function setSidebarCollapsed(collapsed) {
       if (!contentWorkspace) return;
       contentWorkspace.classList.toggle('sidebar-collapsed', !!collapsed);
       if (btnToggleSidebar) {
         btnToggleSidebar.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        btnToggleSidebar.setAttribute('title', collapsed ? 'Mostrar menu lateral (Ctrl+B)' : 'Ocultar menu lateral (Ctrl+B)');
         btnToggleSidebar.classList.toggle('is-collapsed', !!collapsed);
-      }
-      if (btnSidebarLabel) {
-        btnSidebarLabel.textContent = collapsed ? 'Mostrar Menu' : 'Ocultar Menu';
       }
       try {
         localStorage.setItem('ee_studio_sidebar_collapsed', collapsed ? '1' : '0');

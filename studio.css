@@ -368,22 +368,41 @@ html, body {
   pointer-events: none;
 }
 
-.btn-sidebar-toggle {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  white-space: nowrap;
+.btn-sidebar-rail {
+  flex-shrink: 0;
+  width: 18px;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 14px;
+  background: rgba(11, 14, 22, 0.72);
+  border: none;
+  border-right: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
-.btn-sidebar-toggle.is-collapsed {
-  border-color: var(--accent-primary);
+.btn-sidebar-rail:hover {
+  background: rgba(230, 168, 23, 0.12);
+  color: var(--accent-primary);
+  border-right-color: rgba(230, 168, 23, 0.45);
+}
+
+.btn-sidebar-rail .rail-icon {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.2s ease;
+}
+
+.btn-sidebar-rail.is-collapsed {
+  border-right-color: rgba(230, 168, 23, 0.35);
   color: var(--accent-primary);
 }
 
-.btn-sidebar-toggle.is-hidden-tab {
-  visibility: hidden;
-  pointer-events: none;
+.btn-sidebar-rail.is-collapsed .rail-icon {
+  transform: rotate(180deg);
 }
 
 .sidebar-creation-group {
