@@ -987,11 +987,11 @@
                 h1.parentNode.replaceChild(h2, h1);
             }
 
-            // Mount clear TTS control with label + equalizer inside the console header slot
+            // Mount recorded voice narration player inside the console header slot
             if (ttsSlot) {
                 ttsSlot.innerHTML =
-                    '<div class="intro-tts-controls" role="group" aria-label="Narração por voz da introdução">' +
-                        '<button id="btn-intro-tts-toggle" class="intro-tts-btn tts-btn" type="button" onclick="toggleIntroTTS()" aria-pressed="false" aria-label="Ouvir apresentação (narração por voz)" title="Ouvir apresentação">' +
+                    '<div class="intro-tts-controls" role="group" aria-label="Narração gravada da introdução">' +
+                        '<button id="btn-intro-tts-toggle" class="intro-tts-btn tts-btn" type="button" onclick="toggleIntroTTS()" aria-pressed="false" aria-label="Ouvir apresentação (áudio gravado pelo autor)" title="Ouvir narração gravada">' +
                             '<svg id="intro-tts-icon-play" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
                                 '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
                                 '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
@@ -1003,7 +1003,8 @@
                             '<span class="tts-eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>' +
                             '<span id="intro-tts-label">OUVIR</span>' +
                         '</button>' +
-                        '<button id="btn-intro-tts-stop" class="reader-icon-btn tts-stop-btn hidden" type="button" onclick="stopStoryTTS()" aria-label="Parar narração" title="Parar narração">' +
+                        '<span id="intro-audio-time" class="intro-audio-time hidden" aria-live="off">0:00</span>' +
+                        '<button id="btn-intro-tts-stop" class="reader-icon-btn tts-stop-btn hidden" type="button" onclick="stopStoryTTS()" aria-label="Parar áudio" title="Parar áudio">' +
                             '<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true">' +
                                 '<rect x="5" y="5" width="14" height="14" rx="1"></rect>' +
                             '</svg>' +
@@ -2463,19 +2464,75 @@
         }
     }
 
+    var introAudioEl = null;
+    var INTRO_AUDIO_SRC = 'audio/intro_narracao.mp3';
+
+    function formatAudioClock(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        var m = Math.floor(sec / 60);
+        var s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function ensureIntroAudio() {
+        if (introAudioEl) return introAudioEl;
+        introAudioEl = new Audio(INTRO_AUDIO_SRC);
+        introAudioEl.preload = 'metadata';
+        introAudioEl.addEventListener('timeupdate', updateIntroAudioTimeUI);
+        introAudioEl.addEventListener('loadedmetadata', updateIntroAudioTimeUI);
+        introAudioEl.addEventListener('ended', function() {
+            stopIntroAudio();
+            updateTTSUI();
+        });
+        introAudioEl.addEventListener('error', function() {
+            stopIntroAudio();
+            updateTTSUI();
+        });
+        return introAudioEl;
+    }
+
+    function updateIntroAudioTimeUI() {
+        var timeEl = document.getElementById('intro-audio-time');
+        if (!timeEl || !introAudioEl) return;
+        var cur = formatAudioClock(introAudioEl.currentTime);
+        var dur = isFinite(introAudioEl.duration) && introAudioEl.duration > 0 ? ' / ' + formatAudioClock(introAudioEl.duration) : '';
+        timeEl.textContent = cur + dur;
+    }
+
+    function stopIntroAudio() {
+        if (introAudioEl) {
+            introAudioEl.pause();
+            try { introAudioEl.currentTime = 0; } catch (e) {}
+        }
+        if (ttsState.source === 'intro') {
+            ttsState.source = null;
+            ttsState.isSpeaking = false;
+            ttsState.isPaused = false;
+        }
+    }
+
     function updateTTSUI() {
         updateSingleTTSUI('', ttsState.source === 'story');
-        updateSingleTTSUI('btn-intro', ttsState.source === 'intro');
-        // Note: intro icons use 'intro-tts-icon-play', 'intro-tts-icon-pause', 'intro-tts-rate-select'
         var iActive = ttsState.source === 'intro';
         var iPlaying = iActive && ttsState.isSpeaking && !ttsState.isPaused;
         var iVisible = iActive && (ttsState.isSpeaking || ttsState.isPaused);
+        var iBtn = document.getElementById('btn-intro-tts-toggle');
         var iPlayIcon = document.getElementById('intro-tts-icon-play');
         var iPauseIcon = document.getElementById('intro-tts-icon-pause');
+        var iStopBtn = document.getElementById('btn-intro-tts-stop');
         var iRate = document.getElementById('intro-tts-rate-select');
         var iLabel = document.getElementById('intro-tts-label');
+        var iTime = document.getElementById('intro-audio-time');
+        if (iBtn) {
+            iBtn.classList.toggle('is-speaking', iPlaying);
+            iBtn.classList.toggle('is-paused', iActive && ttsState.isPaused);
+            iBtn.setAttribute('aria-pressed', iPlaying ? 'true' : 'false');
+            iBtn.title = iPlaying ? 'Pausar áudio' : (iVisible ? 'Retomar áudio' : 'Ouvir apresentação (áudio gravado)');
+        }
         if (iPlayIcon) iPlayIcon.classList.toggle('hidden', iPlaying);
         if (iPauseIcon) iPauseIcon.classList.toggle('hidden', !iPlaying);
+        if (iStopBtn) iStopBtn.classList.toggle('hidden', !iVisible);
+        if (iTime) iTime.classList.toggle('hidden', !iVisible);
         if (iLabel) iLabel.textContent = iPlaying ? 'PAUSAR' : (iVisible ? 'RETOMAR' : 'OUVIR');
         if (iRate) {
             iRate.classList.toggle('hidden', !iVisible);
@@ -2533,6 +2590,7 @@
         var text = extractReadableTextFromElement(elementId);
         if (!text) return;
 
+        stopIntroAudio();
         window.speechSynthesis.cancel();
         ttsState.source = source;
         ttsState.chunks = splitTextIntoTTSChunks(text);
@@ -2548,10 +2606,49 @@
     }
 
     function toggleIntroTTS() {
-        toggleTTSForSource('intro', 'intro-markdown');
+        var audio = ensureIntroAudio();
+
+        if (ttsState.source === 'intro' && ttsState.isSpeaking && !ttsState.isPaused) {
+            audio.pause();
+            ttsState.isPaused = true;
+            updateTTSUI();
+            return;
+        }
+
+        if (ttsState.source === 'intro' && ttsState.isSpeaking && ttsState.isPaused) {
+            ttsState.isPaused = false;
+            audio.playbackRate = ttsState.rate;
+            audio.play().catch(function() {
+                stopIntroAudio();
+                updateTTSUI();
+            });
+            updateTTSUI();
+            return;
+        }
+
+        // Stop any active story speech synthesis first
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+        ttsState.source = 'intro';
+        ttsState.chunks = [];
+        ttsState.chunkIndex = 0;
+        ttsState.isSpeaking = true;
+        ttsState.isPaused = false;
+        audio.playbackRate = ttsState.rate;
+        if (window.MultiverseOS && typeof window.MultiverseOS.onMediaPlaybackStart === 'function') {
+            window.MultiverseOS.onMediaPlaybackStart('audio');
+        }
+        updateIntroAudioTimeUI();
+        updateTTSUI();
+        audio.play().catch(function() {
+            stopIntroAudio();
+            updateTTSUI();
+        });
     }
 
     function stopStoryTTS() {
+        stopIntroAudio();
         ttsState.source = null;
         ttsState.isSpeaking = false;
         ttsState.isPaused = false;
@@ -2567,7 +2664,10 @@
         var parsed = parseFloat(rateVal);
         if (!isNaN(parsed) && parsed > 0) {
             ttsState.rate = parsed;
-            if (ttsState.isSpeaking && !ttsState.isPaused) {
+            if (introAudioEl) {
+                introAudioEl.playbackRate = parsed;
+            }
+            if (ttsState.source === 'story' && ttsState.isSpeaking && !ttsState.isPaused) {
                 var savedIdx = ttsState.chunkIndex;
                 var savedChunks = ttsState.chunks.slice();
                 window.speechSynthesis.cancel();
