@@ -419,6 +419,7 @@
 
   var state = {
     dirHandle: null,
+    savedDirHandle: null,
     catalog: JSON.parse(JSON.stringify(DEFAULT_CATALOG)),
     theme: JSON.parse(JSON.stringify(DEFAULT_THEME)),
     markdownFiles: Object.assign({}, DEFAULT_TEXT_FILES),
@@ -471,6 +472,7 @@
     initThemeFromConfig();
     bindEvents();
     loadLocalBackupOrFetch();
+    tryRestoreSavedDirectoryHandle();
   });
 
   function initShowdown() {
@@ -565,27 +567,68 @@
   }
 
   // =========================================================================
-  // FILE SYSTEM ACCESS API
+  // FILE SYSTEM ACCESS API + PERSISTÊNCIA DO HANDLE VIA INDEXEDDB
   // =========================================================================
 
-  async function connectProjectDirectory() {
-    if (!('showDirectoryPicker' in window)) {
-      showToast('Navegador sem suporte à File System Access API. Cache local ativo!', 'warning');
-      return;
-    }
+  var HANDLE_DB_NAME = 'ee_studio_handles';
+  var HANDLE_STORE_NAME = 'handles';
+  var HANDLE_KEY = 'projectDir';
 
-    try {
-      var dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-      var opts = { mode: 'readwrite' };
-      if ((await dirHandle.queryPermission(opts)) !== 'granted') {
-        if ((await dirHandle.requestPermission(opts)) !== 'granted') {
-          showToast('Permissão de gravação negada para a pasta.', 'error');
-          return;
-        }
+  function openHandleDB() {
+    return new Promise(function(resolve, reject) {
+      if (!('indexedDB' in window)) {
+        reject(new Error('IndexedDB indisponível'));
+        return;
       }
+      var req = indexedDB.open(HANDLE_DB_NAME, 1);
+      req.onupgradeneeded = function(e) {
+        var db = e.target.result;
+        if (!db.objectStoreNames.contains(HANDLE_STORE_NAME)) {
+          db.createObjectStore(HANDLE_STORE_NAME);
+        }
+      };
+      req.onsuccess = function(e) { resolve(e.target.result); };
+      req.onerror = function() { reject(req.error); };
+    });
+  }
 
-      state.dirHandle = dirHandle;
+  async function saveDirHandleToDB(handle) {
+    try {
+      var db = await openHandleDB();
+      await new Promise(function(resolve, reject) {
+        var tx = db.transaction(HANDLE_STORE_NAME, 'readwrite');
+        tx.objectStore(HANDLE_STORE_NAME).put(handle, HANDLE_KEY);
+        tx.oncomplete = resolve;
+        tx.onerror = function() { reject(tx.error); };
+      });
+      db.close();
+    } catch (e) {
+      console.warn('Não foi possível salvar o handle da pasta no IndexedDB:', e);
+    }
+  }
 
+  async function loadDirHandleFromDB() {
+    try {
+      var db = await openHandleDB();
+      var handle = await new Promise(function(resolve, reject) {
+        var tx = db.transaction(HANDLE_STORE_NAME, 'readonly');
+        var req = tx.objectStore(HANDLE_STORE_NAME).get(HANDLE_KEY);
+        req.onsuccess = function() { resolve(req.result || null); };
+        req.onerror = function() { reject(req.error); };
+      });
+      db.close();
+      return handle;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function hydrateFromDirectoryHandle(dirHandle, skipOverwriteIfDirty) {
+    state.dirHandle = dirHandle;
+    state.savedDirHandle = dirHandle;
+
+    var shouldReadData = !(skipOverwriteIfDirty && state.hasUnsavedChanges);
+    if (shouldReadData) {
       // 1. Ler catalog.json se existir
       try {
         var catFileHandle = await dirHandle.getFileHandle('catalog.json');
@@ -619,32 +662,86 @@
       } catch (e) {
         console.log('texts/ lido');
       }
+    }
 
-      // 4. Listar imagens em images/
-      try {
-        var imagesDir = await dirHandle.getDirectoryHandle('images');
-        var foundImages = [];
-        for await (var imgEntry of imagesDir.values()) {
-          if (imgEntry.kind === 'file' && /\.(png|jpe?g|webp|gif|svg)$/i.test(imgEntry.name)) {
-            var imgFile = await imgEntry.getFile();
-            var objUrl = URL.createObjectURL(imgFile);
-            foundImages.push({
-              name: imgEntry.name,
-              path: 'images/' + imgEntry.name,
-              url: objUrl
-            });
+    // 4. Listar imagens em images/
+    try {
+      var imagesDir = await dirHandle.getDirectoryHandle('images');
+      var foundImages = [];
+      for await (var imgEntry of imagesDir.values()) {
+        if (imgEntry.kind === 'file' && /\.(png|jpe?g|webp|gif|svg)$/i.test(imgEntry.name)) {
+          var imgFile = await imgEntry.getFile();
+          var objUrl = URL.createObjectURL(imgFile);
+          foundImages.push({
+            name: imgEntry.name,
+            path: 'images/' + imgEntry.name,
+            url: objUrl
+          });
+        }
+      }
+      if (foundImages.length > 0) {
+        state.images = foundImages;
+      }
+    } catch (e) {
+      console.log('images/ lido');
+    }
+
+    updateConnectionStatus(true, dirHandle.name);
+    applyTheme(state.theme);
+    renderAll();
+  }
+
+  async function tryRestoreSavedDirectoryHandle() {
+    if (!('showDirectoryPicker' in window)) return;
+    var saved = await loadDirHandleFromDB();
+    if (!saved) return;
+
+    state.savedDirHandle = saved;
+    try {
+      var perm = await saved.queryPermission({ mode: 'readwrite' });
+      if (perm === 'granted') {
+        await hydrateFromDirectoryHandle(saved, true);
+        showToast('Pasta reconectada automaticamente: ' + saved.name.toUpperCase(), 'success');
+      } else {
+        updateConnectionStatus(false, saved.name);
+      }
+    } catch (e) {
+      console.warn('Falha ao checar permissão da pasta salva:', e);
+    }
+  }
+
+  async function connectProjectDirectory(evt) {
+    if (!('showDirectoryPicker' in window)) {
+      showToast('Navegador sem suporte à File System Access API. Cache local ativo!', 'warning');
+      return;
+    }
+
+    var forceNewPicker = (evt && evt.shiftKey) || !!state.dirHandle;
+    try {
+      var dirHandle = null;
+      var opts = { mode: 'readwrite' };
+
+      // Se já temos a pasta salva no IndexedDB (e não pediu troca com Shift+Clique), apenas pede permissão sem abrir o explorador!
+      if (!forceNewPicker && state.savedDirHandle) {
+        var reqPerm = await state.savedDirHandle.requestPermission(opts);
+        if (reqPerm === 'granted') {
+          dirHandle = state.savedDirHandle;
+        } else {
+          showToast('Permissão negada para a pasta salva.', 'error');
+          return;
+        }
+      } else {
+        dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        if ((await dirHandle.queryPermission(opts)) !== 'granted') {
+          if ((await dirHandle.requestPermission(opts)) !== 'granted') {
+            showToast('Permissão de gravação negada para a pasta.', 'error');
+            return;
           }
         }
-        if (foundImages.length > 0) {
-          state.images = foundImages;
-        }
-      } catch (e) {
-        console.log('images/ lido');
       }
 
-      updateConnectionStatus(true, dirHandle.name);
-      applyTheme(state.theme);
-      renderAll();
+      await saveDirHandleToDB(dirHandle);
+      await hydrateFromDirectoryHandle(dirHandle, !forceNewPicker && state.hasUnsavedChanges);
       showToast('Pasta conectada: ' + dirHandle.name.toUpperCase(), 'success');
 
     } catch (err) {
@@ -658,13 +755,25 @@
   function updateConnectionStatus(isConnected, folderName) {
     var indicator = document.getElementById('connection-indicator');
     var label = document.getElementById('connection-status-text');
+    var btnLabel = document.getElementById('btn-connect-dir-label');
+    var btn = document.getElementById('btn-connect-dir');
 
     if (isConnected) {
       indicator.className = 'status-dot mode-fs';
       label.textContent = 'Pasta Conectada: ' + (folderName || 'esquizofreniaestelar');
+      if (btnLabel) btnLabel.textContent = 'Trocar Pasta';
+      if (btn) btn.title = 'Pasta conectada (' + (folderName || 'esquizofreniaestelar') + '). Clique para escolher outra pasta.';
+    } else if (state.savedDirHandle) {
+      var savedName = folderName || state.savedDirHandle.name || 'esquizofreniaestelar';
+      indicator.className = 'status-dot mode-local';
+      label.textContent = 'Pasta Salva: ' + savedName + ' (clique p/ liberar)';
+      if (btnLabel) btnLabel.textContent = 'Reconectar Pasta';
+      if (btn) btn.title = 'Reautorizar acesso direto à pasta ' + savedName + ' sem precisar navegar (Shift+Clique para escolher outra pasta).';
     } else {
       indicator.className = 'status-dot mode-local';
       label.textContent = 'Cache Local';
+      if (btnLabel) btnLabel.textContent = 'Conectar Pasta';
+      if (btn) btn.title = 'Conectar pasta esquizofreniaestelar no disco (Shift+Clique para trocar de pasta)';
     }
   }
 
@@ -686,6 +795,19 @@
       }));
     } catch (e) {
       console.warn('Erro ao salvar no localStorage:', e);
+    }
+
+    // 1.5. Se ainda não estiver conectada nesta aba mas houver pasta salva no IndexedDB, pedir permissão direto (sem abrir o explorador)
+    if (!state.dirHandle && state.savedDirHandle && 'showDirectoryPicker' in window) {
+      try {
+        var reqPerm = await state.savedDirHandle.requestPermission({ mode: 'readwrite' });
+        if (reqPerm === 'granted') {
+          state.dirHandle = state.savedDirHandle;
+          updateConnectionStatus(true, state.dirHandle.name);
+        }
+      } catch (permErr) {
+        console.warn('Não foi possível reautorizar a pasta salva:', permErr);
+      }
     }
 
     // 2. Se houver pasta conectada via File System Access API, gravar no disco
