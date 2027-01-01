@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "updatedAt": "2027-01-01T23:22:39.761Z",
+  "updatedAt": "2027-01-01T23:51:00.285Z",
   "introFile": "texts/intro.md",
   "categories": [
     "Raças & Entidades",
@@ -11,6 +11,23 @@
     "Arcade & Web Games"
   ],
   "items": [
+    {
+      "id": "audio-1798847391949",
+      "title": "Os Arquivos do Multiverso",
+      "slug": "nova-transmissao-1798847391949",
+      "type": "audio",
+      "status": "published",
+      "category": "Transmissões Sonoras",
+      "saga": "Ecos da Quinta Dimensão",
+      "tags": [
+        "Podcast",
+        "Transmissão"
+      ],
+      "summary": "Leitura do texto introdutório.",
+      "url": "https://open.spotify.com/episode/04e3PUYKWXCj9qYGzitKJn",
+      "createdAt": "2027-01-01",
+      "relatedIds": []
+    },
     {
       "id": "audio-1798833526728",
       "title": "Nova Transmissão Sonora",
