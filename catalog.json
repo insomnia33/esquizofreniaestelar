@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "updatedAt": "2027-01-01T19:44:02.886Z",
+  "updatedAt": "2027-01-01T19:50:23.982Z",
   "introFile": "texts/intro.md",
   "categories": [
     "Raças & Entidades",
@@ -11,6 +11,28 @@
     "Arcade & Web Games"
   ],
   "items": [
+    {
+      "id": "text-1798832676550",
+      "title": "Origens da vida - Parte I: Humanos",
+      "slug": "novo-texto-1798832676550",
+      "type": "text",
+      "status": "published",
+      "category": "Crônicas & Sagas",
+      "saga": "Deuses criadores",
+      "tags": [
+        "YHWH",
+        "Gaia",
+        "Pan",
+        "Nebulosa do Coração"
+      ],
+      "summary": "",
+      "coverImage": "images/banner-origem-da-especie.webp",
+      "file": "texts/novo-texto-1798832676550.md",
+      "readingTime": 3,
+      "createdAt": "2027-01-01",
+      "relatedIds": [],
+      "isDraft": false
+    },
     {
       "id": "01-os-arquivistas",
       "title": "Os Arquivistas",
