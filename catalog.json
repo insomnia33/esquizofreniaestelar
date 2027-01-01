@@ -17,6 +17,7 @@
       "slug": "os-arquivistas",
       "type": "text",
       "status": "published",
+      "isDraft": true,
       "category": "Raças & Entidades",
       "saga": "Cérebro de Matriosca",
       "tags": [
@@ -39,6 +40,7 @@
       "slug": "a-saga-metamorphis",
       "type": "text",
       "status": "published",
+      "isDraft": true,
       "category": "Crônicas & Sagas",
       "saga": "Conselho Solar da Nova Era",
       "tags": [
@@ -168,6 +170,7 @@
       "slug": "awww2",
       "type": "game",
       "status": "published",
+      "isDraft": true,
       "category": "Estratégia & Tática",
       "saga": "Teatro de Operações HD-2D",
       "tags": [
@@ -203,6 +206,7 @@
       "slug": "daati-e-a-travessia-do-abismo",
       "type": "game",
       "status": "published",
+      "isDraft": true,
       "category": "Roguelite & Cardgame",
       "saga": "Projeto Daati",
       "tags": [
@@ -238,6 +242,7 @@
       "slug": "defenda-a-fazenda",
       "type": "game",
       "status": "published",
+      "isDraft": true,
       "category": "Base Defense & Co-op",
       "saga": "Mechas Agrícolas",
       "tags": [

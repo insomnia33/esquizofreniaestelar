@@ -39,6 +39,7 @@
         "slug": "os-arquivistas",
         "type": "text",
         "status": "published",
+        "isDraft": true,
         "category": "Raças & Entidades",
         "saga": "Cérebro de Matriosca",
         "tags": ["Maltuks", "Quinta Dimensão", "Máquinas Sencientes"],
@@ -55,6 +56,7 @@
         "slug": "a-saga-metamorphis",
         "type": "text",
         "status": "published",
+        "isDraft": true,
         "category": "Crônicas & Sagas",
         "saga": "Conselho Solar da Nova Era",
         "tags": ["Conselho Solar", "Maltuks", "Thyrexianos", "Prelúdio do Caos"],
@@ -156,6 +158,7 @@
         "slug": "awww2",
         "type": "game",
         "status": "published",
+        "isDraft": true,
         "category": "Estratégia & Tática",
         "saga": "Teatro de Operações HD-2D",
         "tags": ["Tático", "WW2", "FEB", "HD-2D", "Three.js"],
@@ -185,6 +188,7 @@
         "slug": "daati-e-a-travessia-do-abismo",
         "type": "game",
         "status": "published",
+        "isDraft": true,
         "category": "Roguelite & Cardgame",
         "saga": "Projeto Daati",
         "tags": ["Tarot", "Deckbuilder", "Roguelite", "Místico", "Concept Art"],
@@ -214,6 +218,7 @@
         "slug": "defenda-a-fazenda",
         "type": "game",
         "status": "published",
+        "isDraft": true,
         "category": "Base Defense & Co-op",
         "saga": "Mechas Agrícolas",
         "tags": ["Co-op", "Base Defense", "Mechas", "Godot", "Blender", "Concept Art"],
@@ -872,12 +877,14 @@
 
       var statusBadgeClass = item.status === 'published' ? 'badge-emerald' : 'badge-amber';
       var statusLabel = item.status === 'published' ? 'PUB' : 'RASC';
+      var draftFlagHtml = item.isDraft ? '<span class="badge badge-draft-flag" title="Exibe selo RASCUNHO no portal">DRAFT</span>' : '';
 
       itemEl.innerHTML =
         '<div class="record-item-top">' +
           '<div class="record-item-badges">' +
             '<span class="badge ' + typeBadgeClass + '">' + typeLabel + '</span>' +
             '<span class="badge ' + statusBadgeClass + '">' + statusLabel + '</span>' +
+            draftFlagHtml +
           '</div>' +
           '<div class="record-item-actions">' +
             '<button class="btn-item-move" data-move-up="' + item.id + '" type="button" title="Mover para cima">&uarr;</button>' +
@@ -1099,6 +1106,11 @@
         if (relIn) relIn.value = Array.isArray(item.relatedIds) ? item.relatedIds.join(', ') : '';
       }
     }
+    var draftCheckbox = document.getElementById('meta-is-draft');
+    if (draftCheckbox) {
+      draftCheckbox.checked = !isIntro && !!item.isDraft;
+      draftCheckbox.disabled = isIntro;
+    }
 
     var gameMetaRow = document.getElementById('game-meta-row');
     if (gameMetaRow) {
@@ -1213,6 +1225,10 @@
       }
       if (relIn) {
         item.relatedIds = relIn.value.split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+      }
+      var draftCheckbox = document.getElementById('meta-is-draft');
+      if (draftCheckbox) {
+        item.isDraft = !!draftCheckbox.checked;
       }
 
       if (item.type === 'game') {
@@ -1340,12 +1356,17 @@
         return '<span class="card-tag">#' + escapeHtml(t) + '</span>';
       }).join('');
 
+      var draftCheckboxEl = document.getElementById('meta-is-draft');
+      var previewIsDraft = !isIntroItem && (draftCheckboxEl ? !!draftCheckboxEl.checked : !!item.isDraft);
+      var previewDraftPill = previewIsDraft ? '<span class="meta-pill draft-pill">RASCUNHO</span>' : '';
+
       container.innerHTML =
         '<div style="max-width: 380px; margin: 0 auto;">' +
           '<article class="cyber-card">' +
             coverHtml +
             '<div class="card-body">' +
               '<div class="card-meta-row">' +
+                previewDraftPill +
                 '<span class="meta-pill category-pill">' + escapeHtml(item.category || 'Crônicas & Sagas') + '</span>' +
                 '<span class="meta-pill time-pill">~' + readingTime + ' MIN LEITURA</span>' +
               '</div>' +
@@ -1441,16 +1462,25 @@
           '</div>';
       }
 
+      var rDraftCheckboxEl = document.getElementById('meta-is-draft');
+      var rIsDraft = !isIntroItem && (rDraftCheckboxEl ? !!rDraftCheckboxEl.checked : !!item.isDraft);
+      var rDraftPill = rIsDraft ? '<span class="meta-pill draft-pill">RASCUNHO</span>' : '';
+      var rDraftBanner = rIsDraft
+        ? '<div style="margin:0.6rem 0 1rem 0;padding:0.5rem 0.75rem;border:1px dashed rgba(245,158,11,0.55);border-left:3px solid #f59e0b;background:rgba(245,158,11,0.08);border-radius:4px;font-family:var(--font-mono);font-size:0.72rem;color:#fde68a;">RASCUNHO — Este material ainda está em elaboração e pode receber alterações.</div>'
+        : '';
+
       container.innerHTML =
         '<div class="preview-reader-card">' +
           coverReaderHtml +
           '<div class="preview-reader-header">' +
             '<div class="card-meta-row">' +
+              rDraftPill +
               '<span class="meta-pill category-pill">' + escapeHtml(item.category || (isGame ? 'Arcade & Web Games' : 'Crônicas & Sagas')) + '</span>' +
               '<span class="meta-pill time-pill">~' + readingTime + ' MIN LEITURA</span>' +
             '</div>' +
             '<h1 class="preview-reader-title">' + escapeHtml(title) + '</h1>' +
           '</div>' +
+          rDraftBanner +
           gameActionPreview +
           '<article class="markdown-content">' + htmlContent + '</article>' +
         '</div>';
@@ -2751,13 +2781,22 @@
       });
     }
 
-    ['meta-title', 'meta-status', 'meta-cover', 'meta-summary', 'meta-category', 'meta-saga', 'meta-tags', 'meta-related', 'meta-game-platform', 'meta-game-status-spec', 'meta-game-version', 'meta-game-controls'].forEach(function(fid) {
+    ['meta-title', 'meta-status', 'meta-is-draft', 'meta-cover', 'meta-summary', 'meta-category', 'meta-saga', 'meta-tags', 'meta-related', 'meta-game-platform', 'meta-game-status-spec', 'meta-game-version', 'meta-game-controls'].forEach(function(fid) {
       var fel = document.getElementById(fid);
       if (fel) {
         fel.addEventListener('input', function() { markDirty(true); });
         fel.addEventListener('change', function() { markDirty(true); });
       }
     });
+    var metaIsDraftEl = document.getElementById('meta-is-draft');
+    if (metaIsDraftEl) {
+      metaIsDraftEl.addEventListener('change', function() {
+        var activeItem = state.catalog.items.find(function(i) { return i.id === state.activeItemId; });
+        if (activeItem) activeItem.isDraft = !!metaIsDraftEl.checked;
+        renderSidebarRecordsList();
+        updateTextLivePreview();
+      });
+    }
 
     window.addEventListener('beforeunload', function(e) {
       if (state.hasUnsavedChanges) {

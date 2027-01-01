@@ -39,6 +39,7 @@
                 slug: "os-arquivistas",
                 type: "text",
                 status: "published",
+                isDraft: true,
                 category: "Raças & Entidades",
                 saga: "Cérebro de Matriosca",
                 tags: [
@@ -61,6 +62,7 @@
                 slug: "a-saga-metamorphis",
                 type: "text",
                 status: "published",
+                isDraft: true,
                 category: "Crônicas & Sagas",
                 saga: "Conselho Solar da Nova Era",
                 tags: [
@@ -190,6 +192,7 @@
                 slug: "awww2",
                 type: "game",
                 status: "published",
+                isDraft: true,
                 category: "Estratégia & Tática",
                 saga: "Teatro de Operações HD-2D",
                 tags: ["Tático", "WW2", "FEB", "HD-2D", "Three.js"],
@@ -219,6 +222,7 @@
                 slug: "daati-e-a-travessia-do-abismo",
                 type: "game",
                 status: "published",
+                isDraft: true,
                 category: "Roguelite & Cardgame",
                 saga: "Projeto Daati",
                 tags: ["Tarot", "Deckbuilder", "Roguelite", "Místico", "Concept Art"],
@@ -248,6 +252,7 @@
                 slug: "defenda-a-fazenda",
                 type: "game",
                 status: "published",
+                isDraft: true,
                 category: "Base Defense & Co-op",
                 saga: "Mechas Agrícolas",
                 tags: ["Co-op", "Base Defense", "Mechas", "Godot", "Blender", "Concept Art"],
@@ -1169,6 +1174,7 @@
         }
 
         // Meta Pills
+        var draftPill = item.isDraft ? '<span class="meta-pill draft-pill" title="Registro em rascunho — ainda não finalizado">RASCUNHO</span>' : '';
         var categoryPill = item.category ? '<span class="meta-pill category-pill">' + escapeHtml(item.category) + '</span>' : '';
         var sagaPill = item.saga ? '<span class="meta-pill saga-pill">' + escapeHtml(item.saga) + '</span>' : '';
 
@@ -1196,10 +1202,11 @@
             '</div>';
         }
 
-        return '<article class="cyber-card' + (isReadable ? ' cyber-card-clickable' : '') + '" data-id="' + escapeHtml(item.id) + '">' +
+        return '<article class="cyber-card' + (isReadable ? ' cyber-card-clickable' : '') + (item.isDraft ? ' is-draft-card' : '') + '" data-id="' + escapeHtml(item.id) + '">' +
             mediaHtml +
             '<div class="card-body">' +
                 '<div class="card-meta-row">' +
+                    draftPill +
                     categoryPill +
                     sagaPill +
                 '</div>' +
@@ -1651,6 +1658,18 @@
                 renderGamePanel(story, expanded.widgets.length > 0);
 
                 bodyContainer.innerHTML = renderedHtml;
+
+                // Inject Draft status banner right after <h1> when item is flagged as isDraft
+                if (story.isDraft) {
+                    var draftBannerHtml =
+                        '<div class="story-draft-banner" role="status">' +
+                            '<span class="draft-banner-tag">RASCUNHO</span>' +
+                            '<span>Este material ainda está em elaboração e pode receber alterações.</span>' +
+                        '</div>';
+                    var draftH1 = bodyContainer.querySelector('h1');
+                    if (draftH1) draftH1.insertAdjacentHTML('afterend', draftBannerHtml);
+                    else bodyContainer.insertAdjacentHTML('afterbegin', draftBannerHtml);
+                }
 
                 // Inject optional Game Specs technical bar right after <h1> for game posts
                 if (story.type === 'game') {

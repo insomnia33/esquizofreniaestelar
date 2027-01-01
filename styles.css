@@ -1519,6 +1519,48 @@ body.header-compact .main-header {
     border-color: rgba(230, 168, 23, 0.25);
 }
 
+.draft-pill {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fde68a;
+    border: 1px dashed rgba(245, 158, 11, 0.65);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.cyber-card.is-draft-card {
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.story-draft-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    margin: 0.75rem 0 1.25rem 0;
+    padding: 0.6rem 0.9rem;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px dashed rgba(245, 158, 11, 0.55);
+    border-left: 3px solid #f59e0b;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: #fde68a;
+    letter-spacing: 0.02em;
+}
+
+.draft-banner-tag {
+    padding: 0.14rem 0.45rem;
+    border-radius: 3px;
+    background: rgba(245, 158, 11, 0.22);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #fef3c7;
+}
+
 .card-title {
     font-family: var(--font-display);
     font-size: 1.12rem;

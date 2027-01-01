@@ -820,6 +820,29 @@ html, body {
   accent-color: #e6a817;
 }
 
+.meta-row-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem 0.65rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.badge-draft-flag {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fde68a;
+  border: 1px dashed rgba(245, 158, 11, 0.65);
+}
+
+.draft-pill {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fde68a;
+  border: 1px dashed rgba(245, 158, 11, 0.65);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
 /* Extended Metadata Row (Category, Saga, Tags, RelatedIds) */
 .meta-row-extended {
   display: grid;
