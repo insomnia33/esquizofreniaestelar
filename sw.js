@@ -1,5 +1,5 @@
 /* Service Worker — Esquizofrenia Estelar (Multiverso OS v3.0) */
-var CACHE_NAME = 'ee-multiverso-v3.2';
+var CACHE_NAME = 'ee-multiverso-v3.3';
 var PRECACHE_ASSETS = [
   './',
   './index.html',

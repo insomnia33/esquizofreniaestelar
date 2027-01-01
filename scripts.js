@@ -280,19 +280,19 @@
                 category: "Boardgame & Puzzle",
                 saga: "Adaptações Web",
                 tags: ["Boardgame", "Solo", "Hexágonos", "ES Modules", "Zero-Build"],
-                summary: "Adaptação web 100% client-side do modo solo de Harmonies, com drag-and-drop, seeds reproduzíveis, pontuação ao vivo e 2 temas visuais.",
-                coverImage: "images/harmonies_web_midgame.webp",
+                summary: "Adaptação web 100% client-side do modo solo de Harmonies, com drag-and-drop, seeds reproduzíveis, pontuação ao vivo, glossário integrado e 42 cartas de animais.",
+                coverImage: "images/harmonies_web_gameplay.webp",
                 file: "texts/game_harmonies_web.md",
                 url: "",
                 embedGame: false,
                 heavyGame: false,
-                embedLayout: "landscape",
+                embedLayout: "wide",
                 embedWidth: "",
                 embedHeight: "",
-                ctaLabel: "EM PREPARO WEB",
+                ctaLabel: "EM BREVE NO GITHUB",
                 gameSpecs: {
                     platform: "Web / Navegador (ES Modules)",
-                    status: "Solo jogável localmente",
+                    status: "Em preparo para GitHub",
                     version: "v1.0 Solo",
                     controls: "Mouse / Drag-and-drop"
                 },
@@ -323,7 +323,7 @@
         "texts/game_awww2.md": "# AWWW2 — Teatro de Operações HD-2D\n\n> *Status atual: Em desenvolvimento ativo — versão de playtest público ainda não disponível.*\n\n**AWWW2** é um jogo de estratégia em turnos tática em estilo **HD-2D** (Three.js), inspirado em *Advance Wars* e *Fire Emblem*, com foco exclusivo em campanhas Aliadas jogáveis.\n\n<img src=\"images/awww2_monte_castello.webp\" alt=\"Concept de referência — Monte Castello nos Apeninos italianos\" width=\"640\"/>",
         "texts/game_daati.md": "# Daati e a Travessia do Abismo\n\n> *Status atual: Projeto em fase de conceito e pré-produção.*\n\n<img src=\"images/daati_travessia_abismo.svg\" alt=\"Concept art mística — Daati diante do abismo\" width=\"760\"/>\n\nCardgame roguelite místico com todos os arcanos do Tarot (**3 Arcanos Maiores + 12 Arcanos Menores**), efeitos passivos e ativos em rotação e **Ultimate** em combo com cartas da mesma afinidade.",
         "texts/game_defenda_a_fazenda.md": "# Defenda a Fazenda — Mecha Co-op Base Defense\n\n> *Status atual: Vertical Slice em desenvolvimento ativo (Godot 4.8 — GDScript & Blender PBR). Playtest público ainda não disponível.*\n\n<img src=\"images/defenda_fazenda_key_art.webp\" alt=\"Key Art — Defenda a Fazenda\" width=\"640\"/>\n\nDefesa de base isométrica co-op (1–5 jogadores) com mechas modulares, estética cel-shading industrial-agrícola e ondas de hordas insetídeas.",
-        "texts/game_harmonies_web.md": "# HarmoniesWeb — Adaptação Solo no Navegador\n\n> *Status atual: Versão solo jogável localmente (ES Modules nativos, zero build). Deploy público em Cloudflare Workers planejado.*\n\n<img src=\"images/harmonies_web_midgame.webp\" alt=\"HarmoniesWeb — Partida solo em andamento no tema Board Game Arena (BGA)\" width=\"640\"/>\n\nAdaptação digital 100% client-side do modo solo de *Harmonies*, com drag-and-drop, seeds reproduzíveis, pontuação ao vivo e dois temas visuais intercambiáveis."
+        "texts/game_harmonies_web.md": "# HarmoniesWeb — Adaptação Solo no Navegador\n\n> *Status atual: Versão solo em finalização — publicação no GitHub em breve.*\n\n<img src=\"images/harmonies_web_gameplay.webp\" alt=\"HarmoniesWeb — Mesa completa durante a partida solo\" width=\"640\"/>\n\nAdaptação digital 100% client-side do modo solo de *Harmonies*, com drag-and-drop, seeds reproduzíveis, pontuação ao vivo e glossário integrado (42 animais e 12 espíritos).\n\n## Jogar Agora\n\n*Espaço reservado para incorporar a versão jogável assim que o repositório for publicado no GitHub.*"
     };
 
     // Built-in Default Theme
