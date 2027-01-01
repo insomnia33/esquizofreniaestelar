@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "updatedAt": "2027-01-01T19:54:56.728Z",
+  "updatedAt": "2027-01-01T19:58:08.780Z",
   "introFile": "texts/intro.md",
   "categories": [
     "Raças & Entidades",
@@ -25,7 +25,7 @@
         "Pan",
         "Nebulosa do Coração"
       ],
-      "summary": "",
+      "summary": "Um registro dos viajantes cósmicos que trazem vida aos mundos. Nesse caso veremos como os humanos surgiram.",
       "coverImage": "images/banner-origem-da-especie.webp",
       "file": "texts/novo-texto-1798832676550.md",
       "readingTime": 3,
