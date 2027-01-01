@@ -1491,7 +1491,7 @@
       if (ytId) {
         mediaHtml =
           '<div class="media-embed-frame video-embed-container">' +
-            '<iframe src="https://www.youtube-nocookie.com/embed/' + escapeHtml(ytId) + '?rel=0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>' +
+            '<iframe src="https://www.youtube.com/embed/' + escapeHtml(ytId) + '?rel=0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>' +
           '</div>';
       } else {
         mediaHtml =
@@ -2471,6 +2471,11 @@
         panel.classList.remove('active');
       }
     });
+
+    var sidebarToggleBtn = document.getElementById('btn-toggle-sidebar');
+    if (sidebarToggleBtn) {
+      sidebarToggleBtn.classList.toggle('is-hidden-tab', tabId !== 'content');
+    }
   }
 
   function escapeHtml(str) {
@@ -2699,6 +2704,44 @@
         if (file && file.type && file.type.indexOf('image/') === 0) {
           e.preventDefault();
           handleEditorImagePaste(file);
+        }
+      });
+    }
+
+    // Progressive Disclosure Toggle for Left Sidebar (Focus Mode)
+    var btnToggleSidebar = document.getElementById('btn-toggle-sidebar');
+    var btnSidebarLabel = document.getElementById('btn-sidebar-label');
+    var contentWorkspace = document.querySelector('.content-workspace');
+    function setSidebarCollapsed(collapsed) {
+      if (!contentWorkspace) return;
+      contentWorkspace.classList.toggle('sidebar-collapsed', !!collapsed);
+      if (btnToggleSidebar) {
+        btnToggleSidebar.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        btnToggleSidebar.classList.toggle('is-collapsed', !!collapsed);
+      }
+      if (btnSidebarLabel) {
+        btnSidebarLabel.textContent = collapsed ? 'Mostrar Menu' : 'Ocultar Menu';
+      }
+      try {
+        localStorage.setItem('ee_studio_sidebar_collapsed', collapsed ? '1' : '0');
+      } catch (e) {}
+    }
+    if (btnToggleSidebar && contentWorkspace) {
+      try {
+        if (localStorage.getItem('ee_studio_sidebar_collapsed') === '1') {
+          setSidebarCollapsed(true);
+        }
+      } catch (e) {}
+      btnToggleSidebar.addEventListener('click', function() {
+        setSidebarCollapsed(!contentWorkspace.classList.contains('sidebar-collapsed'));
+      });
+      document.addEventListener('keydown', function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+          var contentPanel = document.getElementById('panel-content');
+          if (contentPanel && contentPanel.classList.contains('active')) {
+            e.preventDefault();
+            setSidebarCollapsed(!contentWorkspace.classList.contains('sidebar-collapsed'));
+          }
         }
       });
     }
@@ -2951,7 +2994,7 @@
           } else if (/youtu(be|\.be)/i.test(embedUrl)) {
             var yt = getYoutubeId(embedUrl);
             if (yt) {
-              insertTextAtCursor('\n\n<iframe src="https://www.youtube-nocookie.com/embed/' + yt + '?rel=0" width="100%" height="315" allowfullscreen></iframe>\n\n');
+              insertTextAtCursor('\n\n<iframe src="https://www.youtube.com/embed/' + yt + '?rel=0" width="100%" height="315" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>\n\n');
             }
           }
         }

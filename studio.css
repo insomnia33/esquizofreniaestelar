@@ -357,6 +357,33 @@ html, body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  transition: width 0.2s ease, opacity 0.16s ease, border-color 0.2s ease;
+}
+
+.content-workspace.sidebar-collapsed .records-sidebar {
+  width: 0;
+  min-width: 0;
+  opacity: 0;
+  border-right-width: 0;
+  pointer-events: none;
+}
+
+.btn-sidebar-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.btn-sidebar-toggle.is-collapsed {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.btn-sidebar-toggle.is-hidden-tab {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .sidebar-creation-group {

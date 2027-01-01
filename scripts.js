@@ -1437,7 +1437,11 @@
                 window.MultiverseOS.markDecoded(itemId);
             }
         }
-        wrapper.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + escapeHtml(youtubeId) + '?autoplay=1&rel=0" title="' + escapeHtml(title || 'Vídeo') + '" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        var originParam = '';
+        if (window.location && /^https?:$/.test(window.location.protocol) && window.location.origin && window.location.origin !== 'null') {
+            originParam = '&origin=' + encodeURIComponent(window.location.origin);
+        }
+        wrapper.innerHTML = '<iframe src="https://www.youtube.com/embed/' + escapeHtml(youtubeId) + '?autoplay=1&rel=0' + originParam + '" title="' + escapeHtml(title || 'Vídeo') + '" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
     }
 
     function renderGameSpecsBar(story) {
